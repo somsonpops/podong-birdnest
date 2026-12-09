@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>포동포동 새둥지 - 웹 플레이</title>
+<link rel="icon" type="image/png" href="../favicon.png" />
+<link rel="apple-touch-icon" href="../icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="포동포동 새둥지" />
+<link rel="preload" href="../fonts/Jua-Regular.ttf" as="font" type="font/ttf" crossorigin />
+<style>
+  @font-face {
+    font-family: 'Jua';
+    src: url('../fonts/Jua-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Jua';
+    src: url('../fonts/Jua-Regular.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: block;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  *, *:focus, *:focus-visible, button:focus, button:focus-visible {
+    outline: none !important;
+  }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; height: 100dvh; overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, #2f5332 0%, #1f3a22 65%, #152817 100%);
+    font-family: 'Jua', "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: #fff6e3; touch-action: manipulation;
+  }
+  #app {
+    width: 100%; max-width: 396px; height: 100%; margin: 0 auto;
+    padding: calc(6px + env(safe-area-inset-top, 0px)) 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 6px;
+  }
+  .cabin-hdr {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    background: repeating-linear-gradient(90deg, rgba(45,25,11,0.12) 0px, rgba(45,25,11,0.12) 14px, transparent 14px, transparent 32px),
+                linear-gradient(180deg, #8b5a2e 0%, #6d4320 55%, #513015 100%);
+    border: 2.5px solid #351d0b; border-radius: 14px; padding: 5px 7px;
+    box-shadow: inset 0 2px 0 rgba(255,222,175,0.32), inset 0 -3px 0 rgba(28,14,5,0.5), 0 4px 10px rgba(0,0,0,0.4);
+    position: relative;
+  }
+  .title-plaque {
+    display: flex; align-items: center; gap: 5px; padding: 3px 8px;
+    background: linear-gradient(180deg, #b67d47 0%, #8f5c2d 100%);
+    border: 2px solid #3a200c; border-radius: 10px;
+    box-shadow: inset 0 2px 0 rgba(255,235,200,0.4), 0 2px 0 #2b1708;
+    font-size: 15px; letter-spacing: 0.3px; color: #fff4d8; white-space: nowrap;
+    text-shadow: 0 2px 0 #3d210b, 1px 0 0 #3d210b, -1px 0 0 #3d210b, 0 -1px 0 #3d210b;
+  }
+  .hdr-btns { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .wbtn {
+    border: 2px solid #381f0b; border-radius: 10px; cursor: pointer;
+    background: linear-gradient(180deg, #c78d53 0%, #9b6533 60%, #7f4f24 100%);
+    color: #fff6e0; font-family: inherit; font-size: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+    box-shadow: inset 0 2px 0 rgba(255,236,198,0.45), 0 3px 0 #2e1808;
+    text-shadow: 0 1.5px 0 #3a1f0a, 1px 0 0 #3a1f0a, -1px 0 0 #3a1f0a;
+    padding: 0 7px; height: 32px; transition: transform 0.06s; white-space: nowrap;
+  }
+  .wbtn.ico-only { padding: 0 6px; min-width: 30px; }
+  .wbtn:active, .wbtn.active-pad {
+    transform: translateY(2px);
+    box-shadow: inset 0 1px 0 rgba(255,236,198,0.3), 0 1px 0 #2e1808;
+  }
+  .wbtn.active-pad { background: linear-gradient(180deg, #7ba64e 0%, #567d30 100%); border-color: #263d12; }
+  .wbtn.off-snd { opacity: 0.65; background: linear-gradient(180deg, #8b6745 0%, #68492c 100%); }
+  .wbtn svg { width: 15px; height: 15px; stroke: #fff4d6; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1.2px 0 #3b200b); }
+
+  .board { width: 100%; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  #cv {
+    width: 100%; max-width: 360px; max-height: 100%; height: auto; aspect-ratio: 360 / 420;
+    touch-action: none; display: block; margin: 0 auto; border-radius: 16px;
+    border: 3px solid #351d0b;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.48), inset 0 0 0 2px #7c4d25;
+    background: #cfe5b9;
+  }
+
+  .pad-bar {
+    display: none; width: 100%; grid-template-columns: 1fr 2.1fr 1fr; gap: 6px;
+    background: linear-gradient(180deg, #6f4420, #4e2e14);
+    border: 2px solid #2f1a09; border-radius: 12px; padding: 4px 6px;
+  }
+  .pad-bar.show { display: grid; }
+  .pbtn { height: 36px; font-size: 14px; }
+  .okbtn {
+    height: 36px; font-size: 13px;
+    background: linear-gradient(180deg, #7fb04c 0%, #58832c 65%, #466a21 100%);
+    border-color: #253b10;
+  }
+
+  .log-plank {
+    width: 100%; position: relative; padding: 6px 10px;
+    background: repeating-linear-gradient(0deg, rgba(40,21,8,0.1) 0px, rgba(40,21,8,0.1) 3px, transparent 3px, transparent 9px),
+                linear-gradient(180deg, #8b592c 0%, #6c421e 55%, #4f2f14 100%);
+    border: 2.5px solid #321b09; border-radius: 16px;
+    box-shadow: inset 0 2px 0 rgba(255,220,170,0.3), inset 0 -3px 0 rgba(24,11,3,0.55), 0 4px 10px rgba(0,0,0,0.45);
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px;
+  }
+  .nail {
+    position: absolute; width: 6px; height: 6px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #d6c7b2, #4b3a2a);
+    border: 1px solid #241509; pointer-events: none;
+  }
+  .nail.tl { top: 5px; left: 6px; } .nail.tr { top: 5px; right: 6px; }
+  .nail.bl { bottom: 5px; left: 6px; } .nail.br { bottom: 5px; right: 6px; }
+  .tbtn {
+    height: 44px; padding: 2px 6px; border-radius: 11px; position: relative;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    background: linear-gradient(180deg, #d79f62 0%, #ad743c 65%, #8f5c2b 100%);
+    border: 2px solid #3a1f0b; cursor: pointer; font-family: inherit; color: #fff7e4;
+    box-shadow: inset 0 2px 0 rgba(255,240,206,0.55), 0 3px 0 #2e1808;
+    text-shadow: 0 1.5px 0 #3d210b, 1px 0 0 #3d210b, -1px 0 0 #3d210b;
+  }
+  .tbtn:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255,240,206,0.3), 0 1px 0 #2e1808; }
+  .tbtn svg { width: 18px; height: 18px; stroke: #fff5da; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; filter: drop-shadow(0 1.5px 0 #3d210b); }
+  .tlbl { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; }
+  .tk { font-size: 9px; color: #ffe19c; }
+  .tn { font-size: 13px; }
+  .cnt-bdg {
+    position: absolute; top: -5px; right: -4px; min-width: 20px; height: 18px;
+    padding: 0 5px; border-radius: 9px; font-size: 10px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(180deg, #74a644, #4c7725); border: 1.5px solid #233b0d; color: #fff9e6;
+    box-shadow: 0 1.5px 0 rgba(0,0,0,0.4);
+  }
+
+  #toast {
+    position: fixed; top: 56px; left: 50%; transform: translateX(-50%); z-index: 60;
+    background: linear-gradient(180deg, #6f4420, #4a2b12); color: #fff5dc;
+    border: 2px solid #2b1708; padding: 6px 14px; border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.45); font-size: 12px;
+    text-shadow: 0 1.5px 0 #2b1607; pointer-events: none; display: none; white-space: nowrap;
+  }
+
+  .modal {
+    display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 50;
+    background: rgba(14,10,6,0.68); align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal.open { display: flex; }
+  .mcard {
+    width: 100%; max-width: 356px; max-height: 82vh;
+    background: linear-gradient(180deg, #f3e5cb 0%, #e5d0ad 100%);
+    border: 4px solid #4a2c13; border-radius: 20px; color: #3d2410;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.6), inset 0 0 0 2px #a67442;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .mhdr {
+    display: flex; align-items: center; justify-content: space-between; padding: 9px 12px;
+    background: linear-gradient(180deg, #8b592c, #683f1c); border-bottom: 3px solid #442710;
+    color: #fff5dc; text-shadow: 0 1.5px 0 #361d0a;
+  }
+  .dlist { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 9px; display: flex; flex-direction: column; gap: 7px; }
+  .ditem {
+    display: flex; align-items: center; gap: 9px;
+    background: #fbf4e4; border: 2px solid #bf9d72; border-radius: 13px; padding: 6px 8px;
+    box-shadow: 0 2px 0 rgba(110,72,34,0.18);
+  }
+  .dicon { width: 50px; height: 50px; flex-shrink: 0; border-radius: 11px; background: radial-gradient(circle, #eef5e3 0%, #d7e5c5 100%); border: 1.5px solid #a58963; }
+  .seen-tag {
+    display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 10px;
+    background: #6a993e; color: #fff; text-shadow: none; margin-left: 4px;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="toast"></div>
+
+  <header class="cabin-hdr">
+    <div class="title-plaque">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#cbe69b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+      <span>포동포동 새둥지</span>
+    </div>
+    <div class="hdr-btns">
+      <button id="b-pad" type="button" tabindex="-1" class="wbtn" title="화면 방향키 켜기/끄기">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 12h4M9 10v4M15 11h.01M17 13h.01"/></svg>
+        <span>패드</span>
+      </button>
+      <button id="b-bgm" type="button" tabindex="-1" class="wbtn ico-only" title="오르골 배경음악 켜기/끄기">
+        <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path id="ico-bgm-off" style="display:none" d="M3 3l18 18"/></svg>
+      </button>
+      <button id="b-mute" type="button" tabindex="-1" class="wbtn ico-only" title="새소리 효과음 켜기/끄기">
+        <svg id="ico-snd" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path id="ico-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path id="ico-sfx-off" style="display:none" d="M16 9l6 6M22 9l-6 6"/></svg>
+      </button>
+      <button id="b-rst" type="button" tabindex="-1" class="wbtn ico-only" title="새 게임">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="board">
+    <canvas id="cv" width="720" height="840"></canvas>
+  </main>
+
+  <div id="pad-bar" class="pad-bar">
+    <button id="b-left" type="button" tabindex="-1" class="wbtn pbtn">
+      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button id="b-drop" type="button" tabindex="-1" class="wbtn okbtn">
+      <span>톡! 떨어뜨리기 (OK)</span>
+    </button>
+    <button id="b-right" type="button" tabindex="-1" class="wbtn pbtn">
+      <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <footer class="log-plank">
+    <span class="nail tl"></span><span class="nail tr"></span>
+    <span class="nail bl"></span><span class="nail br"></span>
+
+    <button id="b-wind" type="button" tabindex="-1" class="tbtn">
+      <svg viewBox="0 0 24 24"><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/></svg>
+      <div class="tlbl"><span class="tk">[1] 키</span><span class="tn">솔바람</span></div>
+      <span id="c-wind" class="cnt-bdg">x3</span>
+    </button>
+
+    <button id="b-swap" type="button" tabindex="-1" class="tbtn">
+      <svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      <div class="tlbl"><span class="tk">[2] 키</span><span class="tn">새 교체</span></div>
+      <span id="c-swap" class="cnt-bdg">x3</span>
+    </button>
+
+    <button id="b-dex" type="button" tabindex="-1" class="tbtn">
+      <svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+      <div class="tlbl"><span class="tk">[3] 키</span><span class="tn">새 소개</span></div>
+    </button>
+  </footer>
+</div>
+
+<div id="m-dex" class="modal">
+  <div class="mcard">
+    <div class="mhdr">
+      <div style="font-size:15px;">숲속 새 친구들 소개 (1단계 ~ 10단계)</div>
+      <button id="b-dclose" type="button" tabindex="-1" class="wbtn" style="height:28px;padding:0 10px;">닫기</button>
+    </div>
+    <div id="dlist" class="dlist"></div>
+  </div>
+</div>
+
+<div id="m-over" class="modal">
+  <div class="mcard" style="padding:0;">
+    <div class="mhdr" style="justify-content:center;">
+      <div style="font-size:17px;">둥지가 포동포동 가득 찼어요!</div>
+    </div>
+    <div style="padding:14px;text-align:center;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;background:#e4cda6;border:2px solid #b58d5d;border-radius:13px;padding:10px;">
+        <div><div style="font-size:11px;color:#6e4927;">이번 점수</div><div id="ov-sc" style="font-size:21px;color:#3a200b;">0</div></div>
+        <div><div style="font-size:11px;color:#3e6124;">최고 기록</div><div id="ov-bs" style="font-size:21px;color:#2f5217;">0</div></div>
+      </div>
+      <button id="b-rev" type="button" tabindex="-1" class="wbtn okbtn" style="width:100%;height:40px;margin-bottom:8px;font-size:13px;">작은 새 3마리 날려보내고 이어하기</button>
+      <button id="b-rty" type="button" tabindex="-1" class="wbtn" style="width:100%;height:38px;font-size:14px;">새 둥지로 다시 시작</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var LW = 360, LH = 420, NL = 28, NR = 332, NB = 388, DANGER = 104;
+  var cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+
+  // 10 Front-Facing Realistic Field-Guide Birds (Clean smooth circular silhouettes, ZERO outer spikes)
+  var BIRDS = [
+    { n:"흰머리오목눈이", s:"오목눈이", r:11, w:"8g", sc:10, bg:"#FFFFFF", sh:"#EAE2D7", bd:"rgba(130,120,110,0.25)", wg:"#3A322F", lid:"#F7F4EF", ir:"#181210", bk:"cone", bc:"#1E1A19", ex:0.32, ey:-0.14, er:0.095, p:["#FFFFFF","#F2ECE4","#DFC8C0"], f:"겨울엔 솜털을 부풀려 눈사람처럼 동그래지는 한국의 솜뭉치 새예요." },
+    { n:"참새", s:"참새", r:16, w:"24g", sc:25, bg:"#E6DAC6", sh:"#B09677", bd:"rgba(60,36,18,0.28)", wg:"#754628", lid:"#7A3E21", ir:"#382011", bk:"cone", bc:"#38312D", ex:0.34, ey:-0.18, er:0.09, p:["#8A492A","#CEAF8D","#FAF6EE"], f:"두 발을 모아 폴짝폴짝 뛰어다니며 하얀 뺨 위 양쪽 까만 반점이 특징이에요." },
+    { n:"아기 오리", s:"아기오리", r:22, w:"45g", sc:50, bg:"#FFF192", sh:"#DEB03B", bd:"rgba(170,125,30,0.28)", wg:"#E5BC3E", lid:"#E5BD42", ir:"#231710", bk:"bill", bc:"#EA842E", ex:0.35, ey:-0.18, er:0.095, p:["#FCE77C","#F0C33C","#FFF7C2"], f:"태어나자마자 처음 본 움직이는 대상을 엄마로 알고 졸졸 따라다녀요." },
+    { n:"비둘기", s:"비둘기", r:29, w:"320g", sc:90, bg:"#9AA6B4", sh:"#586472", bd:"rgba(42,50,60,0.3)", wg:"#7D8A98", lid:"#586371", ir:"#EB5A1E", bk:"cere", bc:"#2E333A", ex:0.35, ey:-0.25, er:0.09, p:["#909DAA","#32A882","#915BB8"], f:"목깃에 초록·보라빛 광택이 돌고 부리 위에 하얀 코납막이 있어요." },
+    { n:"콜덕", s:"콜덕", r:37, w:"600g", sc:145, bg:"#FFFFFF", sh:"#DDD3C2", bd:"rgba(130,115,95,0.26)", wg:"#F3EDE0", lid:"#F8F4EB", ir:"#211712", bk:"bill", bc:"#FF9322", ex:0.36, ey:-0.22, er:0.092, p:["#FFFFFF","#FBF6EC","#FFA648"], f:"세상에서 가장 작고 둥근 반려 오리로 통통한 볼살이 매력적이에요." },
+    { n:"청둥오리", s:"청둥오리", r:46, w:"1.2kg", sc:220, bg:"#E6E2D9", sh:"#9C9588", bd:"rgba(45,38,28,0.3)", wg:"#7D7468", lid:"#0E6847", ir:"#281910", bk:"bill", bc:"#D6C03D", ex:0.35, ey:-0.30, er:0.086, p:["#137A54","#6B2D1E","#E6E2D8"], f:"수컷은 반짝이는 에메랄드빛 초록 머리와 하얀 목띠를 두르고 있어요." },
+    { n:"수탉", s:"수탉", r:55, w:"2.3kg", sc:330, bg:"#23352F", sh:"#121C19", bd:"rgba(30,20,12,0.32)", wg:"#7F2A15", lid:"#BE2222", ir:"#E8920C", bk:"horn", bc:"#DFB453", ex:0.33, ey:-0.28, er:0.084, p:["#EB9F25","#B84218","#D92323"], f:"붉은 톱니 볏과 고기수염, 황금빛 목 장식깃이 위풍당당해요." },
+    { n:"수리부엉이", s:"수리부엉이", r:65, w:"3.2kg", sc:470, bg:"#C99C66", sh:"#5E3E21", bd:"rgba(48,28,12,0.32)", wg:"#5B3C20", lid:"#B3844E", ir:"#F37D16", bk:"hook", bc:"#23201E", ex:0.31, ey:-0.22, er:0.122, p:["#C99A62","#764F2E","#EFE5D5"], f:"쫑긋한 귀깃과 호박색 눈을 가졌고 날개 소음기 덕분에 소리 없이 날아요." },
+    { n:"아기 황제펭귄", s:"아기펭귄", r:75, w:"6kg", sc:660, bg:"#E6EAEE", sh:"#A2ABB5", bd:"rgba(75,84,94,0.28)", wg:"#AEB7C0", lid:"#F5F2E9", ir:"#1F1712", bk:"cone", bc:"#23262A", ex:0.25, ey:-0.26, er:0.072, p:["#DCE1E6","#BCC4CC","#FAF8F2"], f:"방수 깃털이 나기 전까지 보송보송한 은회색 솜털 패딩을 입고 자라요." },
+    { n:"황제펭귄", s:"황제펭귄", r:85, w:"35kg", sc:980, bg:"#FBF9F0", sh:"#CFCBC0", bd:"rgba(30,38,48,0.34)", wg:"#1C2736", lid:"#1A2430", ir:"#231813", bk:"peng", bc:"#181C22", ex:0.27, ey:-0.34, er:0.074, p:["#FFF2B2","#FFB429","#1D2734"], f:"영하 50도 남극에서 발등 위에 아기를 올려 따뜻하게 품어주는 대왕 새!" }
+  ];
+
+  function sGet(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+  function sSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+
+  // =========================================================================
+  // Offline WebAudio Engine: Cozy Music-Box & Kalimba Forest BGM + Cute Bird SFX
+  // =========================================================================
+  var actx = null, sfxBus = null, bgmBus = null, bgmEchoIn = null, noiseBuf = null;
+  var muted = sGet("bn_sfx_muted", false);
+  var bgmMuted = sGet("bn_bgm_muted", false);
+  var isHidden = false;
+
+  function ensureAudio(){
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!actx) {
+        actx = new AC();
+        sfxBus = actx.createGain();
+        sfxBus.gain.value = 0.85;
+        sfxBus.connect(actx.destination);
+
+        bgmBus = actx.createGain();
+        bgmBus.gain.value = bgmMuted ? 0.0001 : 0.48;
+        bgmBus.connect(actx.destination);
+
+        // Warm wooden room echo for music-box / kalimba BGM
+        var dly = actx.createDelay(1.0);
+        dly.delayTime.value = 0.27;
+        var fb = actx.createGain();
+        fb.gain.value = 0.22;
+        var lp = actx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.value = 1750;
+        var wet = actx.createGain();
+        wet.gain.value = 0.26;
+        bgmEchoIn = actx.createGain();
+        bgmEchoIn.connect(bgmBus);
+        bgmEchoIn.connect(dly);
+        dly.connect(lp);
+        lp.connect(fb);
+        fb.connect(dly);
+        lp.connect(wet);
+        wet.connect(bgmBus);
+
+        // Pre-build 0.6s soft noise buffer for forest breeze SFX
+        var len = Math.floor(actx.sampleRate * 0.6);
+        noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
+        var ch = noiseBuf.getChannelData(0);
+        for (var ni = 0; ni < len; ni++) ch[ni] = Math.random() * 2 - 1;
+      }
+      if (actx.state === "suspended" && !isHidden) {
+        actx.resume().catch(function(){});
+      }
+      if (!bgmMuted && !isHidden) startBgmScheduler();
+      return actx;
+    } catch(e){
+      return null;
+    }
+  }
+
+  function midiHz(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+
+  // Music-box / Kalimba note synthesizer (fundamental + metallic tine pluck transient)
+  function playKalimbaNote(midi, startTime, dur, vol, isBass){
+    if (!actx || !bgmEchoIn || midi <= 0) return;
+    var f = midiHz(midi);
+    var out = isBass ? bgmBus : bgmEchoIn;
+
+    var o1 = actx.createOscillator(), g1 = actx.createGain();
+    o1.type = isBass ? "triangle" : "sine";
+    o1.frequency.setValueAtTime(f, startTime);
+    g1.gain.setValueAtTime(0.0001, startTime);
+    g1.gain.linearRampToValueAtTime(vol, startTime + (isBass ? 0.018 : 0.008));
+    g1.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+    o1.connect(g1); g1.connect(out);
+    o1.start(startTime); o1.stop(startTime + dur + 0.03);
+
+    if (!isBass) {
+      // Delicate music-box tine chime overtone (decays quickly for warm bell attack)
+      var o2 = actx.createOscillator(), g2 = actx.createGain();
+      o2.type = "sine";
+      o2.frequency.setValueAtTime(f * 3, startTime);
+      g2.gain.setValueAtTime(0.0001, startTime);
+      g2.gain.linearRampToValueAtTime(vol * 0.24, startTime + 0.004);
+      g2.gain.exponentialRampToValueAtTime(0.0001, startTime + Math.min(0.16, dur * 0.35));
+      o2.connect(g2); g2.connect(out);
+      o2.start(startTime); o2.stop(startTime + 0.2);
+    }
+  }
+
+  // 64-step (16-bar, eighth-note) Cozy Forest Cabin Music-Box Lullaby in F Major
+  // F4=65, G4=67, A4=69, Bb4=70, C5=72, D5=74, E5=76, F5=77, G5=79, A5=81
+  var BGM_STEP_SEC = 0.31;
+  var BGM_MELODY = [
+    // Phrase A: Morning sunbeams on the mossy nest (F -> C/E -> Dm -> Am)
+    72, 0, 74, 72,  77, 0, 72, 0,   76, 0, 74, 72,  69, 0, 72, 0,
+    74, 0, 72, 69,  65, 0, 69, 0,   67, 69, 72, 0,  69, 0,  0, 0,
+    // Phrase B: Little birds hopping on wooden branches (Bb -> F/A -> Gm7 -> C7)
+    70, 0, 72, 74,  77, 0, 74, 0,   72, 0, 69, 72,  77, 0, 81, 0,
+    79, 0, 77, 74,  72, 0, 74, 0,   76, 0, 72, 0,   74, 0, 72, 0,
+    // Phrase C: Gentle breeze & floating down feathers (F -> Dm7 -> BbMaj7 -> C)
+    81, 0, 79, 77,  72, 0, 74, 0,   77, 0, 76, 74,  69, 0, 72, 0,
+    74, 0, 77, 74,  72, 0, 69, 0,   67, 0, 72, 74,  76, 0,  0, 0,
+    // Phrase D: Cozy home resolution (Bb -> Am7 -> Gm7/C -> F)
+    77, 0, 74, 72,  70, 0, 74, 0,   72, 0, 69, 67,  65, 0, 69, 0,
+    67, 0, 69, 72,  74, 0, 76, 0,   77, 0, 72, 0,   65, 0,  0, 0
+  ];
+  var BGM_HARMONY = [
+    53, 60, 65, 60,  53, 60, 65, 60,   52, 60, 67, 60,  57, 64, 69, 64,
+    50, 57, 65, 57,  53, 60, 65, 60,   55, 58, 62, 58,  57, 60, 65, 60,
+    58, 62, 65, 62,  58, 62, 65, 62,   53, 57, 60, 57,  53, 60, 65, 60,
+    55, 58, 62, 58,  55, 60, 64, 60,   60, 64, 67, 64,  60, 64, 67, 58,
+    53, 60, 65, 60,  53, 60, 69, 60,   50, 57, 65, 57,  50, 57, 65, 57,
+    58, 62, 65, 62,  53, 57, 60, 57,   55, 58, 62, 58,  60, 64, 67, 64,
+    58, 62, 65, 62,  58, 62, 69, 62,   57, 60, 64, 60,  50, 57, 62, 57,
+    55, 58, 62, 58,  60, 64, 67, 64,   53, 60, 65, 69,  65,  0,  0,  0
+  ];
+
+  var bgmTimer = null, bgmStep = 0, bgmNextTime = 0;
+
+  function scheduleBgm(){
+    if (!actx || bgmMuted || isHidden || actx.state !== "running") return;
+    var horizon = actx.currentTime + 0.22;
+    if (bgmNextTime < actx.currentTime - 0.05) bgmNextTime = actx.currentTime + 0.04;
+    while (bgmNextTime < horizon) {
+      var idx = bgmStep % BGM_MELODY.length;
+      var mel = BGM_MELODY[idx];
+      var har = BGM_HARMONY[idx];
+      if (mel > 0) playKalimbaNote(mel, bgmNextTime, BGM_STEP_SEC * 2.5, 0.072, false);
+      if (har > 0) playKalimbaNote(har, bgmNextTime, BGM_STEP_SEC * 2.1, (idx % 4 === 0) ? 0.042 : 0.025, true);
+      bgmNextTime += BGM_STEP_SEC;
+      bgmStep = (bgmStep + 1) % BGM_MELODY.length;
+    }
+  }
+
+  function startBgmScheduler(){
+    if (bgmMuted || isHidden) return;
+    if (bgmTimer) return;
+    if (actx) bgmNextTime = Math.max(bgmNextTime, actx.currentTime + 0.05);
+    bgmTimer = setInterval(scheduleBgm, 100);
+  }
+
+  function stopBgmScheduler(){
+    if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+  }
+
+  // Cute SFX Building Blocks
+  function playTone(f1, f2, start, dur, vol, type){
+    if (!actx || !sfxBus) return;
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || "sine";
+    o.frequency.setValueAtTime(Math.max(40, f1), start);
+    if (f2 && f2 !== f1) o.frequency.exponentialRampToValueAtTime(Math.max(40, f2), start + dur);
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.linearRampToValueAtTime(vol, start + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    o.connect(g); g.connect(sfxBus);
+    o.start(start); o.stop(start + dur + 0.02);
+  }
+
+  function playChirpSyllable(fStart, fPeak, fEnd, start, dur, vol, type){
+    if (!actx || !sfxBus) return;
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || "sine";
+    o.frequency.setValueAtTime(fStart, start);
+    o.frequency.exponentialRampToValueAtTime(fPeak, start + dur * 0.45);
+    o.frequency.exponentialRampToValueAtTime(fEnd, start + dur);
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.linearRampToValueAtTime(vol, start + dur * 0.22);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    o.connect(g); g.connect(sfxBus);
+    o.start(start); o.stop(start + dur + 0.02);
+  }
+
+  // 1) Drop Bird: Soft "톡~ 짹" feather drop
+  function sfxDrop(tier){
+    if (muted || !ensureAudio()) return;
+    var t = actx.currentTime;
+    var pitchScale = Math.max(0.72, 1.05 - tier * 0.05);
+    playTone(540 * pitchScale, 290 * pitchScale, t, 0.085, 0.09, "sine");
+    playChirpSyllable(1450 * pitchScale, 1920 * pitchScale, 1580 * pitchScale, t + 0.015, 0.055, 0.032, "sine");
+  }
+
+  // 2) Merge Birds: Bubble-pop chime chord + Species-character cute bird chirp + Combo sparkle!
+  var MERGE_SCALE = [72, 74, 76, 77, 79, 81, 83, 84, 86, 88];
+  function sfxMerge(newTier, chain){
+    if (muted || !ensureAudio()) return;
+    var t = actx.currentTime;
+    var root = MERGE_SCALE[Math.min(9, newTier)];
+    var rf = midiHz(root);
+
+    // Bubble "퐁!" pop
+    playTone(rf * 0.52, rf * 1.04, t, 0.075, 0.10, "sine");
+    // Warm major chime harmony (Root + Major 3rd + 5th)
+    playTone(rf, rf, t + 0.03, 0.26, 0.085, "sine");
+    playTone(midiHz(root + 4), midiHz(root + 4), t + 0.055, 0.24, 0.06, "sine");
+    playTone(midiHz(root + 7), midiHz(root + 7), t + 0.08, 0.26, 0.055, "triangle");
+
+    // Species-tailored cute bird voice!
+    if (newTier <= 1) {
+      // 참새 / 작은 산새: 밝은 "짹짹!"
+      playChirpSyllable(2150, 2950, 2350, t + 0.04, 0.065, 0.05, "sine");
+      playChirpSyllable(2300, 3250, 2550, t + 0.12, 0.075, 0.052, "sine");
+    } else if (newTier === 2 || newTier === 4) {
+      // 아기 오리 / 콜덕: 귀여운 "삐약! 삐약~"
+      playChirpSyllable(1150, 1680, 1220, t + 0.04, 0.08, 0.055, "triangle");
+      playChirpSyllable(1240, 1820, 1340, t + 0.13, 0.09, 0.055, "triangle");
+    } else if (newTier === 3) {
+      // 비둘기: 포근한 "구구~"
+      playChirpSyllable(520, 640, 490, t + 0.04, 0.11, 0.07, "sine");
+      playChirpSyllable(540, 660, 480, t + 0.16, 0.13, 0.065, "sine");
+    } else if (newTier === 5) {
+      // 청둥오리: 경쾌한 "꽥꽥~"
+      playChirpSyllable(740, 920, 660, t + 0.04, 0.09, 0.05, "triangle");
+      playChirpSyllable(780, 960, 690, t + 0.14, 0.10, 0.05, "triangle");
+    } else if (newTier === 6) {
+      // 수탉: 위풍당당 미니 "꼬끼오~!"
+      playChirpSyllable(660, 880, 780, t + 0.04, 0.08, 0.055, "triangle");
+      playChirpSyllable(880, 1175, 980, t + 0.13, 0.14, 0.06, "triangle");
+    } else if (newTier === 7) {
+      // 수리부엉이: 깊고 부드러운 "부엉~"
+      playChirpSyllable(410, 490, 370, t + 0.04, 0.14, 0.08, "sine");
+      playChirpSyllable(390, 465, 340, t + 0.19, 0.16, 0.075, "sine");
+    } else {
+      // 아기 황제펭귄: 신나는 "삐요오옹~!"
+      playChirpSyllable(1280, 1960, 1540, t + 0.04, 0.10, 0.06, "sine");
+      playChirpSyllable(1520, 2340, 1880, t + 0.15, 0.13, 0.065, "sine");
+    }
+
+    // Extra twinkling glockenspiel arpeggio on Combo chain!
+    if (chain >= 2) {
+      var cBoost = Math.min(12, (chain - 1) * 2);
+      var arp = [79 + cBoost, 83 + cBoost, 86 + cBoost, 91 + cBoost];
+      for (var ci = 0; ci < arp.length; ci++) {
+        playTone(midiHz(arp[ci]), midiHz(arp[ci]), t + 0.11 + ci * 0.045, 0.22, 0.05, "sine");
+      }
+    }
+  }
+
+  // 3) Grand Emperor Penguin Ascension (+1000pts!): Sparkling fanfare + happy penguin song!
+  function sfxGrandPenguin(){
+    if (muted || !ensureAudio()) return;
+    var t = actx.currentTime;
+    var fanfare = [65, 69, 72, 77, 81, 84, 89];
+    for (var fi = 0; fi < fanfare.length; fi++) {
+      var st = t + fi * 0.065;
+      var hz = midiHz(fanfare[fi]);
+      playTone(hz, hz, st, 0.42, 0.085, "sine");
+      playTone(hz * 2, hz * 2, st, 0.18, 0.03, "triangle");
+    }
+    playChirpSyllable(1180, 1780, 1460, t + 0.18, 0.12, 0.065, "sine");
+    playChirpSyllable(1460, 2220, 1920, t + 0.32, 0.16, 0.07, "sine");
+  }
+
+  // 4) Pine Wind Item: Filtered forest breeze swoosh + fluttering chirps
+  function sfxWind(){
+    if (muted || !ensureAudio()) return;
+    var t = actx.currentTime;
+    if (noiseBuf) {
+      var src = actx.createBufferSource();
+      src.buffer = noiseBuf;
+      var bp = actx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.Q.value = 2.4;
+      bp.frequency.setValueAtTime(360, t);
+      bp.frequency.exponentialRampToValueAtTime(1250, t + 0.22);
+      bp.frequency.exponentialRampToValueAtTime(480, t + 0.48);
+      var ng = actx.createGain();
+      ng.gain.setValueAtTime(0.0001, t);
+      ng.gain.linearRampToValueAtTime(0.14, t + 0.12);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+      src.connect(bp); bp.connect(ng); ng.connect(sfxBus);
+      src.start(t); src.stop(t + 0.52);
+    }
+    playChirpSyllable(1850, 2550, 2050, t + 0.08, 0.07, 0.042, "sine");
+    playChirpSyllable(2100, 2880, 2320, t + 0.18, 0.08, 0.045, "sine");
+  }
+
+  // 5) Swap Bird Item: Cute kalimba double-chime + wing flutter
+  function sfxSwap(){
+    if (muted || !ensureAudio()) return;
+    var t = actx.currentTime;
+    playTone(midiHz(76), midiHz(76), t, 0.14, 0.075, "sine");
+    playTone(midiHz(81), midiHz(81), t + 0.06, 0.18, 0.085, "sine");
+    playChirpSyllable(1650, 2250, 1850, t + 0.05, 0.06, 0.035, "sine");
+  }
+
+  // 6) Revive: 3 little birds chirping cheerfully as they fly into the forest
+  function sfxRevive(){
+    if (muted || !ensureAudio()) return;
+    var t = actx.currentTime;
+    var notes = [72, 76, 79, 84];
+    for (var ri = 0; ri < notes.length; ri++) {
+      playTone(midiHz(notes[ri]), midiHz(notes[ri]), t + ri * 0.06, 0.26, 0.075, "sine");
+    }
+    playChirpSyllable(1950, 2700, 2250, t + 0.05, 0.065, 0.045, "sine");
+    playChirpSyllable(2150, 2950, 2450, t + 0.15, 0.065, 0.045, "sine");
+    playChirpSyllable(2350, 3200, 2700, t + 0.25, 0.075, 0.048, "sine");
+  }
+
+  // 7) Game Over: Gentle music-box descending cadence (soft, never harsh)
+  function sfxGameOver(){
+    if (muted || !ensureAudio()) return;
+    var t = actx.currentTime;
+    var cad = [72, 69, 65, 60];
+    for (var gi = 0; gi < cad.length; gi++) {
+      playTone(midiHz(cad[gi]), midiHz(cad[gi]), t + gi * 0.11, 0.32, 0.07, "triangle");
+    }
+  }
+
+  function syncAudioButtons(){
+    var bSfx = document.getElementById("b-mute");
+    var bBgm = document.getElementById("b-bgm");
+    document.getElementById("ico-wave").style.display = muted ? "none" : "block";
+    document.getElementById("ico-sfx-off").style.display = muted ? "block" : "none";
+    bSfx.classList.toggle("off-snd", muted);
+
+    document.getElementById("ico-bgm-off").style.display = bgmMuted ? "block" : "none";
+    bBgm.classList.toggle("off-snd", bgmMuted);
+  }
+
+  // Safari-Safe Geometry Helpers
+  function fillOval(c, x, y, rx, ry, rot, color){
+    c.save(); c.translate(x, y); if (rot) c.rotate(rot);
+    c.scale(Math.max(0.5, rx), Math.max(0.5, ry));
+    c.beginPath(); c.arc(0, 0, 1, 0, Math.PI * 2); c.restore();
+    c.fillStyle = color; c.fill();
+  }
+  function rBoxPath(c, x, y, w, h, r){
+    var rr = Math.min(r, w * 0.5, h * 0.5);
+    c.beginPath();
+    c.moveTo(x + rr, y); c.lineTo(x + w - rr, y); c.quadraticCurveTo(x + w, y, x + w, y + rr);
+    c.lineTo(x + w, y + h - rr); c.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    c.lineTo(x + rr, y + h); c.quadraticCurveTo(x, y + h, x, y + h - rr);
+    c.lineTo(x, y + rr); c.quadraticCurveTo(x, y, x + rr, y); c.closePath();
+  }
+  function drawWoodText(c, txt, x, y, size, fill, stroke, lw){
+    c.save();
+    c.font = "bold " + size + "px 'Jua', 'Apple SD Gothic Neo', sans-serif";
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.lineJoin = "round"; c.lineWidth = lw || 3.5;
+    c.strokeStyle = stroke || "#361d0a"; c.strokeText(txt, x, y);
+    c.fillStyle = fill || "#fff5dc"; c.fillText(txt, x, y);
+    c.restore();
+  }
+
+  var birdSprites = [];
+  function drawBirdBodyOnly(c, idx, r){
+    var b = BIRDS[idx], s;
+    if (idx === 6) {
+      c.fillStyle = "#CC1B1B"; c.beginPath();
+      c.moveTo(-r * 0.22, -r * 0.88); c.lineTo(-r * 0.17, -r * 1.12); c.lineTo(-r * 0.07, -r * 1.0);
+      c.lineTo(0, -r * 1.18); c.lineTo(r * 0.07, -r * 1.0); c.lineTo(r * 0.17, -r * 1.12); c.lineTo(r * 0.22, -r * 0.88); c.fill();
+    } else if (idx === 7) {
+      c.fillStyle = "#3A2414";
+      for (s = -1; s <= 1; s += 2) {
+        c.beginPath(); c.moveTo(s * r * 0.36, -r * 0.82); c.lineTo(s * r * 0.74, -r * 1.12); c.lineTo(s * r * 0.62, -r * 0.66); c.fill();
+      }
+    }
+
+    // Smooth, crisp radial-shaded circular body (ZERO radial border ticks/spikes)
+    var g = c.createRadialGradient(0, -r * 0.24, r * 0.08, 0, 0, r);
+    g.addColorStop(0, b.bg); g.addColorStop(0.76, b.bg); g.addColorStop(1, b.sh);
+    c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2);
+    c.fillStyle = g; c.fill();
+
+    // All plumage markings clipped cleanly inside the circular silhouette
+    c.save(); c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.clip();
+    if (idx === 0) {
+      fillOval(c, 0, -r * 0.15, r * 0.72, r * 0.58, 0, "#FFFFFF");
+      for (s = -1; s <= 1; s += 2) {
+        fillOval(c, s * r * 0.54, r * 0.24, r * 0.34, r * 0.28, 0, "rgba(212,168,158,0.30)");
+        fillOval(c, s * r * 0.90, r * 0.22, r * 0.19, r * 0.45, -s * 0.15, b.wg);
+      }
+    } else if (idx === 1) {
+      fillOval(c, 0, -r * 0.72, r * 1.02, r * 0.52, 0, "#753A1E");
+      for (s = -1; s <= 1; s += 2) { fillOval(c, s * r * 0.42, -r * 0.04, r * 0.38, r * 0.26, 0, "#FCF9F2"); fillOval(c, s * r * 0.6, -r * 0.02, r * 0.12, r * 0.1, s * 0.2, "#201A17"); fillOval(c, s * r * 0.88, r * 0.3, r * 0.26, r * 0.52, -s * 0.15, b.wg); }
+      fillOval(c, 0, r * 0.1, r * 0.19, r * 0.22, 0, "#1E1815");
+    } else if (idx === 2) {
+      fillOval(c, 0, -r * 0.78, r * 0.56, r * 0.22, 0, "rgba(175,126,28,0.22)");
+      for (s = -1; s <= 1; s += 2) fillOval(c, s * r * 0.86, r * 0.24, r * 0.22, r * 0.42, -s * 0.14, "rgba(218,166,40,0.45)");
+    } else if (idx === 3) {
+      fillOval(c, 0, -r * 0.48, r * 0.78, r * 0.58, 0, "#566170");
+      fillOval(c, 0, r * 0.03, r * 0.7, r * 0.14, 0, "rgba(38,184,136,0.72)"); fillOval(c, 0, r * 0.16, r * 0.72, r * 0.13, 0, "rgba(154,88,196,0.68)");
+      for (s = -1; s <= 1; s += 2) {
+        fillOval(c, s * r * 0.86, r * 0.34, r * 0.28, r * 0.55, -s * 0.14, "#8E9AA7");
+        c.strokeStyle = "#1F242B"; c.lineWidth = r * 0.065; c.beginPath();
+        c.moveTo(s * r * 0.62, r * 0.24); c.lineTo(s * r * 1.02, r * 0.16); c.moveTo(s * r * 0.6, r * 0.4); c.lineTo(s * r * 1.02, r * 0.33); c.stroke();
+      }
+    } else if (idx === 4) {
+      for (s = -1; s <= 1; s += 2) fillOval(c, s * r * 0.4, -r * 0.03, r * 0.34, r * 0.28, 0, "#FFFFFF");
+    } else if (idx === 5) {
+      fillOval(c, 0, r * 0.26, r * 0.82, r * 0.45, 0, "#68291A");
+      var mg = c.createLinearGradient(0, -r, 0, 0); mg.addColorStop(0, "#1FA872"); mg.addColorStop(1, "#073928");
+      c.fillStyle = mg; c.fillRect(-r, -r, r * 2, r * 0.94);
+      c.strokeStyle = "#FAF8F2"; c.lineWidth = r * 0.065; c.beginPath(); c.moveTo(-r * 0.9, -r * 0.06); c.quadraticCurveTo(0, r * 0.08, r * 0.9, -r * 0.06); c.stroke();
+    } else if (idx === 6) {
+      var hg = c.createLinearGradient(0, -r, 0, r * 0.3); hg.addColorStop(0, "#F7BE36"); hg.addColorStop(1, "#A13614");
+      c.fillStyle = hg; c.beginPath(); c.moveTo(-r, -r); c.lineTo(r, -r); c.lineTo(r, r * 0.05);
+      for (var hx = 4; hx >= -4; hx--) { c.lineTo((hx - 0.5) * r * 0.25, r * 0.28); c.lineTo((hx - 1) * r * 0.25, r * 0.05); }
+      c.fill();
+      for (s = -1; s <= 1; s += 2) { fillOval(c, s * r * 0.33, -r * 0.28, r * 0.15, r * 0.14, 0, "#C91E1E"); fillOval(c, s * r * 0.12, r * 0.04, r * 0.095, r * 0.17, -s * 0.16, "#CC1B1B"); }
+    } else if (idx === 7) {
+      fillOval(c, 0, r * 0.12, r * 0.32, r * 0.14, 0, "#F5EDE0");
+      c.strokeStyle = "#2E1C0F"; c.lineWidth = Math.max(1.2, r * 0.035);
+      for (var orow = 0; orow < 3; orow++) for (var ok = -2; ok <= 2; ok++) {
+        var sx = ok * r * 0.22 + (orow % 2) * r * 0.08, sy = r * (0.24 + orow * 0.21);
+        c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx, sy + r * 0.12); c.stroke();
+      }
+      for (s = -1; s <= 1; s += 2) fillOval(c, s * r * 0.31, -r * 0.22, r * 0.31, r * 0.29, 0, "#E2C69D");
+    } else if (idx === 8) {
+      c.fillStyle = "#32373F"; c.beginPath(); c.moveTo(-r, -r * 0.18); c.quadraticCurveTo(0, r * 0.14, r, -r * 0.18); c.lineTo(r, -r); c.lineTo(-r, -r); c.fill();
+      fillOval(c, -r * 0.24, -r * 0.26, r * 0.27, r * 0.24, -0.08, "#FAF8F2");
+      fillOval(c, r * 0.24, -r * 0.26, r * 0.27, r * 0.24, 0.08, "#FAF8F2");
+      fillOval(c, 0, -r * 0.19, r * 0.24, r * 0.17, 0, "#FAF8F2");
+      fillOval(c, 0, -r * 0.56, r * 0.22, r * 0.18, 0, "#32373F");
+    } else if (idx === 9) {
+      var pg = c.createLinearGradient(0, -r * 0.22, 0, r); pg.addColorStop(0, "#FFE98A"); pg.addColorStop(0.35, "#FFFDF2"); pg.addColorStop(1, "#DAD7CE");
+      fillOval(c, 0, r * 0.15, r * 0.72, r * 0.88, 0, pg);
+      c.fillStyle = "#17212D"; c.beginPath();
+      c.moveTo(-r, -r); c.lineTo(r, -r); c.lineTo(r, r); c.lineTo(r * 0.7, r);
+      c.quadraticCurveTo(r * 0.7, r * 0.1, r * 0.38, -r * 0.08); c.quadraticCurveTo(0, r * 0.05, -r * 0.38, -r * 0.08);
+      c.quadraticCurveTo(-r * 0.7, r * 0.1, -r * 0.7, r); c.lineTo(-r, r); c.fill();
+      for (s = -1; s <= 1; s += 2) fillOval(c, s * r * 0.42, -r * 0.18, r * 0.18, r * 0.26, -s * 0.26, "rgba(255,164,32,0.88)");
+    }
+    c.restore();
+
+    var er = r * b.er;
+    for (s = -1; s <= 1; s += 2) {
+      var ex = s * r * b.ex, ey = r * b.ey;
+      fillOval(c, ex, ey, er * 1.18, er * 1.18, 0, "rgba(30,20,12,0.34)");
+      fillOval(c, ex, ey, er, er, 0, b.ir);
+      fillOval(c, ex - s * er * 0.05, ey, er * 0.62, er * 0.62, 0, "#0A0807");
+      fillOval(c, ex - er * 0.28, ey - er * 0.28, er * 0.24, er * 0.18, -0.3, "#FFFFFF");
+    }
+    if (idx === 7) {
+      c.strokeStyle = "#3B2514"; c.lineWidth = r * 0.052; c.beginPath(); c.moveTo(-r * 0.52, -r * 0.36); c.quadraticCurveTo(0, -r * 0.18, r * 0.52, -r * 0.36); c.stroke();
+    }
+    var by = r * (b.ey + 0.11);
+    if (b.bk === "bill") {
+      fillOval(c, 0, by + r * 0.03, r * 0.26, r * 0.13, 0, b.bc);
+      fillOval(c, -r * 0.08, by, Math.max(1, r * 0.025), Math.max(0.8, r * 0.016), 0, "rgba(50,25,10,0.65)");
+      fillOval(c, r * 0.08, by, Math.max(1, r * 0.025), Math.max(0.8, r * 0.016), 0, "rgba(50,25,10,0.65)");
+    } else if (b.bk === "cere") {
+      c.fillStyle = b.bc; c.beginPath(); c.moveTo(-r * 0.11, by); c.quadraticCurveTo(0, by - r * 0.11, r * 0.11, by); c.quadraticCurveTo(0, by + r * 0.14, -r * 0.11, by); c.fill();
+      fillOval(c, -r * 0.045, by - r * 0.06, r * 0.055, r * 0.036, -0.2, "#F7F6F2");
+      fillOval(c, r * 0.045, by - r * 0.06, r * 0.055, r * 0.036, 0.2, "#F7F6F2");
+    } else if (b.bk === "peng") {
+      c.fillStyle = "#F4726A"; c.beginPath(); c.moveTo(-r * 0.1, by); c.quadraticCurveTo(0, by + r * 0.2, r * 0.1, by); c.fill();
+      c.fillStyle = b.bc; c.beginPath(); c.moveTo(-r * 0.1, by - r * 0.02); c.quadraticCurveTo(0, by - r * 0.14, r * 0.1, by - r * 0.02); c.quadraticCurveTo(0, by + r * 0.13, -r * 0.1, by - r * 0.02); c.fill();
+    } else {
+      var bw = r * (idx === 0 ? 0.09 : 0.12), bh = r * (b.bk === "hook" ? 0.16 : 0.12);
+      c.fillStyle = b.bc; c.beginPath(); c.moveTo(-bw, by); c.quadraticCurveTo(0, by - bh * 0.85, bw, by); c.quadraticCurveTo(0, by + bh, -bw, by); c.fill();
+    }
+    // Clean 1px soft contour outline
+    c.strokeStyle = b.bd; c.lineWidth = 1.05;
+    c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.stroke();
+  }
+
+  function buildBirdSprites(){
+    birdSprites = [];
+    for (var i = 0; i < 10; i++) {
+      var r = BIRDS[i].r, pad = Math.ceil(r * 0.28) + 4, sz = (r + pad) * 2;
+      var sc = document.createElement("canvas");
+      sc.width = sz * 2; sc.height = sz * 2;
+      var sctx = sc.getContext("2d");
+      sctx.scale(2, 2); sctx.translate(sz * 0.5, sz * 0.5);
+      drawBirdBodyOnly(sctx, i, r);
+      birdSprites.push({ cv: sc, half: sz * 0.5 });
+    }
+  }
+
+  function drawBird(c, idx, r, anim){
+    var b = BIRDS[idx], s, wOpen = anim ? anim.w : 0, tm = anim ? anim.t : 0, bl = anim ? anim.b : 0, pop = anim ? anim.p : 1;
+    var customFlap = anim && typeof anim.flap === "number" ? anim.flap : null;
+    c.save();
+    if (pop && pop !== 1) c.scale(pop, 2 - pop);
+    var scaleRatio = r / b.r;
+    if (Math.abs(scaleRatio - 1) > 0.01) c.scale(scaleRatio, scaleRatio);
+    var br = b.r;
+
+    if (wOpen > 0.03) {
+      var flp = customFlap !== null ? customFlap : (Math.sin(tm * 24) * 0.55 * wOpen);
+      for (s = -1; s <= 1; s += 2) {
+        fillOval(c, s * br * 0.92, -br * 0.03, br * (0.28 + 0.22 * wOpen), br * 0.20, s * (0.22 + flp), b.wg);
+      }
+    }
+    var sp = birdSprites[idx];
+    if (sp) c.drawImage(sp.cv, -sp.half, -sp.half, sp.half * 2, sp.half * 2);
+    else drawBirdBodyOnly(c, idx, br);
+
+    if (bl > 0.05) {
+      var er = br * b.er;
+      for (s = -1; s <= 1; s += 2) {
+        var ex = s * br * b.ex, ey = br * b.ey;
+        fillOval(c, ex, ey, er * 1.24, er * 1.24 * bl, 0, b.lid);
+        if (bl > 0.65) {
+          c.strokeStyle = "rgba(32,20,12,0.6)"; c.lineWidth = Math.max(1, br * 0.032);
+          c.beginPath(); c.moveTo(ex - er * 0.85, ey); c.quadraticCurveTo(ex, ey + er * 0.3, ex + er * 0.85, ey); c.stroke();
+        }
+      }
+    }
+    c.restore();
+  }
+
+  var bgBuf = null, nestBackBuf = null, nestFrontBuf = null;
+  function drawMossTuft(c, x, y, sc){
+    fillOval(c, x, y, 10 * sc, 5.5 * sc, 0.1, "#4e7c2c");
+    fillOval(c, x - 4 * sc, y + 1 * sc, 6.5 * sc, 4 * sc, -0.2, "#6aa13c");
+    fillOval(c, x + 4 * sc, y - 1 * sc, 6 * sc, 3.8 * sc, 0.25, "#87bd52");
+  }
+  function drawLeaf(c, x, y, rot, sc, col){
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(sc, sc);
+    c.fillStyle = col || "#6aa33c";
+    c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(7, -5, 15, 0); c.quadraticCurveTo(7, 5, 0, 0); c.fill();
+    c.strokeStyle = "rgba(32,58,15,0.45)"; c.lineWidth = 0.9;
+    c.beginPath(); c.moveTo(1, 0); c.lineTo(13, 0); c.stroke();
+    c.restore();
+  }
+
+  function buildSceneBuffers(){
+    bgBuf = document.createElement("canvas"); bgBuf.width = LW * 2; bgBuf.height = LH * 2;
+    var bc = bgBuf.getContext("2d"); bc.scale(2, 2);
+
+    var sky = bc.createLinearGradient(0, 0, 0, LH);
+    sky.addColorStop(0, "#d7efc2"); sky.addColorStop(0.55, "#e9f4d5"); sky.addColorStop(1, "#bbd69c");
+    bc.fillStyle = sky; bc.fillRect(0, 0, LW, LH);
+
+    for (var sb = 0; sb < 3; sb++) {
+      var sg = bc.createLinearGradient(60 + sb * 80, 0, 150 + sb * 90, 270);
+      sg.addColorStop(0, "rgba(255,250,210,0.34)"); sg.addColorStop(1, "rgba(255,250,210,0)");
+      bc.fillStyle = sg;
+      bc.beginPath(); bc.moveTo(45 + sb * 82, 0); bc.lineTo(95 + sb * 82, 0);
+      bc.lineTo(185 + sb * 88, 280); bc.lineTo(115 + sb * 88, 280); bc.closePath(); bc.fill();
+    }
+
+    var trees = [[55,180,26,"#9ec488"],[125,162,22,"#a8cc93"],[235,168,28,"#9ec488"],[300,185,24,"#96bd80"]];
+    for (var ti = 0; ti < trees.length; ti++) {
+      var tr = trees[ti];
+      bc.fillStyle = "#8aa977"; bc.fillRect(tr[0] - 6, tr[1], 12, 160);
+      fillOval(bc, tr[0], tr[1] - 12, tr[2] * 1.4, tr[2] * 1.1, 0, tr[3]);
+      fillOval(bc, tr[0] - 14, tr[1] + 4, tr[2], tr[2] * 0.85, 0, tr[3]);
+      fillOval(bc, tr[0] + 15, tr[1] + 6, tr[2], tr[2] * 0.85, 0, tr[3]);
+    }
+
+    bc.fillStyle = "rgba(128,94,61,0.36)";
+    bc.beginPath(); bc.moveTo(22, 186); bc.lineTo(66, 152); bc.lineTo(112, 186); bc.closePath(); bc.fill();
+    bc.fillRect(32, 186, 68, 56);
+    bc.fillStyle = "rgba(255,234,170,0.45)"; bc.fillRect(56, 198, 18, 18);
+
+    var pL = bc.createLinearGradient(0, 0, 18, 0);
+    pL.addColorStop(0, "#4b2c13"); pL.addColorStop(0.7, "#754822"); pL.addColorStop(1, "#3b200c");
+    bc.fillStyle = pL; bc.fillRect(0, 0, 14, LH);
+    var pR = bc.createLinearGradient(LW - 14, 0, LW, 0);
+    pR.addColorStop(0, "#3b200c"); pR.addColorStop(0.3, "#754822"); pR.addColorStop(1, "#4b2c13");
+    bc.fillStyle = pR; bc.fillRect(LW - 14, 0, 14, LH);
+
+    drawLeaf(bc, 14, 24, 0.35, 1.3, "#5d9232"); drawLeaf(bc, 14, 42, 0.7, 1.0, "#7ab349");
+    drawLeaf(bc, LW - 14, 26, 2.75, 1.3, "#5d9232"); drawLeaf(bc, LW - 14, 44, 2.4, 1.0, "#7ab349");
+
+    var brG = bc.createLinearGradient(0, 386, 0, 420);
+    brG.addColorStop(0, "#6e4421"); brG.addColorStop(0.5, "#543216"); brG.addColorStop(1, "#381f0b");
+    bc.fillStyle = brG;
+    bc.beginPath(); bc.moveTo(0, 398); bc.quadraticCurveTo(180, 380, 360, 394);
+    bc.lineTo(360, 420); bc.lineTo(0, 420); bc.closePath(); bc.fill();
+
+    var signs = [{ x: 24, w: 102, lbl: "SCORE" }, { x: 134, w: 102, lbl: "BEST" }];
+    for (var si = 0; si < signs.length; si++) {
+      var sg2 = signs[si];
+      bc.strokeStyle = "#8c673e"; bc.lineWidth = 2.6;
+      bc.beginPath(); bc.moveTo(sg2.x + 16, 0); bc.lineTo(sg2.x + 16, 16);
+      bc.moveTo(sg2.x + sg2.w - 16, 0); bc.lineTo(sg2.x + sg2.w - 16, 16); bc.stroke();
+      var lg = bc.createLinearGradient(0, 12, 0, 56);
+      lg.addColorStop(0, "#9d6836"); lg.addColorStop(0.5, "#7d4f25"); lg.addColorStop(1, "#5c3718");
+      rBoxPath(bc, sg2.x, 12, sg2.w, 43, 9);
+      bc.fillStyle = lg; bc.fill();
+      bc.lineWidth = 2.2; bc.strokeStyle = "#361d0a"; bc.stroke();
+      rBoxPath(bc, sg2.x + 3, 15, sg2.w - 6, 37, 6);
+      bc.strokeStyle = "rgba(255,225,178,0.28)"; bc.lineWidth = 1.2; bc.stroke();
+      fillOval(bc, sg2.x + 16, 16, 3.2, 2.5, 0, "#bfa074");
+      fillOval(bc, sg2.x + sg2.w - 16, 16, 3.2, 2.5, 0, "#bfa074");
+      drawWoodText(bc, sg2.lbl, sg2.x + sg2.w * 0.5, 23, 11, "#ffe3a3", "#3a1f0a", 2.8);
+    }
+
+    var bx = 298;
+    bc.strokeStyle = "#8c673e"; bc.lineWidth = 2.8;
+    bc.beginPath(); bc.moveTo(bx, 0); bc.lineTo(bx, 15); bc.stroke();
+    var bhG = bc.createLinearGradient(bx - 30, 22, bx + 30, 74);
+    bhG.addColorStop(0, "#b87e46"); bhG.addColorStop(1, "#7f5025");
+    bc.fillStyle = bhG; bc.strokeStyle = "#381e0a"; bc.lineWidth = 2.2;
+    bc.beginPath();
+    bc.moveTo(bx, 13); bc.lineTo(bx + 31, 31); bc.lineTo(bx + 26, 72);
+    bc.lineTo(bx - 26, 72); bc.lineTo(bx - 31, 31); bc.closePath();
+    bc.fill(); bc.stroke();
+    rBoxPath(bc, bx - 31, 69, 62, 7, 3);
+    bc.fillStyle = "#693e1a"; bc.fill(); bc.stroke();
+    bc.beginPath();
+    bc.moveTo(bx - 38, 33); bc.lineTo(bx, 9); bc.lineTo(bx + 38, 33);
+    bc.lineTo(bx + 33, 38); bc.lineTo(bx, 17); bc.lineTo(bx - 33, 38); bc.closePath();
+    bc.fillStyle = "#6c3f1b"; bc.fill(); bc.stroke();
+    drawMossTuft(bc, bx + 16, 19, 0.72);
+    fillOval(bc, bx, 51, 16.5, 16.5, 0, "#281508");
+    bc.strokeStyle = "#4d2b12"; bc.lineWidth = 2;
+    bc.beginPath(); bc.arc(bx, 51, 16.5, 0, Math.PI * 2); bc.stroke();
+    drawWoodText(bc, "NEXT", bx, 28, 10, "#ffe4a8", "#351c08", 2.6);
+
+    // Nest Back Cavity
+    nestBackBuf = document.createElement("canvas"); nestBackBuf.width = LW * 2; nestBackBuf.height = LH * 2;
+    var nb = nestBackBuf.getContext("2d"); nb.scale(2, 2);
+    var cavG = nb.createLinearGradient(0, DANGER, 0, NB + 12);
+    cavG.addColorStop(0, "rgba(74,45,20,0.06)");
+    cavG.addColorStop(0.5, "rgba(68,40,17,0.25)");
+    cavG.addColorStop(1, "rgba(48,27,10,0.62)");
+    nb.fillStyle = cavG;
+    nb.beginPath();
+    nb.moveTo(NL - 8, DANGER + 4);
+    nb.lineTo(NL - 8, NB - 28);
+    nb.quadraticCurveTo(NL - 6, NB + 10, NL + 36, NB + 10);
+    nb.lineTo(NR - 36, NB + 10);
+    nb.quadraticCurveTo(NR + 6, NB + 10, NR + 8, NB - 28);
+    nb.lineTo(NR + 8, DANGER + 4);
+    nb.closePath();
+    nb.fill();
+
+    // Front Braided Side Walls & Woven Twig/Moss Bottom Cradle
+    var twigCols = ["#5b3718", "#754923", "#8d5b2e", "#482a11", "#9e6a3a"];
+    nestFrontBuf = document.createElement("canvas"); nestFrontBuf.width = LW * 2; nestFrontBuf.height = LH * 2;
+    var nf = nestFrontBuf.getContext("2d"); nf.scale(2, 2);
+    nf.lineCap = "round";
+
+    for (var side = 0; side < 2; side++) {
+      var sx0 = side === 0 ? NL - 6 : NR + 6, dir = side === 0 ? 1 : -1;
+      for (var wy = DANGER + 2; wy < NB - 6; wy += 9) {
+        nf.strokeStyle = twigCols[(wy + side) % twigCols.length];
+        nf.lineWidth = 3.8 + (wy % 3);
+        nf.beginPath();
+        nf.moveTo(sx0 - dir * 5, wy - 6);
+        nf.quadraticCurveTo(sx0 + dir * ((wy % 2) * 5), wy + 8, sx0 - dir * 2, wy + 22);
+        nf.stroke();
+      }
+    }
+    for (var layer = 0; layer < 52; layer++) {
+      var frac = (layer * 29) % 100 / 100;
+      var cx1 = (NL - 14) + frac * (NR - NL + 28 - 65), cx2 = cx1 + 52 + (layer % 4) * 14;
+      var cy = NB - 1 + (layer % 6) * 3.4 - Math.sin(((cx1 + cx2) * 0.5 - NL) / (NR - NL) * Math.PI) * 3;
+      nf.strokeStyle = twigCols[layer % twigCols.length];
+      nf.lineWidth = 3.0 + (layer % 3) * 1.2;
+      nf.beginPath();
+      nf.moveTo(cx1, cy + ((layer % 2) ? -4 : 3));
+      nf.quadraticCurveTo((cx1 + cx2) * 0.5, cy + 5, cx2, cy + ((layer % 2) ? 3 : -4));
+      nf.stroke();
+    }
+    var mossPts = [[NL - 4, DANGER + 18, 0.85], [NL + 2, NB - 38, 0.9], [NL + 36, NB + 6, 1.1], [156, NB + 10, 1.05], [248, NB + 8, 1.1], [NR - 2, NB - 46, 0.85], [NR + 4, DANGER + 26, 0.85]];
+    for (var mi = 0; mi < mossPts.length; mi++) drawMossTuft(nf, mossPts[mi][0], mossPts[mi][1], mossPts[mi][2]);
+    drawLeaf(nf, NL + 14, NB + 5, -0.25, 0.95, "#6aa63b");
+    drawLeaf(nf, NR - 16, NB + 4, 3.35, 0.95, "#6aa63b");
+    drawLeaf(nf, 195, NB + 12, 0.18, 0.9, "#7bb84a");
+  }
+
+  // Game State + Waiting Bird Hover Blink & Feather Dust State
+  var birds = [], parts = [], hoverDust = [], popups = [], motes = [];
+  var score = 0, best = sGet("bn_best_cabin", 0), seen = sGet("bn_seen_cabin", { "0": true });
+  var curT = 0, nxtT = 1, aimX = LW / 2, prevAimX = LW / 2, cd = 0, windN = 3, swapN = 3;
+  var waitBlinkNext = 1.8 + Math.random() * 2.0, waitBlinkProg = 0, waitDouble = false;
+  var hoverDustTimer = 0.45, hoverSide = 1;
+  var over = false, revUsed = false, overT = 0, chainCount = 0;
+  var keyL = false, keyR = false, lastTouch = 0, tToast = null, uid = 1, gTime = 0;
+
+  for (var m0 = 0; m0 < 14; m0++) {
+    motes.push({ x: 24 + Math.random() * 312, y: 30 + Math.random() * 330, r: 1.2 + Math.random() * 1.8, ph: Math.random() * 6.28, sp: 6 + Math.random() * 10 });
+  }
+
+  function toast(msg){
+    var el = document.getElementById("toast"); el.textContent = msg; el.style.display = "block";
+    if (tToast) clearTimeout(tToast);
+    tToast = setTimeout(function(){ el.style.display = "none"; }, 1800);
+  }
+  function isModal(){ return document.getElementById("m-dex").classList.contains("open") || document.getElementById("m-over").classList.contains("open"); }
+  function clampAim(x){ var r = BIRDS[curT].r; return Math.max(NL + r + 2, Math.min(NR - r - 2, x)); }
+
+  function updUI(){
+    document.getElementById("c-wind").textContent = "x" + windN;
+    document.getElementById("c-swap").textContent = "x" + swapN;
+  }
+
+  function addPopup(x, y, txt, col, sz){
+    popups.push({ x: x, y: y, txt: txt, col: col || "#fff6db", sz: sz || 15, life: 1 });
+  }
+
+  function spawnHoverDust(){
+    if (over || cd > 0 || hoverDust.length >= 8) return;
+    var sp = BIRDS[curT], ar = sp.r, ax = clampAim(aimX);
+    var hoverY = 76 + Math.sin(gTime * 14 - 0.5) * 2.2;
+    hoverSide = -hoverSide;
+    var isFleck = Math.random() < 0.5;
+    hoverDust.push({
+      x: ax + hoverSide * (ar * (0.72 + Math.random() * 0.35)),
+      y: hoverY + ar * 0.1 + (Math.random() - 0.5) * 4,
+      vx: hoverSide * (0.18 + Math.random() * 0.25),
+      vy: 0.32 + Math.random() * 0.28,
+      sz: isFleck ? (2.5 + Math.random() * 1.3) : (1.4 + Math.random() * 0.8),
+      fleck: isFleck,
+      col: sp.p[Math.floor(Math.random() * sp.p.length)],
+      ph: Math.random() * 6.28,
+      rot: Math.random() * 6.28,
+      life: 1.0
+    });
+  }
+
+  function spawnFeathers(x, y, t, count){
+    var sp = BIRDS[t], n = count || 12;
+    for (var i = 0; i < n; i++) {
+      var a = (i / n) * Math.PI * 2 + Math.random() * 0.4, v = 1.2 + Math.random() * 2.5;
+      parts.push({
+        x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.2,
+        sz: 2.8 + Math.random() * (2.6 + t * 0.25), col: sp.p[i % sp.p.length],
+        down: i % 3 === 0, ph: Math.random() * 6.28, rot: Math.random() * 6.28, life: 1
+      });
+    }
+  }
+
+  function dropBird(){
+    ensureAudio();
+    if (over || cd > 0 || isModal()) return;
+    var droppedT = curT;
+    var r = BIRDS[curT].r; aimX = clampAim(aimX);
+    var sx = Math.max(NL + r + 1, Math.min(NR - r - 1, aimX + (Math.random() - 0.5) * 1.8));
+    var svx = (Math.random() - 0.5) * 0.26;
+    chainCount = 0;
+    birds.push({
+      id: uid++, t: curT, x: sx, y: 78, vx: svx, vy: 1.35, r: r, m: r * r,
+      ang: 0, va: 0, air: true, wOpen: 1, pop: 1, bWait: 5 + Math.random() * 5, bProg: 0
+    });
+    seen[curT] = true;
+    sfxDrop(droppedT);
+    curT = nxtT; nxtT = Math.floor(Math.random() * 4); aimX = clampAim(aimX);
+    waitBlinkProg = 0; waitBlinkNext = 1.4 + Math.random() * 2.4;
+    cd = 0.36; updUI();
+  }
+
+  function useWind(){
+    ensureAudio();
+    if (over || isModal()) return;
+    if (windN <= 0) { toast("솔바람 아이템을 모두 사용했어요!"); return; }
+    windN--; sfxWind();
+    for (var i = 0; i < birds.length; i++) {
+      var b = birds[i]; b.vy -= 3.7 + Math.random() * 1.8; b.vx += (Math.random() - 0.5) * 5.8; b.wOpen = 1;
+    }
+    toast("숲속 솔바람이 불어 새들이 파닥거려요!"); updUI();
+  }
+
+  function useSwap(){
+    ensureAudio();
+    if (over || isModal()) return;
+    if (swapN <= 0) { toast("새 교체 아이템을 모두 사용했어요!"); return; }
+    swapN--; var tmp = curT; curT = nxtT; nxtT = tmp; aimX = clampAim(aimX);
+    spawnHoverDust();
+    sfxSwap(); updUI();
+  }
+
+  function openDex(){
+    ensureAudio();
+    var list = document.getElementById("dlist"); list.innerHTML = "";
+    for (var i = 0; i < 10; i++) {
+      var row = document.createElement("div"); row.className = "ditem";
+      var ic = document.createElement("canvas"); ic.width = 76; ic.height = 76; ic.className = "dicon";
+      var icx = ic.getContext("2d");
+      icx.save(); icx.translate(38, 40); drawBird(icx, i, 26, null); icx.restore();
+      var badge = seen[i] ? "<span class='seen-tag'>등장함</span>" : "";
+      var txt = document.createElement("div"); txt.style.flex = "1";
+      txt.innerHTML = "<div style='font-size:14px;color:#3a200b;'>" + (i + 1) + "단계. " + BIRDS[i].n +
+        " <span style='font-size:11px;color:#7a5633;'>(" + BIRDS[i].w + ")</span>" + badge + "</div>" +
+        "<div style='font-size:11.5px;color:#5c3f24;margin-top:3px;line-height:1.35;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:600;'>" + BIRDS[i].f + "</div>";
+      row.appendChild(ic); row.appendChild(txt); list.appendChild(row);
+    }
+    document.getElementById("m-dex").classList.add("open");
+  }
+
+  function resetGame(){
+    ensureAudio();
+    birds = []; parts = []; hoverDust = []; popups = []; score = 0; curT = 0; nxtT = Math.floor(Math.random() * 3);
+    windN = 3; swapN = 3; over = false; revUsed = false; overT = 0; chainCount = 0; aimX = LW / 2;
+    document.getElementById("b-rev").style.display = "flex";
+    document.getElementById("m-over").classList.remove("open"); updUI();
+  }
+
+  function reviveGame(){
+    ensureAudio();
+    if (revUsed) return;
+    revUsed = true;
+    birds.sort(function(a, b){ return a.t - b.t || a.y - b.y; });
+    var rem = Math.min(3, birds.length);
+    for (var i = 0; i < rem; i++) spawnFeathers(birds[i].x, birds[i].y, birds[i].t, 10);
+    birds.splice(0, rem);
+    over = false; overT = 0;
+    document.getElementById("m-over").classList.remove("open");
+    document.getElementById("b-rev").style.display = "none";
+    sfxRevive(); toast("작은 새 3마리가 숲으로 날아가 공간이 생겼어요!");
+  }
+
+  function toggleBgm(){
+    bgmMuted = !bgmMuted;
+    sSet("bn_bgm_muted", bgmMuted);
+    ensureAudio();
+    if (bgmBus && actx) {
+      bgmBus.gain.setTargetAtTime(bgmMuted ? 0.0001 : 0.48, actx.currentTime, 0.05);
+    }
+    if (bgmMuted) stopBgmScheduler();
+    else startBgmScheduler();
+    syncAudioButtons();
+    toast(bgmMuted ? "오르골 배경음악을 껐어요" : "오르골 배경음악을 켰어요");
+  }
+
+  function toggleSfx(){
+    muted = !muted;
+    sSet("bn_sfx_muted", muted);
+    ensureAudio();
+    if (!muted) sfxSwap();
+    syncAudioButtons();
+    toast(muted ? "새소리 효과음을 껐어요" : "새소리 효과음을 켰어요");
+  }
+
+  function update(dt){
+    gTime += dt;
+    if (keyL) aimX = clampAim(aimX - 225 * dt);
+    if (keyR) aimX = clampAim(aimX + 225 * dt);
+    if (cd > 0) cd = Math.max(0, cd - dt);
+
+    // Waiting Bird Hover Animations: Random Eye Blinking + Gentle Feather Dust Wisps
+    if (!over && cd <= 0) {
+      if (waitBlinkProg > 0) {
+        waitBlinkProg += dt * (Math.PI / 0.17);
+        if (waitBlinkProg >= Math.PI) {
+          waitBlinkProg = 0;
+          if (waitDouble) {
+            waitDouble = false;
+            waitBlinkNext = 0.11;
+          } else {
+            waitDouble = Math.random() < 0.24;
+            waitBlinkNext = 1.6 + Math.random() * 2.6;
+          }
+        }
+      } else {
+        waitBlinkNext -= dt;
+        if (waitBlinkNext <= 0) waitBlinkProg = 0.02;
+      }
+
+      var movedDist = Math.abs(aimX - prevAimX);
+      hoverDustTimer -= dt + movedDist * 0.004;
+      if (hoverDustTimer <= 0) {
+        spawnHoverDust();
+        hoverDustTimer = 0.42 + Math.random() * 0.33;
+      }
+    }
+    prevAimX = aimX;
+
+    for (var hi = hoverDust.length - 1; hi >= 0; hi--) {
+      var hd = hoverDust[hi];
+      hd.y += hd.vy * (dt * 60) * 0.45;
+      hd.x += hd.vx * (dt * 60) * 0.3 + Math.sin(gTime * 5.5 + hd.ph) * 0.26;
+      hd.rot += 0.035;
+      hd.life -= dt / 1.1;
+      if (hd.life <= 0) hoverDust.splice(hi, 1);
+    }
+
+    var sub = 4, grav = 0.36 / sub, i, j, s;
+    for (s = 0; s < sub; s++) {
+      for (i = 0; i < birds.length; i++) {
+        var b = birds[i];
+        b.vy += grav * (b.air ? 0.72 : 1);
+        b.x += b.vx / sub; b.y += b.vy / sub;
+        if (!b.air) b.va += ((b.vx / Math.max(11, b.r)) * 0.65 - b.va) * 0.25;
+        b.ang += b.va / sub;
+        b.vx *= 0.997; b.va *= 0.96;
+
+        if (b.x - b.r < NL) { b.x = NL + b.r; b.vx = Math.abs(b.vx) * 0.36; }
+        if (b.x + b.r > NR) { b.x = NR - b.r; b.vx = -Math.abs(b.vx) * 0.36; }
+        var cornerLift = 0;
+        if (b.x < NL + 34) cornerLift = (NL + 34 - b.x) * 0.28;
+        else if (b.x > NR - 34) cornerLift = (b.x - (NR - 34)) * 0.28;
+        var floorY = NB - cornerLift;
+        if (b.y + b.r > floorY) {
+          b.y = floorY - b.r; b.vy = -Math.abs(b.vy) * 0.16; b.vx *= 0.94;
+          if (b.x < NL + 34) b.vx += 0.08;
+          else if (b.x > NR - 34) b.vx -= 0.08;
+          b.va = (b.vx / Math.max(11, b.r)) * 0.7; b.air = false;
+        }
+      }
+
+      var mA = -1, mB = -1;
+      for (i = 0; i < birds.length; i++) {
+        for (j = i + 1; j < birds.length; j++) {
+          var A = birds[i], B = birds[j], dx = B.x - A.x, dy = B.y - A.y, d2 = dx * dx + dy * dy, md = A.r + B.r;
+          if (d2 < md * md) {
+            A.air = false; B.air = false;
+            if (A.t === B.t && mA < 0) { mA = i; mB = j; break; }
+            var d = Math.sqrt(d2) || 0.001;
+            if (Math.abs(dx) < md * 0.08 && Math.abs(dy) > md * 0.48) {
+              var topB = A.y < B.y ? A : B, botB = A.y < B.y ? B : A;
+              var dir = dx === 0 ? ((topB.id % 2) ? 1 : -1) : (dx > 0 ? (B === topB ? 1 : -1) : (B === topB ? -1 : 1));
+              if (topB.x - topB.r < NL + 16) dir = 1;
+              else if (topB.x + topB.r > NR - 16) dir = -1;
+              topB.vx += dir * 0.35;
+              botB.vx -= dir * 0.12 * (topB.m / botB.m);
+              dx = B.x - A.x + (B === topB ? dir : -dir) * (md * 0.07);
+              d = Math.sqrt(dx * dx + dy * dy) || 0.001;
+            }
+            var nx = dx / d, ny = dy / d, ov = md - d;
+            var tm = A.m + B.m, rA = B.m / tm, rB = A.m / tm;
+            A.x -= nx * ov * rA; A.y -= ny * ov * rA;
+            B.x += nx * ov * rB; B.y += ny * ov * rB;
+            var rvx = B.vx - A.vx, rvy = B.vy - A.vy, vn = rvx * nx + rvy * ny;
+            if (vn < 0) {
+              var imp = -(1.18) * vn / (1 / A.m + 1 / B.m);
+              A.vx -= (imp * nx) / A.m; A.vy -= (imp * ny) / A.m;
+              B.vx += (imp * nx) / B.m; B.vy += (imp * ny) / B.m;
+              var tx = -ny, ty = nx, vt = (B.vx - A.vx) * tx + (B.vy - A.vy) * ty;
+              var fImp = -vt * 0.03 / (1 / A.m + 1 / B.m);
+              A.vx -= (fImp * tx) / A.m; B.vx += (fImp * tx) / B.m;
+              A.va = Math.max(-0.14, Math.min(0.14, (A.vx / A.r) * 0.65));
+              B.va = Math.max(-0.14, Math.min(0.14, (B.vx / B.r) * 0.65));
+            }
+          }
+        }
+        if (mA >= 0) break;
+      }
+
+      if (mA >= 0) {
+        var b1 = birds[mA], b2 = birds[mB], mx = (b1.x + b2.x) * 0.5, my = (b1.y + b2.y) * 0.5, nt = b1.t + 1;
+        birds.splice(mB, 1); birds.splice(mA, 1);
+        chainCount++;
+        var bonusMult = chainCount >= 2 ? chainCount : 1;
+        if (nt < 10) {
+          var nr = BIRDS[nt].r;
+          birds.push({
+            id: uid++, t: nt, x: Math.max(NL + nr, Math.min(NR - nr, mx)), y: Math.min(NB - nr, my),
+            vx: 0, vy: -0.85, r: nr, m: nr * nr, ang: 0, va: 0, air: false, wOpen: 0.65, pop: 1.24, bWait: 4 + Math.random() * 5, bProg: 0
+          });
+          var pts = BIRDS[nt].sc * bonusMult;
+          score += pts;
+          if (!seen[nt]) { seen[nt] = true; sSet("bn_seen_cabin", seen); }
+          addPopup(mx, my - nr * 0.4, "+" + pts, "#fff7df", 15);
+          if (chainCount >= 2) addPopup(mx, my - nr * 0.4 - 18, "+COMBO x" + chainCount + "!", "#ffd447", 17);
+          spawnFeathers(mx, my, nt, 12);
+          sfxMerge(nt, chainCount);
+        } else {
+          score += 1000 * bonusMult;
+          addPopup(mx, my - 24, "+1000 대왕 합체!", "#ffd84d", 19);
+          spawnFeathers(mx, my, 9, 24);
+          sfxGrandPenguin();
+          toast("황제펭귄 두 마리가 남극으로 행복하게 떠났어요!");
+        }
+        if (score > best) { best = score; sSet("bn_best_cabin", best); }
+        updUI();
+      }
+    }
+
+    var blinkingNow = 0;
+    for (i = 0; i < birds.length; i++) if (birds[i].bProg > 0) blinkingNow++;
+    var dangerHit = false;
+    for (i = 0; i < birds.length; i++) {
+      var bd = birds[i];
+      if (!bd.air && bd.wOpen > 0) bd.wOpen = Math.max(0, bd.wOpen - dt * 4.5);
+      if (bd.pop > 1) bd.pop = Math.max(1, bd.pop - dt * 1.8);
+      if (Math.abs(bd.vx) < 0.08) bd.ang *= 0.94;
+      else bd.ang = Math.max(-0.55, Math.min(0.55, bd.ang));
+      if (bd.bProg > 0) {
+        bd.bProg += dt * 5.2;
+        if (bd.bProg >= Math.PI) { bd.bProg = 0; bd.bWait = 5 + Math.random() * 5.5; }
+      } else {
+        bd.bWait -= dt;
+        if (bd.bWait <= 0) {
+          if (blinkingNow < 2) { bd.bProg = 0.01; blinkingNow++; } else bd.bWait = 1.2 + Math.random() * 2;
+        }
+      }
+      if (!bd.air && bd.y - bd.r < DANGER) dangerHit = true;
+    }
+
+    if (!over) {
+      if (dangerHit) {
+        overT += dt;
+        if (overT > 1.8) {
+          over = true;
+          document.getElementById("ov-sc").textContent = score;
+          document.getElementById("ov-bs").textContent = best;
+          document.getElementById("m-over").classList.add("open");
+          sfxGameOver();
+        }
+      } else overT = Math.max(0, overT - dt * 2);
+    }
+
+    for (i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i];
+      p.vx *= 0.94; p.vy = p.vy * 0.94 + 0.045;
+      p.x += p.vx + Math.sin(gTime * 7 + p.ph) * 0.35; p.y += p.vy; p.rot += 0.05; p.life -= dt * 0.85;
+      if (p.life <= 0) parts.splice(i, 1);
+    }
+    for (i = popups.length - 1; i >= 0; i--) {
+      var pp = popups[i];
+      pp.y -= 26 * dt; pp.life -= dt * 0.95;
+      if (pp.life <= 0) popups.splice(i, 1);
+    }
+    for (i = 0; i < motes.length; i++) {
+      var mt = motes[i];
+      mt.y -= mt.sp * dt; mt.x += Math.sin(gTime * 1.6 + mt.ph) * 0.18;
+      if (mt.y < 18) { mt.y = 350; mt.x = 24 + Math.random() * 312; }
+    }
+  }
+
+  function render(){
+    ctx.save(); ctx.scale(2, 2);
+    ctx.clearRect(0, 0, LW, LH);
+
+    if (bgBuf) ctx.drawImage(bgBuf, 0, 0, LW, LH);
+
+    if (score >= 1500) {
+      var isNight = score >= 3500;
+      ctx.fillStyle = isNight ? "rgba(22,32,68,0.34)" : "rgba(235,135,45,0.20)";
+      ctx.fillRect(14, 0, LW - 28, LH - 30);
+    }
+
+    var firefly = score >= 3500;
+    for (var mi = 0; mi < motes.length; mi++) {
+      var mt = motes[mi], pulse = 0.4 + 0.45 * Math.sin(gTime * 3 + mt.ph);
+      fillOval(ctx, mt.x, mt.y, mt.r, mt.r, 0, firefly ? "rgba(235,255,130," + pulse + ")" : "rgba(255,252,218," + (pulse * 0.7) + ")");
+    }
+
+    drawWoodText(ctx, String(score), 75, 41, 17, "#fff8e6", "#351c08", 3.6);
+    drawWoodText(ctx, String(best), 185, 41, 17, "#e7f9c7", "#2b3a12", 3.6);
+
+    ctx.save();
+    ctx.beginPath(); ctx.arc(298, 51, 15.6, 0, Math.PI * 2); ctx.clip();
+    ctx.translate(298, 53);
+    drawBird(ctx, nxtT, 13.5, { w: 0, t: gTime, b: 0, p: 1 });
+    ctx.restore();
+
+    if (nestBackBuf) ctx.drawImage(nestBackBuf, 0, 0, LW, LH);
+
+    // Clean subtle dashed top danger line across nest entrance
+    ctx.save();
+    ctx.strokeStyle = overT > 0.15 ? "rgba(225,58,42,0.85)" : "rgba(120,78,38,0.28)";
+    ctx.lineWidth = overT > 0.15 ? 2.2 : 1.3; ctx.setLineDash([5, 6]);
+    ctx.beginPath(); ctx.moveTo(NL + 6, DANGER); ctx.lineTo(NR - 6, DANGER); ctx.stroke();
+    ctx.restore();
+
+    // Waiting Bird Hovering in Mid-Air + Hover Feather Dust + Random Blink
+    if (!over && cd <= 0) {
+      var ar = BIRDS[curT].r, ax = clampAim(aimX);
+      var hoverOffsetY = Math.sin(gTime * 14 - 0.5) * 2.2;
+      var hoverY = 76 + hoverOffsetY;
+      var flapAngle = Math.sin(gTime * 14) * 0.48;
+
+      for (var gy = hoverY + ar + 9; gy < NB - 14; gy += 16) {
+        fillOval(ctx, ax, gy, 2.1, 3.0, 0, "rgba(255,248,214,0.68)");
+        fillOval(ctx, ax, gy, 1.1, 1.6, 0, "rgba(110,72,32,0.42)");
+      }
+
+      for (var hdIdx = 0; hdIdx < hoverDust.length; hdIdx++) {
+        var hd = hoverDust[hdIdx];
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(0.85, hd.life * 0.9));
+        ctx.translate(hd.x, hd.y); ctx.rotate(hd.rot);
+        if (hd.fleck) {
+          fillOval(ctx, 0, 0, hd.sz * 1.15, hd.sz * 0.46, 0.2, hd.col);
+        } else {
+          fillOval(ctx, 0, 0, hd.sz, hd.sz, 0, hd.col);
+        }
+        ctx.restore();
+      }
+
+      ctx.save(); ctx.translate(ax, hoverY);
+      drawBird(ctx, curT, ar, {
+        w: 0.92,
+        flap: flapAngle,
+        t: gTime,
+        b: waitBlinkProg > 0 ? Math.sin(waitBlinkProg) : 0,
+        p: 1
+      });
+      ctx.restore();
+    }
+
+    for (var i = 0; i < birds.length; i++) {
+      var b = birds[i];
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.ang);
+      drawBird(ctx, b.t, b.r, { w: b.wOpen, t: gTime, b: b.bProg > 0 ? Math.sin(b.bProg) : 0, p: b.pop });
+      ctx.restore();
+    }
+
+    if (nestFrontBuf) ctx.drawImage(nestFrontBuf, 0, 0, LW, LH);
+
+    for (var j = 0; j < parts.length; j++) {
+      var p = parts[j];
+      ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      if (p.down) {
+        fillOval(ctx, 0, 0, p.sz * 0.85, p.sz * 0.85, 0, p.col);
+      } else {
+        fillOval(ctx, 0, 0, p.sz * 1.35, p.sz * 0.52, 0, p.col);
+        ctx.strokeStyle = "rgba(255,255,255,0.65)"; ctx.lineWidth = 0.8;
+        ctx.beginPath(); ctx.moveTo(-p.sz, 0); ctx.lineTo(p.sz, 0); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    for (var k = 0; k < popups.length; k++) {
+      var pp = popups[k];
+      ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, pp.life * 1.2));
+      drawWoodText(ctx, pp.txt, pp.x, pp.y, pp.sz, pp.col, "#381e0a", 3.6);
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  function posFromClientX(cx){
+    var rect = cv.getBoundingClientRect();
+    if (!rect.width) return LW / 2;
+    return clampAim(((cx - rect.left) / rect.width) * LW);
+  }
+  cv.addEventListener("touchstart", function(e){
+    ensureAudio();
+    lastTouch = Date.now(); if (e.touches.length > 0) aimX = posFromClientX(e.touches[0].clientX);
+    e.preventDefault();
+  }, { passive: false });
+  cv.addEventListener("touchmove", function(e){
+    lastTouch = Date.now(); if (e.touches.length > 0) aimX = posFromClientX(e.touches[0].clientX);
+    e.preventDefault();
+  }, { passive: false });
+  cv.addEventListener("touchend", function(e){
+    lastTouch = Date.now(); dropBird(); e.preventDefault();
+  }, { passive: false });
+
+  var mDown = false;
+  cv.addEventListener("mousedown", function(e){
+    if (Date.now() - lastTouch < 500) return;
+    ensureAudio();
+    mDown = true; aimX = posFromClientX(e.clientX);
+  });
+  window.addEventListener("mousemove", function(e){
+    if (!mDown || Date.now() - lastTouch < 500) return;
+    aimX = posFromClientX(e.clientX);
+  });
+  window.addEventListener("mouseup", function(){
+    if (!mDown) return;
+    mDown = false; if (Date.now() - lastTouch >= 500) dropBird();
+  });
+
+  document.getElementById("b-pad").addEventListener("click", function(){
+    ensureAudio();
+    var bar = document.getElementById("pad-bar");
+    var on = bar.classList.toggle("show");
+    this.classList.toggle("active-pad", on);
+    this.blur();
+  });
+
+  function bindHold(id, isLeft){
+    var el = document.getElementById(id);
+    function start(e){
+      ensureAudio();
+      if (e.cancelable) e.preventDefault();
+      if (isLeft) keyL = true; else keyR = true;
+      aimX = clampAim(aimX + (isLeft ? -10 : 10));
+    }
+    function stop(){ if (isLeft) keyL = false; else keyR = false; }
+    el.addEventListener("touchstart", start, { passive: false });
+    el.addEventListener("touchend", stop); el.addEventListener("touchcancel", stop);
+    el.addEventListener("mousedown", start); el.addEventListener("mouseup", stop); el.addEventListener("mouseleave", stop);
+  }
+  bindHold("b-left", true); bindHold("b-right", false);
+
+  document.getElementById("b-drop").addEventListener("click", function(){ this.blur(); dropBird(); });
+  document.getElementById("b-wind").addEventListener("click", function(){ this.blur(); useWind(); });
+  document.getElementById("b-swap").addEventListener("click", function(){ this.blur(); useSwap(); });
+  document.getElementById("b-dex").addEventListener("click", function(){ this.blur(); openDex(); });
+  document.getElementById("b-dclose").addEventListener("click", function(){ this.blur(); document.getElementById("m-dex").classList.remove("open"); });
+  document.getElementById("b-rst").addEventListener("click", function(){ this.blur(); resetGame(); });
+  document.getElementById("b-rty").addEventListener("click", function(){ this.blur(); resetGame(); });
+  document.getElementById("b-rev").addEventListener("click", function(){ this.blur(); reviveGame(); });
+  document.getElementById("b-bgm").addEventListener("click", function(){ this.blur(); toggleBgm(); });
+  document.getElementById("b-mute").addEventListener("click", function(){ this.blur(); toggleSfx(); });
+
+  window.addEventListener("keydown", function(e){
+    ensureAudio();
+    var k = e.key;
+    var dexModal = document.getElementById("m-dex");
+    var dexOpen = dexModal.classList.contains("open");
+    if (k === "ArrowLeft" || k === "4") { keyL = true; e.preventDefault(); }
+    else if (k === "ArrowRight" || k === "6") { keyR = true; e.preventDefault(); }
+    else if (k === "ArrowUp") {
+      if (dexOpen) document.getElementById("dlist").scrollTop -= 56;
+      e.preventDefault();
+    }
+    else if (k === "ArrowDown" || k === "Enter" || k === " " || k === "5") {
+      if (e.repeat) { e.preventDefault(); return; }
+      if (dexOpen) dexModal.classList.remove("open");
+      else if (over) resetGame();
+      else dropBird();
+      e.preventDefault();
+    }
+    else if (k === "1") { if (!e.repeat) useWind(); e.preventDefault(); }
+    else if (k === "2") { if (!e.repeat) useSwap(); e.preventDefault(); }
+    else if (k === "3") {
+      if (!e.repeat) {
+        if (dexOpen) dexModal.classList.remove("open");
+        else openDex();
+      }
+      e.preventDefault();
+    }
+    else if (k === "0") { if (!e.repeat) toggleBgm(); e.preventDefault(); }
+  });
+  window.addEventListener("keyup", function(e){
+    if (e.key === "ArrowLeft" || e.key === "4") keyL = false;
+    if (e.key === "ArrowRight" || e.key === "6") keyR = false;
+  });
+
+  function runIntegrityCheck(){
+    if (!ctx) throw new Error("2D Canvas unavailable");
+    buildBirdSprites();
+    buildSceneBuffers();
+    if (birdSprites.length !== 10 || !bgBuf || !nestBackBuf || !nestFrontBuf) {
+      throw new Error("Sprite or Forest Scene buffer initialization failed");
+    }
+    syncAudioButtons();
+    updUI(); render();
+  }
+
+  runIntegrityCheck();
+
+  // Re-render wooden plaque canvas buffer once offline Jua font finishes decoding
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function(){
+      buildSceneBuffers();
+      render();
+    }).catch(function(){});
+  }
+
+  var lastT = performance.now(), rafId = 0;
+  function loop(now){
+    if (isHidden || document.hidden) { rafId = 0; return; }
+    var elapsed = (now - lastT) / 1000;
+    lastT = now;
+    var dt = elapsed > 0.1 ? 0.016 : Math.min(0.033, Math.max(0.001, elapsed));
+    update(dt); render();
+    rafId = requestAnimationFrame(loop);
+  }
+
+  // Flip-phone lid close / background switch pause & audio suspend/resume
+  function pauseForBackground(){
+    isHidden = true;
+    keyL = false; keyR = false; mDown = false;
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    stopBgmScheduler();
+    if (actx && actx.state === "running") {
+      actx.suspend().catch(function(){});
+    }
+  }
+
+  function resumeFromBackground(){
+    if (document.hidden) return;
+    isHidden = false;
+    lastT = performance.now();
+    if (actx && actx.state === "suspended" && (!muted || !bgmMuted)) {
+      actx.resume().then(function(){
+        if (!bgmMuted && !isHidden) startBgmScheduler();
+      }).catch(function(){});
+    } else if (actx && actx.state === "running" && !bgmMuted) {
+      startBgmScheduler();
+    }
+    if (!rafId) {
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) pauseForBackground();
+    else resumeFromBackground();
+  });
+  window.addEventListener("pagehide", pauseForBackground);
+  window.addEventListener("pageshow", function(){ if (!document.hidden) resumeFromBackground(); });
+
+  rafId = requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>포동포동 새둥지 — 앱 다운로드 & 웹 플레이</title>
+  <meta name="description" content="흰머리오목눈이부터 황제펭귄까지! 아기 새들을 합쳐 키우는 무광고·오프라인 힐링 퍼즐 게임" />
+  <meta name="theme-color" content="#1f3a22" />
+
+  <!-- Open Graph (카카오톡 링크 미리보기 최적화) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zapea85-tech.github.io/podong-birdnest/" />
+  <meta property="og:site_name" content="포동포동 새둥지" />
+  <meta property="og:title" content="포동포동 새둥지 — 앱 다운로드 & 바로 플레이" />
+  <meta property="og:description" content="오목눈이부터 황제펭귄까지! 아기 새들을 합쳐 키우는 무광고·오프라인 힐링 퍼즐 게임 🐣" />
+  <meta property="og:image" content="https://zapea85-tech.github.io/podong-birdnest/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="포동포동 새둥지 — 앱 다운로드 & 바로 플레이" />
+  <meta name="twitter:description" content="오목눈이부터 황제펭귄까지! 아기 새들을 합쳐 키우는 무광고·오프라인 힐링 퍼즐 게임" />
+  <meta name="twitter:image" content="https://zapea85-tech.github.io/podong-birdnest/og-image.jpg" />
+
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="preload" href="./fonts/Jua-Regular.ttf" as="font" type="font/ttf" crossorigin />
+
+  <style>
+    @font-face {
+      font-family: 'Jua';
+      src: url('./fonts/Jua-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 18%, #345e38 0%, #1f3a22 55%, #132515 100%);
+      background-attachment: fixed;
+      font-family: 'Jua', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      color: #fff6e3;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 14px calc(34px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* 나무 오두막 카드 공통 */
+    .wood-card {
+      background:
+        repeating-linear-gradient(90deg, rgba(45, 25, 11, 0.09) 0px, rgba(45, 25, 11, 0.09) 18px, transparent 18px, transparent 38px),
+        linear-gradient(180deg, #86562b 0%, #6b421f 55%, #533116 100%);
+      border: 3px solid #351d0b;
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 226, 182, 0.34),
+        inset 0 -4px 0 rgba(26, 13, 4, 0.52),
+        0 8px 22px rgba(0, 0, 0, 0.42);
+      position: relative;
+    }
+
+    .forest-panel {
+      background: rgba(20, 39, 22, 0.72);
+      border: 2px solid rgba(196, 143, 88, 0.55);
+      border-radius: 18px;
+      padding: 16px 15px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 히어로 영역 */
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-frame {
+      width: 118px;
+      height: 118px;
+      border-radius: 28px;
+      padding: 4px;
+      background: linear-gradient(180deg, #d79e63 0%, #8b572a 100%);
+      border: 3px solid #351d0b;
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.48),
+        0 0 28px rgba(255, 229, 158, 0.25);
+    }
+
+    .icon-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 21px;
+      object-fit: cover;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(41, 22, 8, 0.55);
+      border: 1.5px solid rgba(255, 224, 178, 0.38);
+      color: #ffecc8;
+    }
+
+    .chip.green {
+      background: rgba(84, 132, 42, 0.65);
+      border-color: rgba(206, 245, 164, 0.55);
+      color: #f3ffe3;
+    }
+
+    h1 {
+      margin: 2px 0 0;
+      font-size: 30px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      color: #fff5db;
+      text-shadow: 0 3px 0 #3a1f0b, 1px 0 0 #3a1f0b, -1px 0 0 #3a1f0b, 0 -1px 0 #3a1f0b;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 15px;
+      color: #f7e6c4;
+      text-shadow: 0 1.5px 0 rgba(35, 18, 6, 0.85);
+      max-width: 360px;
+    }
+
+    /* 상태 알림 배너 */
+    .notice-box {
+      display: none;
+      width: 100%;
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .notice-box.show {
+      display: block;
+    }
+
+    .notice-kakao {
+      background: rgba(255, 228, 122, 0.18);
+      border: 1.5px solid rgba(255, 225, 117, 0.65);
+      color: #fff5c0;
+    }
+
+    .notice-dl {
+      background: rgba(114, 184, 67, 0.25);
+      border: 1.5px solid rgba(173, 238, 128, 0.75);
+      color: #ecffe0;
+    }
+
+    .notice-ios {
+      background: rgba(255, 238, 205, 0.16);
+      border: 1.5px solid rgba(255, 222, 173, 0.55);
+      color: #fff3da;
+    }
+
+    /* 액션 버튼들 */
+    .cta-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      width: 100%;
+      border-radius: 15px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 18px;
+      text-decoration: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: transform 0.08s ease, filter 0.12s ease;
+      position: relative;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+    }
+
+    .btn-download {
+      background: linear-gradient(180deg, #86ba50 0%, #5e8c30 62%, #486e22 100%);
+      border: 2.5px solid #243a10;
+      color: #fffdf5;
+      box-shadow:
+        inset 0 2px 0 rgba(232, 255, 198, 0.5),
+        0 4px 0 #1f330d,
+        0 8px 16px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 2px 0 #243b10, 1px 0 0 #243b10, -1px 0 0 #243b10;
+    }
+
+    .btn-download:active {
+      box-shadow: inset 0 1px 0 rgba(232, 255, 198, 0.35), 0 2px 0 #1f330d;
+    }
+
+    .btn-play {
+      background: linear-gradient(180deg, #cf9458 0%, #a36b37 62%, #835225 100%);
+      border: 2.5px solid #381f0b;
+      color: #fff6e0;
+      font-size: 16.5px;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 236, 198, 0.45),
+        0 4px 0 #2e1808,
+        0 6px 14px rgba(0, 0, 0, 0.3);
+      text-shadow: 0 2px 0 #3a1f0a;
+    }
+
+    .btn-play.highlight-ios {
+      background: linear-gradient(180deg, #86ba50 0%, #5e8c30 62%, #486e22 100%);
+      border-color: #243a10;
+      box-shadow:
+        inset 0 2px 0 rgba(232, 255, 198, 0.5),
+        0 4px 0 #1f330d,
+        0 8px 16px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 2px 0 #243b10;
+      font-size: 18px;
+    }
+
+    .btn-sub {
+      font-size: 12px;
+      opacity: 0.92;
+      font-weight: 400;
+    }
+
+    .btn-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.2;
+      text-align: left;
+    }
+
+    .btn-ico {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 0 rgba(30, 20, 8, 0.6));
+    }
+
+    .direct-fallback {
+      display: none;
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: #ffe8bd;
+      text-decoration: underline;
+    }
+
+    .direct-fallback.show {
+      display: inline-block;
+    }
+
+    .share-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .btn-small {
+      border: 2px solid #351d0b;
+      border-radius: 12px;
+      background: rgba(45, 25, 10, 0.52);
+      color: #ffefd2;
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 9px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-small:active {
+      transform: translateY(1px);
+    }
+
+    /* 섹션 타이틀 */
+    .sec-title {
+      margin: 0 0 11px;
+      font-size: 17.5px;
+      font-weight: 400;
+      color: #ffe9be;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-shadow: 0 1.5px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    /* 설치 안내 3단계 */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: rgba(255, 245, 222, 0.07);
+      border: 1px solid rgba(255, 228, 184, 0.18);
+      border-radius: 13px;
+      padding: 11px 12px;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #86ba50, #4f7825);
+      border: 1.5px solid #e4f9ca;
+      color: #fff;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      text-shadow: 0 1px 0 #21360d;
+    }
+
+    .step-body {
+      font-size: 13.5px;
+      color: #f4ead6;
+    }
+
+    .step-body strong {
+      font-weight: 400;
+      color: #ffe39e;
+    }
+
+    .hl-pill {
+      display: inline-block;
+      background: rgba(255, 223, 148, 0.18);
+      border: 1px solid rgba(255, 223, 148, 0.42);
+      border-radius: 6px;
+      padding: 0 6px;
+      color: #ffe9ad;
+      font-size: 12.5px;
+    }
+
+    /* 게임 소개 & 새 진화 미리보기 */
+    .bird-chain {
+      background: rgba(13, 27, 15, 0.55);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #dcefd0;
+      margin-bottom: 10px;
+      border: 1px solid rgba(164, 214, 136, 0.22);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .spec-box {
+      background: rgba(255, 245, 222, 0.06);
+      border: 1px solid rgba(255, 228, 184, 0.16);
+      border-radius: 11px;
+      padding: 9px 11px;
+      color: #efe3cb;
+    }
+
+    .spec-label {
+      font-size: 11.5px;
+      color: #c5d9b7;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(235, 245, 225, 0.6);
+      padding-top: 4px;
+    }
+
+    /* 토스트 알림 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(34, 20, 9, 0.95);
+      border: 2px solid #d59e62;
+      color: #fff5df;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- 상단 메인 다운로드 오두막 카드 -->
+    <section class="wood-card hero">
+      <div class="icon-frame">
+        <img src="./icon.png" alt="포동포동 새둥지 아이콘" width="110" height="110" />
+      </div>
+
+      <div class="badge-row">
+        <span class="chip green">v1.0 정식 빌드</span>
+        <span class="chip">광고 없음</span>
+        <span class="chip">오프라인 지원</span>
+        <span class="chip">8.2 MB</span>
+      </div>
+
+      <h1>포동포동 새둥지</h1>
+      <p class="subtitle">
+        흰머리오목눈이부터 황제펭귄까지!<br />
+        동글동글 아기 새들을 합쳐 키우는 포근한 힐링 퍼즐
+      </p>
+
+      <!-- 환경별 스마트 안내 배너 -->
+      <div id="kakaoNotice" class="notice-box notice-kakao">
+        💡 <strong>카카오톡 안에서 열렸어요!</strong><br />
+        아래 다운로드 버튼을 누르면 설치가 잘 되도록 <strong>외부 브라우저(Chrome 등)</strong>로 자동 연결해 드려요.
+      </div>
+
+      <div id="dlStartedNotice" class="notice-box notice-dl">
+        ✅ <strong>앱 파일 다운로드가 시작되었어요!</strong><br />
+        다운로드가 끝나면 화면 아래 또는 상단 알림창에서 <strong>[열기]</strong>를 눌러 설치해 주세요.
+      </div>
+
+      <div id="iosNotice" class="notice-box notice-ios">
+        🍎 <strong>아이폰 / 아이패드로 접속하셨네요!</strong><br />
+        Android 설치 파일(.apk) 대신 아래 <strong>[설치 없이 웹에서 바로 플레이]</strong> 버튼을 누르면 지금 바로 게임을 즐기실 수 있어요.
+      </div>
+
+      <!-- 메인 액션 버튼 -->
+      <div class="cta-stack">
+        <a
+          id="btnDownload"
+          class="btn btn-download"
+          href="./podong-birdnest-v1.apk"
+          download="포동포동_새둥지.apk"
+        >
+          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M5 21h14" />
+          </svg>
+          <span class="btn-col">
+            <span>Android 앱 다운로드 (.apk)</span>
+            <span class="btn-sub">스마트폰 & 키패드 폴더폰 설치용 · 8.2MB</span>
+          </span>
+        </a>
+
+        <a
+          id="directFallback"
+          class="direct-fallback"
+          href="./podong-birdnest-v1.apk"
+          download="포동포동_새둥지.apk"
+        >
+          외부 브라우저가 안 열리면 여기를 눌러 직접 내려받기
+        </a>
+
+        <a id="btnWebPlay" class="btn btn-play" href="./play/">
+          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="6 4 20 12 6 20 6 4" fill="currentColor" />
+          </svg>
+          <span class="btn-col">
+            <span>설치 없이 웹에서 바로 플레이</span>
+            <span class="btn-sub">아이폰 · 안드로이드 · PC 브라우저 즉시 실행</span>
+          </span>
+        </a>
+
+        <div class="share-row">
+          <button type="button" id="btnShare" class="btn-small">
+            <span>💬</span>
+            <span>카톡/친구 공유</span>
+          </button>
+          <button type="button" id="btnCopy" class="btn-small">
+            <span>🔗</span>
+            <span>설치 링크 복사</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Android APK 설치 방법 3단계 안내 -->
+    <section class="forest-panel" id="installGuide">
+      <h2 class="sec-title">📲 Android 앱 1분 설치 방법</h2>
+      <div class="steps">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>다운로드한 파일 열기</strong><br />
+            위의 초록색 버튼을 눌러 파일을 받은 뒤, 화면 아래 팝업이나 상단 알림창에서 <span class="hl-pill">열기</span>를 눌러주세요.
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>출처 허용 &amp; Play 프로텍트 안내 통과</strong><br />
+            안내 창이 뜨면 <span class="hl-pill">이 출처의 앱 설치 허용</span>을 켜주세요.<br />
+            스토어 출시 전 직접 배포 앱이라 <strong>Play 프로텍트</strong> 팝업이 뜨면 <span class="hl-pill">세부정보 더보기</span> → <span class="hl-pill">무시하고 설치</span>를 누르면 정상 설치됩니다.
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>자녀 휴대폰(패밀리 링크) 설치 시 팁</strong><br />
+            자녀 폰에 구글 <strong>패밀리 링크</strong>가 설정되어 있다면, 부모님 폰의 패밀리 링크 앱에서 <strong>자녀 기기 → 기기 설정 → '알 수 없는 앱 설치'</strong>를 허용해 주셔야 설치가 됩니다.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 게임 특징 & 조작 지원 안내 -->
+    <section class="forest-panel">
+      <h2 class="sec-title">🐣 포동포동 새둥지 소개</h2>
+      <div class="bird-chain">
+        <strong>10단계 새 진화 도감</strong><br />
+        흰머리오목눈이 → 참새 → 아기 오리 → 비둘기 → 콜덕 → 청둥오리 → 수탉 → 수리부엉이 → 아기 황제펭귄 → <strong>황제펭귄!</strong>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-box">
+          <span class="spec-label">지원 기기</span>
+          Android 스마트폰 및 폴더폰 (Android 7.0+)
+        </div>
+        <div class="spec-box">
+          <span class="spec-label">데이터 / 광고</span>
+          설치 후 데이터 없이 완전 오프라인 실행 · 무광고
+        </div>
+        <div class="spec-box">
+          <span class="spec-label">터치 조작</span>
+          둥지 위를 좌우로 드래그 후 손을 떼면 드롭!
+        </div>
+        <div class="spec-box">
+          <span class="spec-label">키패드 / 키보드</span>
+          방향키(또는 4·6) 조준, OK/5 드롭, 1·2·3 아이템
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      포동포동 새둥지 · Dad Studio
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var ua = navigator.userAgent || '';
+      var isKakao = /KAKAOTALK/i.test(ua);
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      var kakaoNotice = document.getElementById('kakaoNotice');
+      var dlStartedNotice = document.getElementById('dlStartedNotice');
+      var iosNotice = document.getElementById('iosNotice');
+      var btnDownload = document.getElementById('btnDownload');
+      var directFallback = document.getElementById('directFallback');
+      var btnWebPlay = document.getElementById('btnWebPlay');
+      var btnShare = document.getElementById('btnShare');
+      var btnCopy = document.getElementById('btnCopy');
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2600);
+      }
+
+      function getCleanPageUrl() {
+        var u = new URL(window.location.href);
+        u.searchParams.delete('dl');
+        return u.toString();
+      }
+
+      // 1. iOS 안내 처리
+      if (isIOS) {
+        iosNotice.classList.add('show');
+        btnWebPlay.classList.add('highlight-ios');
+      }
+
+      // 2. 카카오톡 인앱 브라우저 (Android) 외부 브라우저 연동 처리
+      if (isKakao && isAndroid) {
+        kakaoNotice.classList.add('show');
+        directFallback.classList.add('show');
+
+        btnDownload.addEventListener('click', function (e) {
+          e.preventDefault();
+          var target = new URL(window.location.href);
+          target.searchParams.set('dl', '1');
+          window.location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(target.toString());
+        });
+      } else {
+        btnDownload.addEventListener('click', function () {
+          dlStartedNotice.classList.add('show');
+          showToast('앱 파일 다운로드를 시작합니다 🐣');
+        });
+      }
+
+      // 3. 외부 브라우저로 넘어온 뒤 자동 다운로드 (?dl=1)
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('dl') === '1' && !isKakao) {
+        dlStartedNotice.classList.add('show');
+        // 주소창에서 ?dl=1 제거하여 새로고침 시 중복 다운로드 방지
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, getCleanPageUrl());
+        }
+        setTimeout(function () {
+          var a = document.createElement('a');
+          a.href = './podong-birdnest-v1.apk';
+          a.setAttribute('download', '포동포동_새둥지.apk');
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }, 350);
+      }
+
+      // 4. 공유하기 & 링크 복사
+      function copyUrl() {
+        var shareUrl = getCleanPageUrl();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(function () {
+            showToast('설치 링크가 복사되었어요! 카톡에 붙여넣어 보세요 ✨');
+          }).catch(function () {
+            fallbackCopy(shareUrl);
+          });
+        } else {
+          fallbackCopy(shareUrl);
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('설치 링크가 복사되었어요! 카톡에 붙여넣어 보세요 ✨');
+        } catch (err) {
+          showToast('주소창의 링크를 복사해 주세요');
+        }
+        document.body.removeChild(ta);
+      }
+
+      btnCopy.addEventListener('click', copyUrl);
+
+      btnShare.addEventListener('click', function () {
+        var shareUrl = getCleanPageUrl();
+        if (navigator.share) {
+          navigator.share({
+            title: '포동포동 새둥지',
+            text: '오목눈이부터 황제펭귄까지! 귀여운 새 합치기 퍼즐 게임 앱 다운로드 & 바로 플레이 🐣',
+            url: shareUrl
+          }).catch(function () {});
+        } else {
+          copyUrl();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
