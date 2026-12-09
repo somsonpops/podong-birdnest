@@ -539,6 +539,8 @@
   // Method A: Deep Nest (360 x 540 logical space, +42% deeper nest, identical fair physics across all phones)
   var LW = 360, LH = 540, NL = 26, NR = 334, NB = 508, DANGER = 104;
   var PROMO_URL = "https://somsonpops.github.io/podong-birdnest/";
+  var PLAY_URL = "https://somsonpops.github.io/podong-birdnest/play/";
+  var KAKAO_JS_KEY = "b3b20c5d0aada565c0cfe667e98acaae";
   var cv = document.getElementById("cv"), ctx = cv.getContext("2d");
   var boardEl = document.getElementById("board");
 
@@ -1539,6 +1541,7 @@
     if (tToast) clearTimeout(tToast);
     tToast = setTimeout(function(){ el.style.display = "none"; }, ms || 2200);
   }
+  window.__birdnestToast = function(msg){ toast(msg, 3000); };
   function isModal(){ return document.getElementById("m-dex").classList.contains("open") || document.getElementById("m-over").classList.contains("open"); }
   function clampAim(x){ var r = BIRDS[curT].r; return Math.max(NL + r + 2, Math.min(NR - r - 2, x)); }
 
@@ -1883,6 +1886,116 @@
     return sc;
   }
 
+  // 1:1 Square (800 x 800) Uncropped Snapshot Card specially designed for KakaoTalk Feed Bubbles!
+  function buildKakaoFeedCanvas(){
+    render();
+    var S = 800;
+    var kc = document.createElement("canvas");
+    kc.width = S; kc.height = S;
+    var g = kc.getContext("2d");
+
+    var bg = g.createLinearGradient(0, 0, 0, S);
+    bg.addColorStop(0, "#2f5733"); bg.addColorStop(0.55, "#1e3921"); bg.addColorStop(1, "#132615");
+    g.fillStyle = bg; g.fillRect(0, 0, S, S);
+
+    rBoxPath(g, 14, 14, S - 28, S - 28, 24);
+    g.fillStyle = "rgba(38, 22, 10, 0.42)"; g.fill();
+    g.lineWidth = 5; g.strokeStyle = "#9d6837"; g.stroke();
+
+    // Top Header Plaque
+    var hdrG = g.createLinearGradient(0, 28, 0, 96);
+    hdrG.addColorStop(0, "#9e6937"); hdrG.addColorStop(1, "#673e1c");
+    rBoxPath(g, 32, 28, S - 64, 66, 18);
+    g.fillStyle = hdrG; g.fill();
+    g.lineWidth = 3.5; g.strokeStyle = "#381e0a"; g.stroke();
+    drawWoodText(g, "포동포동 새둥지  ·  점수 자랑 스냅샷", S * 0.5, 61, 28, "#fff5db", "#361d0a", 5.5);
+
+    // Left: Actual Final Stacked Bird Nest (380 x 570 -> exact 2:3 ratio)
+    var nx = 34, ny = 112, nw = 380, nh = 570;
+    rBoxPath(g, nx - 5, ny - 5, nw + 10, nh + 10, 20);
+    g.fillStyle = "#5d3818"; g.fill();
+    g.lineWidth = 3.5; g.strokeStyle = "#331b09"; g.stroke();
+    g.save();
+    rBoxPath(g, nx, ny, nw, nh, 15); g.clip();
+    g.drawImage(cv, 0, 0, cv.width, cv.height, nx, ny, nw, nh);
+    g.restore();
+
+    // Right Column: 3 Crisp Summary Cards (x = 432..766, w = 334)
+    var rx = 432, rw = 334;
+
+    // 1) Score Card
+    rBoxPath(g, rx, 112, rw, 168, 18);
+    g.fillStyle = "#f4e6cc"; g.fill();
+    g.lineWidth = 3.5; g.strokeStyle = "#6e4420"; g.stroke();
+    drawWoodText(g, isNewBestThisRun ? "이번 점수 (NEW BEST!)" : "이번 점수", rx + rw * 0.5, 144, 19, "#7c4d23", "#fff9ed", 2);
+    drawWoodText(g, score.toLocaleString() + "점", rx + rw * 0.5, 196, 44, "#fff5d8", "#3b200b", 7.5);
+    drawWoodText(g, "최고 기록: " + best.toLocaleString() + "점", rx + rw * 0.5, 250, 18, "#3e6921", "#f6efe0", 2);
+
+    // 2) Highest Evolution Bird Card
+    rBoxPath(g, rx, 296, rw, 186, 18);
+    g.fillStyle = "#eef5e2"; g.fill();
+    g.lineWidth = 3.5; g.strokeStyle = "#5c8037"; g.stroke();
+    drawWoodText(g, "이번 판 최고 진화", rx + rw * 0.5, 326, 18, "#3c5e1d", "#ffffff", 2);
+    g.save();
+    g.translate(rx + 84, 404);
+    drawDexSticker(g, maxTierThisRun, 46, false);
+    g.restore();
+    drawWoodText(g, (maxTierThisRun + 1) + "단계", rx + 220, 384, 20, "#5c8234", "#ffffff", 2);
+    drawWoodText(g, BIRDS[maxTierThisRun].n, rx + 220, 424, 25, "#fff8e8", "#361e0a", 5.5);
+
+    // 3) Today's Bird Encyclopedia Stamp Card
+    var item = BIRD_DEX[lastOverDexId];
+    var stampCnt = countCollectedStamps();
+    rBoxPath(g, rx, 498, rw, 184, 18);
+    g.fillStyle = "#fbf3e2"; g.fill();
+    g.lineWidth = 3.5; g.strokeStyle = "#8a5c30"; g.stroke();
+    drawWoodText(g, "오늘 만난 도감 새 (" + stampCnt + "/30종)", rx + rw * 0.5, 528, 18, "#78481d", "#ffffff", 2);
+    g.save();
+    g.translate(rx + 84, 604);
+    drawDexSticker(g, lastOverDexId, 45, false);
+    g.restore();
+    drawWoodText(g, "No." + (item.id + 1) + " " + item.n, rx + 222, 586, 23, "#fff8e8", "#361e0a", 5);
+    g.save();
+    g.translate(rx + 222, 632); g.rotate(-0.06);
+    rBoxPath(g, -68, -16, 136, 32, 9);
+    g.fillStyle = "#d4371e"; g.fill();
+    drawWoodText(g, lastOverIsNew ? "NEW 스탬프!" : "관찰 스탬프 완료", 0, 1, 15, "#fff8ec", "#6b1507", 3);
+    g.restore();
+
+    // Bottom Banner pointing straight down to KakaoTalk's 2 Clickable Buttons!
+    rBoxPath(g, 32, 702, S - 64, 66, 16);
+    g.fillStyle = "#56842c"; g.fill();
+    g.lineWidth = 3; g.strokeStyle = "#22380e"; g.stroke();
+    drawWoodText(g, "아래 버튼을 눌러 내 점수에 도전해 보세요! ▼", S * 0.5, 735, 23, "#fffef4", "#1f340c", 5);
+
+    return kc;
+  }
+
+  var kakaoSdkPromise = null;
+  function ensureKakaoWebSdk(){
+    if (window.Kakao) {
+      if (!window.Kakao.isInitialized()) window.Kakao.init(KAKAO_JS_KEY);
+      return Promise.resolve(window.Kakao);
+    }
+    if (kakaoSdkPromise) return kakaoSdkPromise;
+    kakaoSdkPromise = new Promise(function(resolve, reject){
+      var s = document.createElement("script");
+      s.src = "https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js";
+      s.crossOrigin = "anonymous";
+      s.onload = function(){
+        try {
+          if (window.Kakao && !window.Kakao.isInitialized()) {
+            window.Kakao.init(KAKAO_JS_KEY);
+          }
+          resolve(window.Kakao);
+        } catch(err) { reject(err); }
+      };
+      s.onerror = function(err){ kakaoSdkPromise = null; reject(err); };
+      document.head.appendChild(s);
+    });
+    return kakaoSdkPromise;
+  }
+
   function makeStampFileName(){
     var d = new Date();
     var ts = d.getFullYear() +
@@ -1959,38 +2072,83 @@
     ensureAudio();
     sfxShutter();
     try {
-      var sc = buildSnapshotCanvas();
-      var dataUrl = sc.toDataURL("image/png");
+      var galleryCanvas = buildSnapshotCanvas();
+      var galleryDataUrl = galleryCanvas.toDataURL("image/png");
+      var kakaoCanvas = buildKakaoFeedCanvas();
+      var kakaoJpgUrl = kakaoCanvas.toDataURL("image/jpeg", 0.92);
       var fname = makeStampFileName();
       var promo = buildPromoMessage();
 
-      // 1) Android Native APK Bridge: saves to Gallery + copies promo link + opens Android Share Sheet (KakaoTalk!)
-      if (window.BirdnestNative && typeof window.BirdnestNative.shareSnapshotAndPromo === "function") {
-        var res = window.BirdnestNative.shareSnapshotAndPromo(dataUrl, fname, promo);
-        if (res === "ok") {
-          toast("사진첩 저장 & 홍보 문구 복사 완료! 카톡에서 사진 전송 후 붙여넣기로 링크도 함께 보내보세요!", 3600);
+      var item = BIRD_DEX[lastOverDexId];
+      var cnt = countCollectedStamps();
+      var feedTitle = "🐣 내 기록 " + score.toLocaleString() + "점! 이 점수 깰 수 있어?";
+      var feedDesc = "최고 진화: " + (maxTierThisRun + 1) + "단계 " + BIRDS[maxTierThisRun].n +
+        " · 오늘 만난 새: " + item.n + "(도감 " + cnt + "/30종)\n" +
+        "아기 새들을 합쳐 키우는 무광고 힐링 퍼즐 <포동포동 새둥지> 지금 도전해 보세요!";
+
+      // 1) Android Native APK Bridge: saves full card to Gallery + sends rich KakaoTalk Feed Bubble with clickable buttons!
+      if (window.BirdnestNative && typeof window.BirdnestNative.shareKakaoFeed === "function") {
+        var res = window.BirdnestNative.shareKakaoFeed(
+          galleryDataUrl,
+          kakaoJpgUrl,
+          fname,
+          feedTitle,
+          feedDesc,
+          PROMO_URL,
+          PLAY_URL,
+          promo
+        );
+        if (res === "kakao_uploading") {
+          toast("사진첩 저장 완료! 카카오톡 자랑 말풍선을 열고 있어요...", 2600);
+        } else if (res === "fallback") {
+          toast("사진첩 저장 & 홍보 문구 복사 완료! 공유할 앱을 선택해 주세요.", 3000);
         } else {
-          toast("공유 창을 열지 못했어요: " + res, 2800);
+          toast("공유 준비 실패: " + res, 2800);
         }
         return;
       }
 
-      // 2) Web Browser (Mobile Safari / Android Chrome Web Share API Level 2 with Image File)
-      copyTextQuiet(promo);
-      var blob = dataUrlToBlob(dataUrl);
-      var file = new File([blob], fname, { type: "image/png" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        downloadDataUrlWeb(dataUrl, fname);
-        navigator.share({
-          files: [file],
-          title: "포동포동 새둥지 점수 자랑!",
-          text: promo
-        }).catch(function(){});
-        toast("스냅샷 저장 & 홍보 문구 복사 완료! 카톡으로 자랑해 보세요!", 3200);
-      } else {
-        downloadDataUrlWeb(dataUrl, fname);
-        toast("스냅샷 저장 & 카톡 홍보 메시지 복사 완료! 카톡 채팅방에 붙여넣어 보세요!", 3400);
+      // 2) Web Browser: Save snapshot PNG + Send rich KakaoTalk Feed Bubble via Kakao JS SDK!
+      downloadDataUrlWeb(galleryDataUrl, fname);
+      if (navigator.onLine !== false) {
+        toast("스냅샷 저장 완료! 카카오톡 공유 창을 준비하고 있어요...", 2400);
+        var kakaoBlob = dataUrlToBlob(kakaoJpgUrl);
+        var kakaoFile = new File([kakaoBlob], "kakao_feed.jpg", { type: "image/jpeg" });
+        ensureKakaoWebSdk().then(function(Kakao){
+          return Kakao.Share.uploadImage({ file: [kakaoFile] }).then(function(upRes){
+            var uploadedUrl = upRes.infos.original.url;
+            Kakao.Share.sendDefault({
+              objectType: "feed",
+              content: {
+                title: feedTitle,
+                description: feedDesc,
+                imageUrl: uploadedUrl,
+                imageWidth: 800,
+                imageHeight: 800,
+                link: { mobileWebUrl: PROMO_URL, webUrl: PROMO_URL }
+              },
+              buttons: [
+                { title: "📲 앱 설치하기", link: { mobileWebUrl: PROMO_URL, webUrl: PROMO_URL } },
+                { title: "🎮 바로 플레이", link: { mobileWebUrl: PLAY_URL, webUrl: PLAY_URL } }
+              ]
+            });
+          });
+        }).catch(function(){
+          // Fallback to Web Share API / Clipboard if Kakao JS SDK blocked
+          copyTextQuiet(promo);
+          var blob = dataUrlToBlob(galleryDataUrl);
+          var file = new File([blob], fname, { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            navigator.share({ files: [file], title: feedTitle, text: promo }).catch(function(){});
+          } else {
+            toast("스냅샷 저장 & 홍보 링크 복사 완료! 카톡에 붙여넣어 보세요!", 3200);
+          }
+        });
+        return;
       }
+
+      copyTextQuiet(promo);
+      toast("오프라인 상태라 스냅샷만 먼저 저장했어요!", 2800);
     } catch(e) {
       toast("공유 준비 중 오류가 발생했어요", 2400);
     }
