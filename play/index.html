@@ -40,49 +40,58 @@
     font-family: 'Jua', "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     color: #fff6e3; touch-action: manipulation;
   }
+
+  /* =========================================================================
+     Portrait Layout (Default — expands dynamically across all phone sizes)
+     ========================================================================= */
   #app {
-    width: 100%; max-width: 396px; height: 100%; margin: 0 auto;
+    width: 100%; max-width: 520px; height: 100%; height: 100dvh; margin: 0 auto;
     padding: calc(6px + env(safe-area-inset-top, 0px)) 8px calc(8px + env(safe-area-inset-bottom, 0px));
     display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 6px;
   }
+
   .cabin-hdr {
-    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px;
     background: repeating-linear-gradient(90deg, rgba(45,25,11,0.12) 0px, rgba(45,25,11,0.12) 14px, transparent 14px, transparent 32px),
                 linear-gradient(180deg, #8b5a2e 0%, #6d4320 55%, #513015 100%);
     border: 2.5px solid #351d0b; border-radius: 14px; padding: 5px 7px;
     box-shadow: inset 0 2px 0 rgba(255,222,175,0.32), inset 0 -3px 0 rgba(28,14,5,0.5), 0 4px 10px rgba(0,0,0,0.4);
-    position: relative;
+    position: relative; flex-shrink: 0;
   }
   .title-plaque {
     display: flex; align-items: center; gap: 5px; padding: 3px 8px;
     background: linear-gradient(180deg, #b67d47 0%, #8f5c2d 100%);
     border: 2px solid #3a200c; border-radius: 10px;
     box-shadow: inset 0 2px 0 rgba(255,235,200,0.4), 0 2px 0 #2b1708;
-    font-size: 15px; letter-spacing: 0.3px; color: #fff4d8; white-space: nowrap;
+    font-size: 14.5px; letter-spacing: 0.2px; color: #fff4d8; white-space: nowrap;
     text-shadow: 0 2px 0 #3d210b, 1px 0 0 #3d210b, -1px 0 0 #3d210b, 0 -1px 0 #3d210b;
+    min-width: 0;
   }
   .hdr-btns { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
   .wbtn {
     border: 2px solid #381f0b; border-radius: 10px; cursor: pointer;
     background: linear-gradient(180deg, #c78d53 0%, #9b6533 60%, #7f4f24 100%);
-    color: #fff6e0; font-family: inherit; font-size: 12px;
+    color: #fff6e0; font-family: inherit; font-size: 11.5px;
     display: flex; align-items: center; justify-content: center; gap: 3px;
     box-shadow: inset 0 2px 0 rgba(255,236,198,0.45), 0 3px 0 #2e1808;
     text-shadow: 0 1.5px 0 #3a1f0a, 1px 0 0 #3a1f0a, -1px 0 0 #3a1f0a;
-    padding: 0 7px; height: 32px; transition: transform 0.06s; white-space: nowrap;
+    padding: 0 6px; height: 31px; transition: transform 0.06s; white-space: nowrap;
   }
-  .wbtn.ico-only { padding: 0 6px; min-width: 30px; }
+  .wbtn.ico-only { padding: 0 5px; min-width: 29px; }
   .wbtn:active, .wbtn.active-pad {
     transform: translateY(2px);
     box-shadow: inset 0 1px 0 rgba(255,236,198,0.3), 0 1px 0 #2e1808;
   }
   .wbtn.active-pad { background: linear-gradient(180deg, #7ba64e 0%, #567d30 100%); border-color: #263d12; }
+  .wbtn.locked-rot { background: linear-gradient(180deg, #6797a8 0%, #416d7d 100%); border-color: #19343e; }
   .wbtn.off-snd { opacity: 0.65; background: linear-gradient(180deg, #8b6745 0%, #68492c 100%); }
-  .wbtn svg { width: 15px; height: 15px; stroke: #fff4d6; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1.2px 0 #3b200b); }
+  .wbtn svg { width: 14px; height: 14px; stroke: #fff4d6; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1.2px 0 #3b200b); flex-shrink: 0; }
 
-  .board { width: 100%; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .board {
+    width: 100%; flex: 1; min-height: 0; min-width: 0;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
   #cv {
-    width: 100%; max-width: 360px; max-height: 100%; height: auto; aspect-ratio: 360 / 420;
     touch-action: none; display: block; margin: 0 auto; border-radius: 16px;
     border: 3px solid #351d0b;
     box-shadow: 0 6px 16px rgba(0,0,0,0.48), inset 0 0 0 2px #7c4d25;
@@ -92,12 +101,12 @@
   .pad-bar {
     display: none; width: 100%; grid-template-columns: 1fr 2.1fr 1fr; gap: 6px;
     background: linear-gradient(180deg, #6f4420, #4e2e14);
-    border: 2px solid #2f1a09; border-radius: 12px; padding: 4px 6px;
+    border: 2px solid #2f1a09; border-radius: 12px; padding: 4px 6px; flex-shrink: 0;
   }
   .pad-bar.show { display: grid; }
-  .pbtn { height: 36px; font-size: 14px; }
+  .pbtn { height: 35px; font-size: 14px; }
   .okbtn {
-    height: 36px; font-size: 13px;
+    height: 35px; font-size: 13px;
     background: linear-gradient(180deg, #7fb04c 0%, #58832c 65%, #466a21 100%);
     border-color: #253b10;
   }
@@ -108,7 +117,7 @@
                 linear-gradient(180deg, #8b592c 0%, #6c421e 55%, #4f2f14 100%);
     border: 2.5px solid #321b09; border-radius: 16px;
     box-shadow: inset 0 2px 0 rgba(255,220,170,0.3), inset 0 -3px 0 rgba(24,11,3,0.55), 0 4px 10px rgba(0,0,0,0.45);
-    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px;
+    display: grid; grid-template-columns: 1fr 1fr 1.08fr; gap: 7px; flex-shrink: 0;
   }
   .nail {
     position: absolute; width: 6px; height: 6px; border-radius: 50%;
@@ -118,7 +127,7 @@
   .nail.tl { top: 5px; left: 6px; } .nail.tr { top: 5px; right: 6px; }
   .nail.bl { bottom: 5px; left: 6px; } .nail.br { bottom: 5px; right: 6px; }
   .tbtn {
-    height: 44px; padding: 2px 6px; border-radius: 11px; position: relative;
+    height: 43px; padding: 2px 6px; border-radius: 11px; position: relative;
     display: flex; align-items: center; justify-content: center; gap: 5px;
     background: linear-gradient(180deg, #d79f62 0%, #ad743c 65%, #8f5c2b 100%);
     border: 2px solid #3a1f0b; cursor: pointer; font-family: inherit; color: #fff7e4;
@@ -126,10 +135,10 @@
     text-shadow: 0 1.5px 0 #3d210b, 1px 0 0 #3d210b, -1px 0 0 #3d210b;
   }
   .tbtn:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255,240,206,0.3), 0 1px 0 #2e1808; }
-  .tbtn svg { width: 18px; height: 18px; stroke: #fff5da; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; filter: drop-shadow(0 1.5px 0 #3d210b); }
+  .tbtn svg { width: 17px; height: 17px; stroke: #fff5da; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; filter: drop-shadow(0 1.5px 0 #3d210b); }
   .tlbl { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; }
   .tk { font-size: 9px; color: #ffe19c; }
-  .tn { font-size: 13px; }
+  .tn { font-size: 12.5px; white-space: nowrap; }
   .cnt-bdg {
     position: absolute; top: -5px; right: -4px; min-width: 20px; height: 18px;
     padding: 0 5px; border-radius: 9px; font-size: 10px;
@@ -137,43 +146,247 @@
     background: linear-gradient(180deg, #74a644, #4c7725); border: 1.5px solid #233b0d; color: #fff9e6;
     box-shadow: 0 1.5px 0 rgba(0,0,0,0.4);
   }
-
-  #toast {
-    position: fixed; top: 56px; left: 50%; transform: translateX(-50%); z-index: 60;
-    background: linear-gradient(180deg, #6f4420, #4a2b12); color: #fff5dc;
-    border: 2px solid #2b1708; padding: 6px 14px; border-radius: 14px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.45); font-size: 12px;
-    text-shadow: 0 1.5px 0 #2b1607; pointer-events: none; display: none; white-space: nowrap;
+  .cnt-bdg.dex-bdg {
+    background: linear-gradient(180deg, #d86443, #9e391e); border-color: #4a1709;
   }
 
+  /* Compact tuning for folder phone (480x800 / small viewports) */
+  @media (max-height: 580px) and (orientation: portrait) {
+    #app { gap: 4px; padding-top: calc(4px + env(safe-area-inset-top, 0px)); padding-bottom: calc(5px + env(safe-area-inset-bottom, 0px)); }
+    .cabin-hdr { padding: 3px 5px; border-radius: 11px; }
+    .title-plaque { font-size: 12.5px; padding: 2px 6px; }
+    .wbtn { height: 27px; font-size: 10.5px; padding: 0 5px; }
+    .wbtn.ico-only { min-width: 26px; padding: 0 4px; }
+    .log-plank { padding: 4px 8px; border-radius: 13px; }
+    .tbtn { height: 37px; }
+    .tn { font-size: 11.5px; }
+  }
+  @media (max-width: 350px) {
+    .title-plaque span { font-size: 12px; }
+    #lbl-pad { display: none; }
+  }
+
+  /* =========================================================================
+     Landscape 'Wide Cabin' 3-Column Layout (Auto-rotate or Landscape Lock)
+     ========================================================================= */
+  body.is-landscape #app {
+    max-width: 980px;
+    display: grid;
+    grid-template-columns: minmax(134px, 196px) minmax(0, 1fr) minmax(140px, 206px);
+    grid-template-rows: 1fr auto;
+    align-items: stretch;
+    gap: 8px;
+    padding:
+      calc(6px + env(safe-area-inset-top, 0px))
+      calc(10px + env(safe-area-inset-right, 0px))
+      calc(6px + env(safe-area-inset-bottom, 0px))
+      calc(10px + env(safe-area-inset-left, 0px));
+  }
+  body.is-landscape .cabin-hdr {
+    grid-column: 1; grid-row: 1 / 3;
+    flex-direction: column; justify-content: flex-start; align-items: stretch;
+    padding: 10px 9px; gap: 10px;
+  }
+  body.is-landscape .title-plaque {
+    justify-content: center; padding: 7px 6px; font-size: 14px; white-space: normal; text-align: center;
+  }
+  body.is-landscape .hdr-btns {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%;
+  }
+  body.is-landscape #b-rot { grid-column: 1 / 3; height: 34px; font-size: 12px; }
+  body.is-landscape .hdr-btns .wbtn { height: 34px; width: 100%; }
+  body.is-landscape .board {
+    grid-column: 2; grid-row: 1 / 3;
+    height: 100%; width: 100%;
+  }
+  body.is-landscape .log-plank {
+    grid-column: 3; grid-row: 1;
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 9px; padding: 10px;
+  }
+  body.is-landscape .tbtn {
+    width: 100%; height: 48px; justify-content: flex-start; padding: 4px 11px; gap: 9px;
+  }
+  body.is-landscape .pad-bar {
+    grid-column: 3; grid-row: 2;
+    grid-template-columns: 1fr 1.3fr 1fr; gap: 5px; padding: 6px;
+  }
+  body.is-landscape .okbtn span { font-size: 11.5px; }
+
+  #toast {
+    position: fixed; top: 54px; left: 50%; transform: translateX(-50%); z-index: 90;
+    background: linear-gradient(180deg, #6f4420, #4a2b12); color: #fff5dc;
+    border: 2px solid #2b1708; padding: 7px 14px; border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.55); font-size: 12.5px;
+    text-shadow: 0 1.5px 0 #2b1607; pointer-events: none; display: none;
+    max-width: 92vw; text-align: center; line-height: 1.35;
+  }
+
+  /* =========================================================================
+     Modals: 30-Species Stamp Encyclopedia (#m-dex) & Game Over (#m-over)
+     ========================================================================= */
   .modal {
-    display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 50;
-    background: rgba(14,10,6,0.68); align-items: center; justify-content: center; padding: 14px;
+    display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 70;
+    background: rgba(12,9,5,0.74); align-items: center; justify-content: center;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px calc(10px + env(safe-area-inset-bottom, 0px));
   }
   .modal.open { display: flex; }
   .mcard {
-    width: 100%; max-width: 356px; max-height: 82vh;
+    width: 100%; max-width: 386px; max-height: 90dvh;
     background: linear-gradient(180deg, #f3e5cb 0%, #e5d0ad 100%);
     border: 4px solid #4a2c13; border-radius: 20px; color: #3d2410;
-    box-shadow: 0 10px 26px rgba(0,0,0,0.6), inset 0 0 0 2px #a67442;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.65), inset 0 0 0 2px #a67442;
     display: flex; flex-direction: column; overflow: hidden;
   }
+  body.is-landscape #m-dex .mcard { max-width: 560px; max-height: 92dvh; }
+  body.is-landscape #m-over .mcard { max-width: 570px; max-height: 92dvh; }
+
   .mhdr {
-    display: flex; align-items: center; justify-content: space-between; padding: 9px 12px;
+    display: flex; align-items: center; justify-content: space-between; padding: 8px 12px;
     background: linear-gradient(180deg, #8b592c, #683f1c); border-bottom: 3px solid #442710;
-    color: #fff5dc; text-shadow: 0 1.5px 0 #361d0a;
+    color: #fff5dc; text-shadow: 0 1.5px 0 #361d0a; flex-shrink: 0;
   }
-  .dlist { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 9px; display: flex; flex-direction: column; gap: 7px; }
+
+  /* Encyclopedia Tabs & Progress Bar */
+  .dex-tabs {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 6px;
+    padding: 7px 9px 5px; background: #e6d2b0; border-bottom: 2px solid #c5a478; flex-shrink: 0;
+  }
+  .dtab {
+    height: 32px; border-radius: 9px; border: 2px solid #7d532b; cursor: pointer;
+    font-family: inherit; font-size: 12.5px; background: #f5e9d3; color: #5b3818;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+  }
+  .dtab.active {
+    background: linear-gradient(180deg, #79a848, #527a29);
+    border-color: #2a4212; color: #fff9ea;
+    text-shadow: 0 1.2px 0 #24380f;
+    box-shadow: inset 0 1.5px 0 rgba(235,255,200,0.45);
+  }
+  .dex-prog-wrap {
+    padding: 6px 10px; background: #ede0c6; border-bottom: 1.5px solid #cbb089;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
+  }
+  .dex-bar-bg {
+    flex: 1; height: 11px; background: #cbb492; border-radius: 99px; overflow: hidden;
+    border: 1px solid #9e7f56;
+  }
+  .dex-bar-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, #72a642, #98cc5b);
+    border-radius: 99px; transition: width 0.25s ease;
+  }
+
+  .dlist {
+    overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 8px;
+    display: flex; flex-direction: column; gap: 7px; flex: 1; min-height: 0;
+  }
+  body.is-landscape #dlist.grid-mode {
+    display: grid; grid-template-columns: 1fr 1fr; align-content: start;
+  }
   .ditem {
-    display: flex; align-items: center; gap: 9px;
-    background: #fbf4e4; border: 2px solid #bf9d72; border-radius: 13px; padding: 6px 8px;
-    box-shadow: 0 2px 0 rgba(110,72,34,0.18);
+    display: flex; align-items: center; gap: 9px; position: relative;
+    background: #fbf4e4; border: 2px solid #bf9d72; border-radius: 13px; padding: 7px 9px;
+    box-shadow: 0 2px 0 rgba(110,72,34,0.16);
   }
-  .dicon { width: 50px; height: 50px; flex-shrink: 0; border-radius: 11px; background: radial-gradient(circle, #eef5e3 0%, #d7e5c5 100%); border: 1.5px solid #a58963; }
+  .ditem.locked {
+    background: #efe3cb; border-style: dashed; border-color: #b79a73; opacity: 0.88;
+  }
+  .dicon {
+    width: 56px; height: 56px; flex-shrink: 0; border-radius: 13px;
+    background: radial-gradient(circle, #eef5e3 0%, #d4e4c0 100%); border: 1.5px solid #a58963;
+  }
   .seen-tag {
     display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 10px;
     background: #6a993e; color: #fff; text-shadow: none; margin-left: 4px;
   }
+  .hab-tag {
+    display: inline-block; padding: 1px 6px; border-radius: 7px; font-size: 10px;
+    background: #e6d4b7; color: #5b3b1c; margin-left: 4px;
+  }
+  .stamp-seal {
+    display: inline-flex; align-items: center; gap: 2px;
+    padding: 1px 6px; border-radius: 99px; font-size: 10px;
+    color: #c6361f; border: 1.5px solid #c6361f; background: rgba(255, 234, 226, 0.88);
+    transform: rotate(-4deg); margin-left: 4px; font-weight: 700;
+  }
+
+  /* Game Over Body + Random Bird Stamp Card + Snapshot/Brag Actions */
+  .over-body {
+    padding: 11px 12px 12px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  body.is-landscape .over-body {
+    display: grid; grid-template-columns: 1.12fr 1fr; gap: 11px; align-items: center;
+  }
+  .over-col { display: flex; flex-direction: column; gap: 8px; }
+
+  .score-box {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: #e4cda6; border: 2px solid #b58d5d; border-radius: 13px; padding: 7px 9px;
+    text-align: center; position: relative;
+  }
+  .new-best-pill {
+    display: none; position: absolute; top: -8px; right: 8px;
+    background: linear-gradient(180deg, #e85338, #b82c14); color: #fff8e8;
+    border: 1.5px solid #5a1306; border-radius: 99px; padding: 1px 8px; font-size: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+  .new-best-pill.show { display: inline-block; }
+
+  /* Random Bird Discovery Card on Game Over */
+  .discover-card {
+    background: #fbf4e4; border: 2px solid #b89060; border-radius: 14px;
+    padding: 8px 10px; text-align: left; position: relative;
+    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.65), 0 2px 5px rgba(80,48,18,0.15);
+  }
+  .disc-top {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px;
+  }
+  .disc-lbl { font-size: 11px; color: #784f26; }
+  .disc-dex-btn {
+    border: 1.5px solid #6b4520; background: #efe0c4; color: #4d2f12;
+    border-radius: 8px; font-family: inherit; font-size: 10.5px; padding: 2px 7px; cursor: pointer;
+  }
+  .disc-row { display: flex; align-items: center; gap: 9px; }
+  .disc-canvas-wrap { position: relative; width: 62px; height: 62px; flex-shrink: 0; }
+  #ov-bird-cv {
+    width: 62px; height: 62px; border-radius: 14px;
+    background: radial-gradient(circle, #eef6e2 0%, #cfe2b7 100%);
+    border: 1.5px solid #9e825c; display: block;
+  }
+  .ov-stamp-badge {
+    position: absolute; right: -6px; bottom: -5px;
+    padding: 2px 6px; border-radius: 8px; font-size: 10px;
+    background: #fff3ee; color: #c7321b; border: 2px solid #c7321b;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.22);
+    transform: rotate(-10deg) scale(1);
+    animation: stampPop 0.42s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+  .ov-stamp-badge.is-new {
+    background: #d6361d; color: #fff9ec; border-color: #6b1407;
+  }
+  @keyframes stampPop {
+    0% { opacity: 0; transform: rotate(-22deg) scale(2.1); }
+    70% { opacity: 1; transform: rotate(-8deg) scale(0.92); }
+    100% { opacity: 1; transform: rotate(-10deg) scale(1); }
+  }
+
+  .share-grid {
+    display: grid; grid-template-columns: 1fr 1.18fr; gap: 6px;
+  }
+  .btn-snap {
+    height: 38px; font-size: 12.5px;
+    background: linear-gradient(180deg, #6e9cb0 0%, #487589 65%, #385d6e 100%);
+    border-color: #1c3540;
+  }
+  .btn-brag {
+    height: 38px; font-size: 12.5px;
+    background: linear-gradient(180deg, #f5cf4c 0%, #d9a91e 65%, #b88b0e 100%);
+    border-color: #4a3505; color: #3a2206;
+    text-shadow: 0 1px 0 rgba(255,248,210,0.65);
+    box-shadow: inset 0 2px 0 rgba(255,248,200,0.75), 0 3px 0 #4a3505;
+  }
+  .btn-brag svg { stroke: #3a2206; filter: none; }
 </style>
 </head>
 <body>
@@ -186,9 +399,13 @@
       <span>포동포동 새둥지</span>
     </div>
     <div class="hdr-btns">
+      <button id="b-rot" type="button" tabindex="-1" class="wbtn" title="화면 회전 모드 (자동 / 세로 고정 / 가로 고정)">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><rect x="8" y="8" width="8" height="11" rx="1.5"/></svg>
+        <span id="lbl-rot">자동</span>
+      </button>
       <button id="b-pad" type="button" tabindex="-1" class="wbtn" title="화면 방향키 켜기/끄기">
         <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 12h4M9 10v4M15 11h.01M17 13h.01"/></svg>
-        <span>패드</span>
+        <span id="lbl-pad">패드</span>
       </button>
       <button id="b-bgm" type="button" tabindex="-1" class="wbtn ico-only" title="오르골 배경음악 켜기/끄기">
         <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path id="ico-bgm-off" style="display:none" d="M3 3l18 18"/></svg>
@@ -202,8 +419,8 @@
     </div>
   </header>
 
-  <main class="board">
-    <canvas id="cv" width="720" height="840"></canvas>
+  <main class="board" id="board">
+    <canvas id="cv" width="720" height="1080"></canvas>
   </main>
 
   <div id="pad-bar" class="pad-bar">
@@ -236,33 +453,82 @@
 
     <button id="b-dex" type="button" tabindex="-1" class="tbtn">
       <svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
-      <div class="tlbl"><span class="tk">[3] 키</span><span class="tn">새 소개</span></div>
+      <div class="tlbl"><span class="tk">[3] 키</span><span class="tn">조류 도감</span></div>
+      <span id="c-dex" class="cnt-bdg dex-bdg">1/30</span>
     </button>
   </footer>
 </div>
 
+<!-- 30종 학습용 스탬프 조류 도감 모달 -->
 <div id="m-dex" class="modal">
   <div class="mcard">
     <div class="mhdr">
-      <div style="font-size:15px;">숲속 새 친구들 소개 (1단계 ~ 10단계)</div>
+      <div style="font-size:15px;">스탬프 조류 도감 &amp; 진화 안내</div>
       <button id="b-dclose" type="button" tabindex="-1" class="wbtn" style="height:28px;padding:0 10px;">닫기</button>
     </div>
-    <div id="dlist" class="dlist"></div>
+    <div class="dex-tabs">
+      <button id="tab-stamp" type="button" tabindex="-1" class="dtab active">스탬프 조류도감 (30종)</button>
+      <button id="tab-merge" type="button" tabindex="-1" class="dtab">둥지 합치기 (1~10단계)</button>
+    </div>
+    <div id="dex-prog-wrap" class="dex-prog-wrap">
+      <span id="dex-rank" style="font-size:11.5px;color:#4e3013;white-space:nowrap;">새싹 탐험가</span>
+      <div class="dex-bar-bg"><div id="dex-bar-fill" class="dex-bar-fill"></div></div>
+      <span id="dex-cnt-txt" style="font-size:11.5px;color:#3d621e;white-space:nowrap;">1 / 30종</span>
+    </div>
+    <div id="dlist" class="dlist grid-mode"></div>
   </div>
 </div>
 
+<!-- 게임오버 모달 (랜덤 조류도감 스탬프 획득 + 스냅샷 저장 & 카톡 뽐내기) -->
 <div id="m-over" class="modal">
   <div class="mcard" style="padding:0;">
     <div class="mhdr" style="justify-content:center;">
-      <div style="font-size:17px;">둥지가 포동포동 가득 찼어요!</div>
+      <div style="font-size:16.5px;">둥지가 포동포동 가득 찼어요!</div>
     </div>
-    <div style="padding:14px;text-align:center;">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;background:#e4cda6;border:2px solid #b58d5d;border-radius:13px;padding:10px;">
-        <div><div style="font-size:11px;color:#6e4927;">이번 점수</div><div id="ov-sc" style="font-size:21px;color:#3a200b;">0</div></div>
-        <div><div style="font-size:11px;color:#3e6124;">최고 기록</div><div id="ov-bs" style="font-size:21px;color:#2f5217;">0</div></div>
+    <div class="over-body">
+      <div class="over-col">
+        <div class="score-box">
+          <span id="ov-newbest" class="new-best-pill">최고 기록!</span>
+          <div><div style="font-size:11px;color:#6e4927;">이번 점수</div><div id="ov-sc" style="font-size:20px;color:#3a200b;">0</div></div>
+          <div><div style="font-size:11px;color:#3e6124;">최고 기록</div><div id="ov-bs" style="font-size:20px;color:#2f5217;">0</div></div>
+        </div>
+
+        <!-- 랜덤 조류도감 스탬프 카드 -->
+        <div class="discover-card">
+          <div class="disc-top">
+            <span id="ov-disc-hdr" class="disc-lbl">오늘 둥지에 놀러 온 새 친구!</span>
+            <button id="b-ov-dex" type="button" tabindex="-1" class="disc-dex-btn">도감 보기 (1/30)</button>
+          </div>
+          <div class="disc-row">
+            <div class="disc-canvas-wrap">
+              <canvas id="ov-bird-cv" width="124" height="124"></canvas>
+              <span id="ov-stamp-bdg" class="ov-stamp-badge is-new">NEW 스탬프!</span>
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div id="ov-bird-name" style="font-size:14px;color:#3a200b;line-height:1.2;">흰머리오목눈이</div>
+              <div id="ov-bird-meta" style="font-size:10.5px;color:#7a5530;margin-top:1px;">한국의 숲 · 8g</div>
+              <div id="ov-bird-fact" style="font-size:11px;color:#52361c;margin-top:4px;line-height:1.32;font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;font-weight:600;"></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <button id="b-rev" type="button" tabindex="-1" class="wbtn okbtn" style="width:100%;height:40px;margin-bottom:8px;font-size:13px;">작은 새 3마리 날려보내고 이어하기</button>
-      <button id="b-rty" type="button" tabindex="-1" class="wbtn" style="width:100%;height:38px;font-size:14px;">새 둥지로 다시 시작</button>
+
+      <div class="over-col">
+        <!-- 스냅샷 캡쳐만 저장 vs 캡쳐 & 카톡 뽐내기 -->
+        <div class="share-grid">
+          <button id="b-snap-save" type="button" tabindex="-1" class="wbtn btn-snap">
+            <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>사진첩 저장</span>
+          </button>
+          <button id="b-snap-brag" type="button" tabindex="-1" class="wbtn btn-brag">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>캡쳐 &amp; 카톡 뽐내기</span>
+          </button>
+        </div>
+
+        <button id="b-rev" type="button" tabindex="-1" class="wbtn okbtn" style="width:100%;height:39px;font-size:13px;">작은 새 3마리 날려보내고 이어하기</button>
+        <button id="b-rty" type="button" tabindex="-1" class="wbtn" style="width:100%;height:38px;font-size:14px;">새 둥지로 다시 시작</button>
+      </div>
     </div>
   </div>
 </div>
@@ -270,28 +536,149 @@
 <script>
 (function(){
   "use strict";
-  var LW = 360, LH = 420, NL = 28, NR = 332, NB = 388, DANGER = 104;
+  // Method A: Deep Nest (360 x 540 logical space, +42% deeper nest, identical fair physics across all phones)
+  var LW = 360, LH = 540, NL = 26, NR = 334, NB = 508, DANGER = 104;
+  var PROMO_URL = "https://somsonpops.github.io/podong-birdnest/";
   var cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+  var boardEl = document.getElementById("board");
 
-  // 10 Front-Facing Realistic Field-Guide Birds (Clean smooth circular silhouettes, ZERO outer spikes)
+  // 10 Playable Nest Birds (Stages 1 ~ 10)
   var BIRDS = [
-    { n:"흰머리오목눈이", s:"오목눈이", r:11, w:"8g", sc:10, bg:"#FFFFFF", sh:"#EAE2D7", bd:"rgba(130,120,110,0.25)", wg:"#3A322F", lid:"#F7F4EF", ir:"#181210", bk:"cone", bc:"#1E1A19", ex:0.32, ey:-0.14, er:0.095, p:["#FFFFFF","#F2ECE4","#DFC8C0"], f:"겨울엔 솜털을 부풀려 눈사람처럼 동그래지는 한국의 솜뭉치 새예요." },
-    { n:"참새", s:"참새", r:16, w:"24g", sc:25, bg:"#E6DAC6", sh:"#B09677", bd:"rgba(60,36,18,0.28)", wg:"#754628", lid:"#7A3E21", ir:"#382011", bk:"cone", bc:"#38312D", ex:0.34, ey:-0.18, er:0.09, p:["#8A492A","#CEAF8D","#FAF6EE"], f:"두 발을 모아 폴짝폴짝 뛰어다니며 하얀 뺨 위 양쪽 까만 반점이 특징이에요." },
-    { n:"아기 오리", s:"아기오리", r:22, w:"45g", sc:50, bg:"#FFF192", sh:"#DEB03B", bd:"rgba(170,125,30,0.28)", wg:"#E5BC3E", lid:"#E5BD42", ir:"#231710", bk:"bill", bc:"#EA842E", ex:0.35, ey:-0.18, er:0.095, p:["#FCE77C","#F0C33C","#FFF7C2"], f:"태어나자마자 처음 본 움직이는 대상을 엄마로 알고 졸졸 따라다녀요." },
-    { n:"비둘기", s:"비둘기", r:29, w:"320g", sc:90, bg:"#9AA6B4", sh:"#586472", bd:"rgba(42,50,60,0.3)", wg:"#7D8A98", lid:"#586371", ir:"#EB5A1E", bk:"cere", bc:"#2E333A", ex:0.35, ey:-0.25, er:0.09, p:["#909DAA","#32A882","#915BB8"], f:"목깃에 초록·보라빛 광택이 돌고 부리 위에 하얀 코납막이 있어요." },
-    { n:"콜덕", s:"콜덕", r:37, w:"600g", sc:145, bg:"#FFFFFF", sh:"#DDD3C2", bd:"rgba(130,115,95,0.26)", wg:"#F3EDE0", lid:"#F8F4EB", ir:"#211712", bk:"bill", bc:"#FF9322", ex:0.36, ey:-0.22, er:0.092, p:["#FFFFFF","#FBF6EC","#FFA648"], f:"세상에서 가장 작고 둥근 반려 오리로 통통한 볼살이 매력적이에요." },
-    { n:"청둥오리", s:"청둥오리", r:46, w:"1.2kg", sc:220, bg:"#E6E2D9", sh:"#9C9588", bd:"rgba(45,38,28,0.3)", wg:"#7D7468", lid:"#0E6847", ir:"#281910", bk:"bill", bc:"#D6C03D", ex:0.35, ey:-0.30, er:0.086, p:["#137A54","#6B2D1E","#E6E2D8"], f:"수컷은 반짝이는 에메랄드빛 초록 머리와 하얀 목띠를 두르고 있어요." },
-    { n:"수탉", s:"수탉", r:55, w:"2.3kg", sc:330, bg:"#23352F", sh:"#121C19", bd:"rgba(30,20,12,0.32)", wg:"#7F2A15", lid:"#BE2222", ir:"#E8920C", bk:"horn", bc:"#DFB453", ex:0.33, ey:-0.28, er:0.084, p:["#EB9F25","#B84218","#D92323"], f:"붉은 톱니 볏과 고기수염, 황금빛 목 장식깃이 위풍당당해요." },
-    { n:"수리부엉이", s:"수리부엉이", r:65, w:"3.2kg", sc:470, bg:"#C99C66", sh:"#5E3E21", bd:"rgba(48,28,12,0.32)", wg:"#5B3C20", lid:"#B3844E", ir:"#F37D16", bk:"hook", bc:"#23201E", ex:0.31, ey:-0.22, er:0.122, p:["#C99A62","#764F2E","#EFE5D5"], f:"쫑긋한 귀깃과 호박색 눈을 가졌고 날개 소음기 덕분에 소리 없이 날아요." },
-    { n:"아기 황제펭귄", s:"아기펭귄", r:75, w:"6kg", sc:660, bg:"#E6EAEE", sh:"#A2ABB5", bd:"rgba(75,84,94,0.28)", wg:"#AEB7C0", lid:"#F5F2E9", ir:"#1F1712", bk:"cone", bc:"#23262A", ex:0.25, ey:-0.26, er:0.072, p:["#DCE1E6","#BCC4CC","#FAF8F2"], f:"방수 깃털이 나기 전까지 보송보송한 은회색 솜털 패딩을 입고 자라요." },
-    { n:"황제펭귄", s:"황제펭귄", r:85, w:"35kg", sc:980, bg:"#FBF9F0", sh:"#CFCBC0", bd:"rgba(30,38,48,0.34)", wg:"#1C2736", lid:"#1A2430", ir:"#231813", bk:"peng", bc:"#181C22", ex:0.27, ey:-0.34, er:0.074, p:["#FFF2B2","#FFB429","#1D2734"], f:"영하 50도 남극에서 발등 위에 아기를 올려 따뜻하게 품어주는 대왕 새!" }
+    { n:"흰머리오목눈이", s:"오목눈이", r:11, w:"8g", hab:"한국의 겨울 숲", sc:10, bg:"#FFFFFF", sh:"#EAE2D7", bd:"rgba(130,120,110,0.25)", wg:"#3A322F", lid:"#F7F4EF", ir:"#181210", bk:"cone", bc:"#1E1A19", ex:0.32, ey:-0.14, er:0.095, p:["#FFFFFF","#F2ECE4","#DFC8C0"], f:"겨울엔 솜털을 부풀려 눈사람처럼 동그래지는 한국의 솜뭉치 텃새예요." },
+    { n:"참새", s:"참새", r:16, w:"24g", hab:"마을과 들판", sc:25, bg:"#E6DAC6", sh:"#B09677", bd:"rgba(60,36,18,0.28)", wg:"#754628", lid:"#7A3E21", ir:"#382011", bk:"cone", bc:"#38312D", ex:0.34, ey:-0.18, er:0.09, p:["#8A492A","#CEAF8D","#FAF6EE"], f:"두 발을 모아 폴짝폴짝 뛰어다니며 하얀 뺨 위 양쪽 까만 반점이 특징이에요." },
+    { n:"아기 오리", s:"아기오리", r:22, w:"45g", hab:"연못과 시골 농장", sc:50, bg:"#FFF192", sh:"#DEB03B", bd:"rgba(170,125,30,0.28)", wg:"#E5BC3E", lid:"#E5BD42", ir:"#231710", bk:"bill", bc:"#EA842E", ex:0.35, ey:-0.18, er:0.095, p:["#FCE77C","#F0C33C","#FFF7C2"], f:"알에서 깨어나 처음 본 움직이는 대상을 엄마로 알고 졸졸 따라다니는 '각인' 본능이 있어요." },
+    { n:"비둘기", s:"비둘기", r:29, w:"320g", hab:"도시와 바위 절벽", sc:90, bg:"#9AA6B4", sh:"#586472", bd:"rgba(42,50,60,0.3)", wg:"#7D8A98", lid:"#586371", ir:"#EB5A1E", bk:"cere", bc:"#2E333A", ex:0.35, ey:-0.25, er:0.09, p:["#909DAA","#32A882","#915BB8"], f:"지구 자기장을 느끼는 능력이 뛰어나 수백 km 밖에서도 집을 찾아와 옛날엔 편지를 날랐어요." },
+    { n:"콜덕", s:"콜덕", r:37, w:"600g", hab:"네덜란드 목장", sc:145, bg:"#FFFFFF", sh:"#DDD3C2", bd:"rgba(130,115,95,0.26)", wg:"#F3EDE0", lid:"#F8F4EB", ir:"#211712", bk:"bill", bc:"#FF9322", ex:0.36, ey:-0.22, er:0.092, p:["#FFFFFF","#FBF6EC","#FFA648"], f:"세상에서 가장 작고 둥근 오리 품종으로 짧은 부리와 통통한 볼살이 매력적이에요." },
+    { n:"청둥오리", s:"청둥오리", r:46, w:"1.2kg", hab:"강과 호수", sc:220, bg:"#E6E2D9", sh:"#9C9588", bd:"rgba(45,38,28,0.3)", wg:"#7D7468", lid:"#0E6847", ir:"#281910", bk:"bill", bc:"#D6C03D", ex:0.35, ey:-0.30, er:0.086, p:["#137A54","#6B2D1E","#E6E2D8"], f:"수컷은 반짝이는 에메랄드빛 초록 머리를 가졌고, 깃털에 기름을 발라 물에 젖지 않아요." },
+    { n:"수탉", s:"수탉", r:55, w:"2.3kg", hab:"시골 마당", sc:330, bg:"#23352F", sh:"#121C19", bd:"rgba(30,20,12,0.32)", wg:"#7F2A15", lid:"#BE2222", ir:"#E8920C", bk:"horn", bc:"#DFB453", ex:0.33, ey:-0.28, er:0.084, p:["#EB9F25","#B84218","#D92323"], f:"체내 생체시계가 있어 해가 뜨기 직전 빛을 감지해 우렁차게 아침을 깨워요." },
+    { n:"수리부엉이", s:"수리부엉이", r:65, w:"3.2kg", hab:"밤의 바위산", sc:470, bg:"#C99C66", sh:"#5E3E21", bd:"rgba(48,28,12,0.32)", wg:"#5B3C20", lid:"#B3844E", ir:"#F37D16", bk:"hook", bc:"#23201E", ex:0.31, ey:-0.22, er:0.122, p:["#C99A62","#764F2E","#EFE5D5"], f:"날개 깃털 끝이 빗살처럼 갈라진 소음기 구조 덕분에 밤하늘을 아무 소리 없이 날아요." },
+    { n:"아기 황제펭귄", s:"아기펭귄", r:75, w:"6kg", hab:"남극 빙하", sc:660, bg:"#E6EAEE", sh:"#A2ABB5", bd:"rgba(75,84,94,0.28)", wg:"#AEB7C0", lid:"#F5F2E9", ir:"#1F1712", bk:"cone", bc:"#23262A", ex:0.25, ey:-0.26, er:0.072, p:["#DCE1E6","#BCC4CC","#FAF8F2"], f:"방수 깃털이 자라기 전까지 보송보송한 은회색 솜털 패딩을 입고 친구들과 모여 체온을 나눠요." },
+    { n:"황제펭귄", s:"황제펭귄", r:85, w:"35kg", hab:"남극 대륙", sc:980, bg:"#FBF9F0", sh:"#CFCBC0", bd:"rgba(30,38,48,0.34)", wg:"#1C2736", lid:"#1A2430", ir:"#231813", bk:"peng", bc:"#181C22", ex:0.27, ey:-0.34, er:0.074, p:["#FFF2B2","#FFB429","#1D2734"], f:"영하 50도 눈보라 속에서 아빠 펭귄이 발등 위에 알을 올려 두 달 동안 먹지도 않고 품어내요!" }
   ];
+
+  // 30-Species Full Educational Bird Encyclopedia (0..9 = Game Birds, 10..29 = Real Korean & World Birds)
+  var EXTRA_BIRDS = [
+    { n:"박새", w:"15g", hab:"한국의 숲과 공원", bg:"#F5F3EC", sh:"#CFD3C6", cap:"#1D2126", cheek:"#FFFFFF", tie:"#1B1F24", wg:"#688652", bc:"#25282C", bk:"cone", ir:"#241912", f:"하얀 뺨과 배 한가운데 검은 넥타이를 맨 듯한 줄무늬가 멋지며 해충을 잡아주는 숲의 파수꾼이에요." },
+    { n:"제비", w:"18g", hab:"처마 밑과 들판", bg:"#F8F4EE", sh:"#DCD3C7", cap:"#1A2847", throat:"#C44127", wg:"#16223D", bc:"#22252E", bk:"cone", ir:"#1D1510", f:"가을에 수천 km 떨어진 동남아로 갔다가 봄이면 자기가 살던 원래 처마 밑 둥지를 정확히 찾아와요." },
+    { n:"물총새", w:"32g", hab:"맑은 개울가", bg:"#EA7E37", sh:"#BD5619", cap:"#0F7D8C", cheek:"#E7752B", throat:"#FFF8EE", wg:"#1294A3", bc:"#23282D", bk:"long", ir:"#1F150E", f:"비취색 보석 같은 등깃을 반짝이며 나뭇가지에서 물속으로 총알처럼 다이빙해 물고기를 잡아요." },
+    { n:"오색딱따구리", w:"85g", hab:"깊은 나무 숲", bg:"#F6F2EA", sh:"#CFC8BC", cap:"#1E2024", crownRed:true, cheek:"#FFFFFF", bellyRed:true, wg:"#1A1C20", bc:"#35393E", bk:"long", ir:"#3A1B12", f:"1초에 20번씩 나무를 세게 쪼아도 두개골과 부리 사이 스펀지 뼈가 충격을 흡수해 어지럽지 않아요." },
+    { n:"후투티", w:"65g", hab:"숲 가장자리", bg:"#E9A165", sh:"#BA713A", crest:"hoopoe", wg:"#22201E", stripes:true, bc:"#3A2E28", bk:"long", ir:"#241812", f:"놀라거나 반가우면 머리 위에 인디언 추장 같은 부채꼴 깃털 왕관을 활짝 펼치는 한국의 여름 철새예요." },
+    { n:"까치", w:"240g", hab:"마을과 큰 나무", bg:"#FFFFFF", sh:"#DCE1E6", hood:"#1B222C", wg:"#1D3B68", bc:"#23272E", bk:"cone", ir:"#1C1512", f:"새들 중 유일하게 거울에 비친 자기 모습을 알아볼 만큼 지능이 높고 반가운 손님을 알려주는 길조예요." },
+    { n:"파랑새", w:"140g", hab:"여름의 높은 숲", bg:"#2A93A5", sh:"#165C73", cap:"#1E6F88", wg:"#1D4E89", bc:"#E24A2B", bk:"cone", ir:"#281912", f:"동화 속 행복의 파랑새는 실제로 여름마다 한국 숲에 찾아오며, 새빨간 부리와 청록빛 깃털이 눈부셔요." },
+    { n:"원앙", w:"600g", hab:"숲속 계곡과 호수", bg:"#F6EFE2", sh:"#CBB89D", cap:"#8E2C1E", cheek:"#F3B562", breast:"#6B2232", sail:"#E87A24", wg:"#205A48", bc:"#D93B2B", bk:"bill", ir:"#201510", f:"수컷 등에 은행잎 모양으로 솟은 주황색 '부채 깃'이 아름다우며 도토리를 아주 좋아하는 숲속 오리예요." },
+    { n:"왕관앵무", w:"90g", hab:"호주 초원", bg:"#9BA2AA", sh:"#6D747D", cap:"#FBE355", blush:"#F36A3E", crest:"cockatiel", wg:"#DDE2E7", bc:"#4A4644", bk:"hook", ir:"#1F1612", f:"기분이 좋거나 궁금한 게 생기면 노란 왕관 깃털이 쫑긋 서고 휘파람 멜로디를 멋지게 따라 불러요." },
+    { n:"벌새", w:"4g", hab:"아메리카 꽃밭", bg:"#36B37E", sh:"#1B7553", throat:"#E83865", wg:"#265D78", bc:"#1F2326", bk:"needle", ir:"#181210", f:"1초에 날개를 80번 퍼덕여 헬리콥터처럼 공중에 정지한 채 꿀을 먹고, 새들 중 유일하게 뒤로도 날아요!" },
+    { n:"큰부리새", w:"620g", hab:"아마존 열대우림", bg:"#1F232A", sh:"#111419", bib:"#FFF8E6", wg:"#181C22", bc:"#FF8A1E", bk:"toucan", ir:"#2E7AD1", f:"몸집만 한 주황색 부리는 무거워 보이지만 속이 벌집처럼 비어 있어 아주 가볍고 더위를 식혀주는 라디에이터 역할을 해요." },
+    { n:"금강앵무", w:"1.1kg", hab:"중남미 열대 정글", bg:"#E5332A", sh:"#9E1B14", cheek:"#FFF7EE", wg:"#1D6FD6", wingGold:"#F7C927", bc:"#F5EFE2", bk:"macaw", ir:"#E8C638", f:"빨강·노랑·파랑 무지개 깃털을 가졌으며 단단한 호두 껍질도 부리로 쉽게 깨고 60년 넘게 장수해요." },
+    { n:"퍼핀", w:"450g", hab:"북대서양 바위 절벽", bg:"#FFFFFF", sh:"#D6DCE2", hood:"#1B2028", cheek:"#F3F4F6", wg:"#181C22", bc:"#F05A28", bk:"puffin", ir:"#201815", f:"알록달록한 부리 덕분에 '바다의 광대'라 불리며, 입안 가시 돌기로 작은 물고기를 한 번에 10마리 넘게 물어요." },
+    { n:"홍학", w:"3kg", hab:"소금호수와 갯벌", bg:"#FF9BB3", sh:"#E56789", cheek:"#FFD1DC", wg:"#F24976", bc:"#F7C6D2", bk:"flamingo", ir:"#F2C94C", f:"갓 태어났을 땐 하얀 깃털이지만 붉은 색소가 풍부한 새우와 물속 조류를 먹으며 고운 분홍빛으로 변해요." },
+    { n:"흰올빼미", w:"2kg", hab:"북극 툰드라", bg:"#FFFFFF", sh:"#DFE5EC", flecks:true, wg:"#E7ECF2", bc:"#26292E", bk:"hook", ir:"#F7B519", f:"밤에만 활동하는 다른 올빼미와 달리 해가 지지 않는 북극의 여름 낮에도 사냥하며 발가락까지 흰 털신으로 덮여 있어요." },
+    { n:"두루미", w:"8.5kg", hab:"습지와 철원 평야", bg:"#FFFFFF", sh:"#DFE4EA", crownRed:true, throat:"#1F242B", wg:"#1F242B", bc:"#5C6658", bk:"long", ir:"#231912", f:"머리 꼭대기의 빨간 부분(단정)은 깃털이 아니라 피부가 드러난 곳이며 평생 부부가 함께 우아한 춤을 춰요." },
+    { n:"큰고니", w:"10kg", hab:"겨울 호수와 강", bg:"#FFFFFF", sh:"#E2E7EE", wg:"#F4F7FA", bc:"#23262B", bk:"swan", ir:"#1E1612", f:"동화 속 '백조'의 진짜 한국 이름으로, 시베리아에서 수천 km를 날아와 우리나라 호수에서 겨울을 나는 대형 철새예요." },
+    { n:"공작", w:"5kg", hab:"남아시아 숲", bg:"#1565A8", sh:"#0C3B6E", crest:"peacock", fan:true, wg:"#1B8A6B", bc:"#D9C39E", bk:"cone", ir:"#261812", f:"수컷이 화려한 부채처럼 펼치는 눈알 무늬 장식깃은 사실 꼬리가 아니라 길게 자란 등 쪽 위꼬리덮깃이에요." },
+    { n:"키위새", w:"2.5kg", hab:"뉴질랜드 밤의 숲", bg:"#8B5E3C", sh:"#593920", hair:true, wg:"#6E482B", bc:"#D9B38C", bk:"kiwi", ir:"#1C140F", f:"날개가 퇴화해 날지 못하는 대신 새들 중 유일하게 긴 부리 맨 끝에 콧구멍이 달려 땅속 벌레 냄새를 기가 막히게 맡아요!" },
+    { n:"흰머리수리", w:"5kg", hab:"북미 강과 해안", bg:"#4E3524", sh:"#2E1E13", whiteHead:true, wg:"#3A2618", bc:"#F5B82E", bk:"eagle", ir:"#F7D138", f:"사람보다 4~8배나 좋은 놀라운 시력을 가져서 3km 상공에서도 물속을 헤엄치는 물고기를 정확히 찾아내요." }
+  ];
+
+  var BIRD_DEX = [];
+  (function initDex(){
+    for (var i = 0; i < 10; i++) {
+      BIRD_DEX.push({ id: i, tier: i + 1, n: BIRDS[i].n, w: BIRDS[i].w, hab: BIRDS[i].hab, f: BIRDS[i].f, gameIdx: i });
+    }
+    for (var j = 0; j < EXTRA_BIRDS.length; j++) {
+      var eb = EXTRA_BIRDS[j];
+      BIRD_DEX.push({ id: 10 + j, tier: 0, n: eb.n, w: eb.w, hab: eb.hab, f: eb.f, extra: eb });
+    }
+  })();
 
   function sGet(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
   function sSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 
   // =========================================================================
-  // Offline WebAudio Engine: Cozy Music-Box & Kalimba Forest BGM + Cute Bird SFX
+  // Orientation Mode & Dynamic Responsive Scaling across All Phone Models
+  // =========================================================================
+  var orientMode = sGet("bn_orient_mode", "auto"); // "auto" | "portrait" | "landscape"
+
+  function isLandscapeActive(){
+    if (orientMode === "portrait") return false;
+    if (orientMode === "landscape") return true;
+    return window.innerWidth > window.innerHeight * 1.05;
+  }
+
+  function syncRotButton(){
+    var lbl = document.getElementById("lbl-rot");
+    var btn = document.getElementById("b-rot");
+    if (orientMode === "portrait") {
+      lbl.textContent = "세로고정";
+      btn.classList.add("locked-rot");
+    } else if (orientMode === "landscape") {
+      lbl.textContent = "가로고정";
+      btn.classList.add("locked-rot");
+    } else {
+      lbl.textContent = "자동회전";
+      btn.classList.remove("locked-rot");
+    }
+  }
+
+  function fitBoardLayout(){
+    var land = isLandscapeActive();
+    document.body.classList.toggle("is-landscape", land);
+    if (!boardEl || !cv) return;
+    var rect = boardEl.getBoundingClientRect();
+    var availW = Math.max(150, rect.width - 4);
+    var availH = Math.max(210, rect.height - 4);
+    var scale = Math.min(availW / LW, availH / LH);
+    cv.style.width = Math.floor(LW * scale) + "px";
+    cv.style.height = Math.floor(LH * scale) + "px";
+  }
+
+  function applyOrientationMode(mode, notify){
+    orientMode = mode;
+    sSet("bn_orient_mode", mode);
+    syncRotButton();
+
+    if (window.BirdnestNative && typeof window.BirdnestNative.setOrientationMode === "function") {
+      try { window.BirdnestNative.setOrientationMode(mode); } catch(e){}
+    } else if (window.screen && window.screen.orientation) {
+      try {
+        if (mode === "portrait" && window.screen.orientation.lock) {
+          window.screen.orientation.lock("portrait").catch(function(){});
+        } else if (mode === "landscape" && window.screen.orientation.lock) {
+          window.screen.orientation.lock("landscape").catch(function(){});
+        } else if (mode === "auto" && window.screen.orientation.unlock) {
+          window.screen.orientation.unlock();
+        }
+      } catch(e){}
+    }
+
+    fitBoardLayout();
+    setTimeout(fitBoardLayout, 90);
+    setTimeout(fitBoardLayout, 260);
+
+    if (notify) {
+      if (mode === "auto") toast("화면 회전: 자동 회전 (휴대폰 회전을 감지해요)");
+      else if (mode === "portrait") toast("화면 회전: 세로 화면으로 고정했어요");
+      else toast("화면 회전: 가로 와이드 화면으로 고정했어요");
+    }
+  }
+
+  function cycleOrientationMode(){
+    ensureAudio();
+    var next = orientMode === "auto" ? "portrait" : (orientMode === "portrait" ? "landscape" : "auto");
+    applyOrientationMode(next, true);
+  }
+
+  window.addEventListener("resize", fitBoardLayout);
+  window.addEventListener("orientationchange", function(){
+    setTimeout(fitBoardLayout, 60);
+    setTimeout(fitBoardLayout, 240);
+  });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", fitBoardLayout);
+  }
+
+  // =========================================================================
+  // Offline WebAudio Engine: Cozy Music-Box & Kalimba Forest BGM + Cute SFX
   // =========================================================================
   var actx = null, sfxBus = null, bgmBus = null, bgmEchoIn = null, noiseBuf = null;
   var muted = sGet("bn_sfx_muted", false);
@@ -312,7 +699,6 @@
         bgmBus.gain.value = bgmMuted ? 0.0001 : 0.48;
         bgmBus.connect(actx.destination);
 
-        // Warm wooden room echo for music-box / kalimba BGM
         var dly = actx.createDelay(1.0);
         dly.delayTime.value = 0.27;
         var fb = actx.createGain();
@@ -331,7 +717,6 @@
         lp.connect(wet);
         wet.connect(bgmBus);
 
-        // Pre-build 0.6s soft noise buffer for forest breeze SFX
         var len = Math.floor(actx.sampleRate * 0.6);
         noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
         var ch = noiseBuf.getChannelData(0);
@@ -349,7 +734,6 @@
 
   function midiHz(m){ return 440 * Math.pow(2, (m - 69) / 12); }
 
-  // Music-box / Kalimba note synthesizer (fundamental + metallic tine pluck transient)
   function playKalimbaNote(midi, startTime, dur, vol, isBass){
     if (!actx || !bgmEchoIn || midi <= 0) return;
     var f = midiHz(midi);
@@ -365,7 +749,6 @@
     o1.start(startTime); o1.stop(startTime + dur + 0.03);
 
     if (!isBass) {
-      // Delicate music-box tine chime overtone (decays quickly for warm bell attack)
       var o2 = actx.createOscillator(), g2 = actx.createGain();
       o2.type = "sine";
       o2.frequency.setValueAtTime(f * 3, startTime);
@@ -377,20 +760,14 @@
     }
   }
 
-  // 64-step (16-bar, eighth-note) Cozy Forest Cabin Music-Box Lullaby in F Major
-  // F4=65, G4=67, A4=69, Bb4=70, C5=72, D5=74, E5=76, F5=77, G5=79, A5=81
   var BGM_STEP_SEC = 0.31;
   var BGM_MELODY = [
-    // Phrase A: Morning sunbeams on the mossy nest (F -> C/E -> Dm -> Am)
     72, 0, 74, 72,  77, 0, 72, 0,   76, 0, 74, 72,  69, 0, 72, 0,
     74, 0, 72, 69,  65, 0, 69, 0,   67, 69, 72, 0,  69, 0,  0, 0,
-    // Phrase B: Little birds hopping on wooden branches (Bb -> F/A -> Gm7 -> C7)
     70, 0, 72, 74,  77, 0, 74, 0,   72, 0, 69, 72,  77, 0, 81, 0,
     79, 0, 77, 74,  72, 0, 74, 0,   76, 0, 72, 0,   74, 0, 72, 0,
-    // Phrase C: Gentle breeze & floating down feathers (F -> Dm7 -> BbMaj7 -> C)
     81, 0, 79, 77,  72, 0, 74, 0,   77, 0, 76, 74,  69, 0, 72, 0,
     74, 0, 77, 74,  72, 0, 69, 0,   67, 0, 72, 74,  76, 0,  0, 0,
-    // Phrase D: Cozy home resolution (Bb -> Am7 -> Gm7/C -> F)
     77, 0, 74, 72,  70, 0, 74, 0,   72, 0, 69, 67,  65, 0, 69, 0,
     67, 0, 69, 72,  74, 0, 76, 0,   77, 0, 72, 0,   65, 0,  0, 0
   ];
@@ -433,7 +810,6 @@
     if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
   }
 
-  // Cute SFX Building Blocks
   function playTone(f1, f2, start, dur, vol, type){
     if (!actx || !sfxBus) return;
     var o = actx.createOscillator(), g = actx.createGain();
@@ -461,7 +837,6 @@
     o.start(start); o.stop(start + dur + 0.02);
   }
 
-  // 1) Drop Bird: Soft "톡~ 짹" feather drop
   function sfxDrop(tier){
     if (muted || !ensureAudio()) return;
     var t = actx.currentTime;
@@ -470,7 +845,6 @@
     playChirpSyllable(1450 * pitchScale, 1920 * pitchScale, 1580 * pitchScale, t + 0.015, 0.055, 0.032, "sine");
   }
 
-  // 2) Merge Birds: Bubble-pop chime chord + Species-character cute bird chirp + Combo sparkle!
   var MERGE_SCALE = [72, 74, 76, 77, 79, 81, 83, 84, 86, 88];
   function sfxMerge(newTier, chain){
     if (muted || !ensureAudio()) return;
@@ -478,45 +852,34 @@
     var root = MERGE_SCALE[Math.min(9, newTier)];
     var rf = midiHz(root);
 
-    // Bubble "퐁!" pop
     playTone(rf * 0.52, rf * 1.04, t, 0.075, 0.10, "sine");
-    // Warm major chime harmony (Root + Major 3rd + 5th)
     playTone(rf, rf, t + 0.03, 0.26, 0.085, "sine");
     playTone(midiHz(root + 4), midiHz(root + 4), t + 0.055, 0.24, 0.06, "sine");
     playTone(midiHz(root + 7), midiHz(root + 7), t + 0.08, 0.26, 0.055, "triangle");
 
-    // Species-tailored cute bird voice!
     if (newTier <= 1) {
-      // 참새 / 작은 산새: 밝은 "짹짹!"
       playChirpSyllable(2150, 2950, 2350, t + 0.04, 0.065, 0.05, "sine");
       playChirpSyllable(2300, 3250, 2550, t + 0.12, 0.075, 0.052, "sine");
     } else if (newTier === 2 || newTier === 4) {
-      // 아기 오리 / 콜덕: 귀여운 "삐약! 삐약~"
       playChirpSyllable(1150, 1680, 1220, t + 0.04, 0.08, 0.055, "triangle");
       playChirpSyllable(1240, 1820, 1340, t + 0.13, 0.09, 0.055, "triangle");
     } else if (newTier === 3) {
-      // 비둘기: 포근한 "구구~"
       playChirpSyllable(520, 640, 490, t + 0.04, 0.11, 0.07, "sine");
       playChirpSyllable(540, 660, 480, t + 0.16, 0.13, 0.065, "sine");
     } else if (newTier === 5) {
-      // 청둥오리: 경쾌한 "꽥꽥~"
       playChirpSyllable(740, 920, 660, t + 0.04, 0.09, 0.05, "triangle");
       playChirpSyllable(780, 960, 690, t + 0.14, 0.10, 0.05, "triangle");
     } else if (newTier === 6) {
-      // 수탉: 위풍당당 미니 "꼬끼오~!"
       playChirpSyllable(660, 880, 780, t + 0.04, 0.08, 0.055, "triangle");
       playChirpSyllable(880, 1175, 980, t + 0.13, 0.14, 0.06, "triangle");
     } else if (newTier === 7) {
-      // 수리부엉이: 깊고 부드러운 "부엉~"
       playChirpSyllable(410, 490, 370, t + 0.04, 0.14, 0.08, "sine");
       playChirpSyllable(390, 465, 340, t + 0.19, 0.16, 0.075, "sine");
     } else {
-      // 아기 황제펭귄: 신나는 "삐요오옹~!"
       playChirpSyllable(1280, 1960, 1540, t + 0.04, 0.10, 0.06, "sine");
       playChirpSyllable(1520, 2340, 1880, t + 0.15, 0.13, 0.065, "sine");
     }
 
-    // Extra twinkling glockenspiel arpeggio on Combo chain!
     if (chain >= 2) {
       var cBoost = Math.min(12, (chain - 1) * 2);
       var arp = [79 + cBoost, 83 + cBoost, 86 + cBoost, 91 + cBoost];
@@ -526,7 +889,6 @@
     }
   }
 
-  // 3) Grand Emperor Penguin Ascension (+1000pts!): Sparkling fanfare + happy penguin song!
   function sfxGrandPenguin(){
     if (muted || !ensureAudio()) return;
     var t = actx.currentTime;
@@ -541,7 +903,6 @@
     playChirpSyllable(1460, 2220, 1920, t + 0.32, 0.16, 0.07, "sine");
   }
 
-  // 4) Pine Wind Item: Filtered forest breeze swoosh + fluttering chirps
   function sfxWind(){
     if (muted || !ensureAudio()) return;
     var t = actx.currentTime;
@@ -565,7 +926,6 @@
     playChirpSyllable(2100, 2880, 2320, t + 0.18, 0.08, 0.045, "sine");
   }
 
-  // 5) Swap Bird Item: Cute kalimba double-chime + wing flutter
   function sfxSwap(){
     if (muted || !ensureAudio()) return;
     var t = actx.currentTime;
@@ -574,7 +934,6 @@
     playChirpSyllable(1650, 2250, 1850, t + 0.05, 0.06, 0.035, "sine");
   }
 
-  // 6) Revive: 3 little birds chirping cheerfully as they fly into the forest
   function sfxRevive(){
     if (muted || !ensureAudio()) return;
     var t = actx.currentTime;
@@ -587,7 +946,6 @@
     playChirpSyllable(2350, 3200, 2700, t + 0.25, 0.075, 0.048, "sine");
   }
 
-  // 7) Game Over: Gentle music-box descending cadence (soft, never harsh)
   function sfxGameOver(){
     if (muted || !ensureAudio()) return;
     var t = actx.currentTime;
@@ -595,6 +953,26 @@
     for (var gi = 0; gi < cad.length; gi++) {
       playTone(midiHz(cad[gi]), midiHz(cad[gi]), t + gi * 0.11, 0.32, 0.07, "triangle");
     }
+  }
+
+  function sfxStamp(isNew){
+    if (muted || !ensureAudio()) return;
+    var t = actx.currentTime + 0.22;
+    playTone(210, 110, t, 0.08, 0.11, "triangle");
+    if (isNew) {
+      playTone(midiHz(77), midiHz(77), t + 0.07, 0.18, 0.075, "sine");
+      playTone(midiHz(81), midiHz(81), t + 0.14, 0.2, 0.075, "sine");
+      playTone(midiHz(84), midiHz(84), t + 0.21, 0.26, 0.085, "sine");
+    } else {
+      playTone(midiHz(76), midiHz(81), t + 0.07, 0.18, 0.065, "sine");
+    }
+  }
+
+  function sfxShutter(){
+    if (muted || !ensureAudio()) return;
+    var t = actx.currentTime;
+    playTone(1400, 620, t, 0.045, 0.09, "triangle");
+    playTone(1850, 920, t + 0.055, 0.055, 0.08, "sine");
   }
 
   function syncAudioButtons(){
@@ -608,7 +986,9 @@
     bBgm.classList.toggle("off-snd", bgmMuted);
   }
 
-  // Safari-Safe Geometry Helpers
+  // =========================================================================
+  // Geometry & Procedural Bird / Sticker Artists (30 Species Offline!)
+  // =========================================================================
   function fillOval(c, x, y, rx, ry, rot, color){
     c.save(); c.translate(x, y); if (rot) c.rotate(rot);
     c.scale(Math.max(0.5, rx), Math.max(0.5, ry));
@@ -647,13 +1027,11 @@
       }
     }
 
-    // Smooth, crisp radial-shaded circular body (ZERO radial border ticks/spikes)
     var g = c.createRadialGradient(0, -r * 0.24, r * 0.08, 0, 0, r);
     g.addColorStop(0, b.bg); g.addColorStop(0.76, b.bg); g.addColorStop(1, b.sh);
     c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2);
     c.fillStyle = g; c.fill();
 
-    // All plumage markings clipped cleanly inside the circular silhouette
     c.save(); c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.clip();
     if (idx === 0) {
       fillOval(c, 0, -r * 0.15, r * 0.72, r * 0.58, 0, "#FFFFFF");
@@ -741,9 +1119,176 @@
       var bw = r * (idx === 0 ? 0.09 : 0.12), bh = r * (b.bk === "hook" ? 0.16 : 0.12);
       c.fillStyle = b.bc; c.beginPath(); c.moveTo(-bw, by); c.quadraticCurveTo(0, by - bh * 0.85, bw, by); c.quadraticCurveTo(0, by + bh, -bw, by); c.fill();
     }
-    // Clean 1px soft contour outline
     c.strokeStyle = b.bd; c.lineWidth = 1.05;
     c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.stroke();
+  }
+
+  // Parametric Renderer for the 20 Extra Real-World Birds + Die-Cut Collectible Sticker Border
+  function drawExtraBirdOnly(c, eb, r){
+    var s;
+    // Back fan / crests behind head
+    if (eb.fan) {
+      // Peacock emerald tail fan halo
+      for (var fa = -4; fa <= 4; fa++) {
+        var ang = fa * 0.24 - Math.PI * 0.5;
+        var fx = Math.cos(ang) * r * 0.96, fy = Math.sin(ang) * r * 0.96 + r * 0.08;
+        fillOval(c, fx, fy, r * 0.26, r * 0.26, 0, "#1E9E68");
+        fillOval(c, fx, fy, r * 0.14, r * 0.14, 0, "#F2C138");
+        fillOval(c, fx, fy, r * 0.08, r * 0.08, 0, "#193E8A");
+      }
+    }
+    if (eb.crest === "hoopoe") {
+      for (var hc = -2; hc <= 2; hc++) {
+        c.save(); c.rotate(hc * 0.2);
+        fillOval(c, 0, -r * 1.06, r * 0.1, r * 0.26, 0, "#E89249");
+        fillOval(c, 0, -r * 1.24, r * 0.08, r * 0.08, 0, "#1C1A18");
+        c.restore();
+      }
+    } else if (eb.crest === "cockatiel") {
+      c.fillStyle = "#FCE34D"; c.beginPath();
+      c.moveTo(-r * 0.14, -r * 0.9); c.quadraticCurveTo(-r * 0.05, -r * 1.34, r * 0.16, -r * 1.28);
+      c.quadraticCurveTo(r * 0.08, -r * 0.96, r * 0.14, -r * 0.88); c.fill();
+    } else if (eb.crest === "peacock") {
+      for (var pc = -1; pc <= 1; pc++) {
+        c.strokeStyle = "#174E87"; c.lineWidth = Math.max(1.2, r * 0.045);
+        c.beginPath(); c.moveTo(pc * r * 0.1, -r * 0.9); c.lineTo(pc * r * 0.18, -r * 1.18); c.stroke();
+        fillOval(c, pc * r * 0.18, -r * 1.2, r * 0.08, r * 0.07, 0, "#1CC48B");
+      }
+    }
+
+    var g = c.createRadialGradient(0, -r * 0.24, r * 0.08, 0, 0, r);
+    g.addColorStop(0, eb.bg); g.addColorStop(0.76, eb.bg); g.addColorStop(1, eb.sh);
+    c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2);
+    c.fillStyle = g; c.fill();
+
+    c.save(); c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.clip();
+    if (eb.hood) {
+      c.fillStyle = eb.hood;
+      c.beginPath(); c.moveTo(-r, -r); c.lineTo(r, -r); c.lineTo(r, r * 0.08);
+      c.quadraticCurveTo(0, -r * 0.22, -r, r * 0.08); c.closePath(); c.fill();
+    }
+    if (eb.whiteHead) {
+      fillOval(c, 0, -r * 0.45, r * 0.95, r * 0.62, 0, "#FAF8F2");
+    }
+    if (eb.cap) {
+      fillOval(c, 0, -r * 0.72, r * 0.98, r * 0.48, 0, eb.cap);
+    }
+    if (eb.crownRed) {
+      fillOval(c, 0, -r * 0.82, r * 0.36, r * 0.2, 0, "#D92B2B");
+    }
+    if (eb.bib) {
+      fillOval(c, 0, -r * 0.08, r * 0.68, r * 0.52, 0, eb.bib);
+    }
+    if (eb.breast) {
+      fillOval(c, 0, r * 0.36, r * 0.78, r * 0.44, 0, eb.breast);
+    }
+    if (eb.throat) {
+      fillOval(c, 0, r * 0.04, r * 0.38, r * 0.24, 0, eb.throat);
+    }
+    if (eb.tie) {
+      c.fillStyle = eb.tie;
+      c.beginPath(); c.moveTo(-r * 0.16, -r * 0.02); c.lineTo(r * 0.16, -r * 0.02);
+      c.lineTo(r * 0.11, r * 0.95); c.lineTo(-r * 0.11, r * 0.95); c.closePath(); c.fill();
+    }
+    if (eb.bellyRed) {
+      fillOval(c, 0, r * 0.78, r * 0.48, r * 0.28, 0, "#E03B3B");
+    }
+    if (eb.cheek) {
+      for (s = -1; s <= 1; s += 2) fillOval(c, s * r * 0.42, -r * 0.1, r * 0.34, r * 0.25, 0, eb.cheek);
+    }
+    if (eb.blush) {
+      for (s = -1; s <= 1; s += 2) fillOval(c, s * r * 0.46, -r * 0.03, r * 0.19, r * 0.16, 0, eb.blush);
+    }
+    if (eb.sail) {
+      for (s = -1; s <= 1; s += 2) fillOval(c, s * r * 0.78, -r * 0.02, r * 0.26, r * 0.38, s * 0.35, eb.sail);
+    }
+    if (eb.stripes) {
+      c.fillStyle = "#FAF6EE";
+      for (var st = 0; st < 3; st++) c.fillRect(-r, r * (0.25 + st * 0.22), r * 2, r * 0.09);
+    }
+    if (eb.flecks) {
+      c.fillStyle = "#8D99A6";
+      for (var fr = 0; fr < 3; fr++) for (var fc = -2; fc <= 2; fc++) {
+        fillOval(c, fc * r * 0.26 + (fr % 2) * r * 0.1, r * (0.2 + fr * 0.22), r * 0.07, r * 0.035, 0, "#7E8A97");
+      }
+    }
+    if (eb.hair) {
+      c.strokeStyle = "rgba(62,36,16,0.45)"; c.lineWidth = Math.max(1, r * 0.035);
+      for (var kh = -3; kh <= 3; kh++) {
+        c.beginPath(); c.moveTo(kh * r * 0.2, r * 0.1); c.lineTo(kh * r * 0.24, r * 0.55); c.stroke();
+      }
+    }
+    for (s = -1; s <= 1; s += 2) {
+      fillOval(c, s * r * 0.88, r * 0.26, r * 0.26, r * 0.52, -s * 0.15, eb.wg || "#444");
+      if (eb.wingGold) fillOval(c, s * r * 0.88, r * 0.16, r * 0.2, r * 0.24, -s * 0.15, eb.wingGold);
+    }
+    c.restore();
+
+    // Eyes
+    var er = r * 0.095, ey = -r * 0.2, exOff = r * 0.33;
+    for (s = -1; s <= 1; s += 2) {
+      var ex = s * exOff;
+      fillOval(c, ex, ey, er * 1.18, er * 1.18, 0, "rgba(30,20,12,0.32)");
+      fillOval(c, ex, ey, er, er, 0, eb.ir || "#231812");
+      fillOval(c, ex - s * er * 0.05, ey, er * 0.62, er * 0.62, 0, "#0A0807");
+      fillOval(c, ex - er * 0.28, ey - er * 0.28, er * 0.24, er * 0.18, -0.3, "#FFFFFF");
+    }
+
+    // Distinct Species Beaks
+    var by = -r * 0.08;
+    if (eb.bk === "toucan") {
+      fillOval(c, 0, by + r * 0.1, r * 0.34, r * 0.22, 0, "#FF8C1A");
+      fillOval(c, 0, by + r * 0.18, r * 0.14, r * 0.09, 0, "#191B20");
+    } else if (eb.bk === "puffin") {
+      fillOval(c, 0, by + r * 0.08, r * 0.24, r * 0.18, 0, "#F05524");
+      c.strokeStyle = "#FAD749"; c.lineWidth = Math.max(1.2, r * 0.05);
+      c.beginPath(); c.moveTo(-r * 0.18, by + r * 0.06); c.lineTo(r * 0.18, by + r * 0.06); c.stroke();
+    } else if (eb.bk === "flamingo") {
+      fillOval(c, 0, by + r * 0.06, r * 0.2, r * 0.13, 0, "#FFD4DF");
+      fillOval(c, 0, by + r * 0.15, r * 0.15, r * 0.1, 0, "#1E2026");
+    } else if (eb.bk === "swan") {
+      fillOval(c, 0, by + r * 0.02, r * 0.18, r * 0.1, 0, "#F5C22E");
+      fillOval(c, 0, by + r * 0.09, r * 0.22, r * 0.1, 0, "#202329");
+    } else if (eb.bk === "eagle" || eb.bk === "macaw" || eb.bk === "hook") {
+      c.fillStyle = eb.bc; c.beginPath();
+      c.moveTo(-r * 0.15, by); c.quadraticCurveTo(0, by - r * 0.14, r * 0.15, by);
+      c.quadraticCurveTo(0, by + r * 0.26, -r * 0.15, by); c.fill();
+    } else if (eb.bk === "long" || eb.bk === "needle" || eb.bk === "kiwi") {
+      var lw2 = eb.bk === "needle" ? r * 0.055 : r * 0.095;
+      var lh2 = eb.bk === "kiwi" ? r * 0.38 : r * 0.28;
+      c.fillStyle = eb.bc; c.beginPath();
+      c.moveTo(-lw2, by); c.lineTo(lw2, by); c.lineTo(0, by + lh2); c.closePath(); c.fill();
+    } else if (eb.bk === "bill") {
+      fillOval(c, 0, by + r * 0.04, r * 0.25, r * 0.12, 0, eb.bc);
+    } else {
+      c.fillStyle = eb.bc; c.beginPath();
+      c.moveTo(-r * 0.12, by); c.quadraticCurveTo(0, by - r * 0.1, r * 0.12, by);
+      c.quadraticCurveTo(0, by + r * 0.14, -r * 0.12, by); c.fill();
+    }
+
+    c.strokeStyle = "rgba(40,28,16,0.28)"; c.lineWidth = 1.05;
+    c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.stroke();
+  }
+
+  function drawDexSticker(c, dexId, r, isLocked){
+    var item = BIRD_DEX[dexId];
+    c.save();
+    // White collectible sticker outline halo
+    c.fillStyle = "rgba(70,48,22,0.18)";
+    c.beginPath(); c.arc(0, r * 0.07, r * 1.14, 0, Math.PI * 2); c.fill();
+    c.fillStyle = isLocked ? "#d9ccb4" : "#fffdf7";
+    c.beginPath(); c.arc(0, 0, r * 1.13, 0, Math.PI * 2); c.fill();
+
+    if (isLocked) {
+      c.fillStyle = "#7a8c6e";
+      c.beginPath(); c.arc(0, 0, r * 0.95, 0, Math.PI * 2); c.fill();
+      drawWoodText(c, "?", 0, 2, Math.round(r * 0.95), "#eef5e4", "#47593d", 3);
+    } else if (dexId < 10) {
+      drawBirdBodyOnly(c, dexId, r * 0.96);
+    } else {
+      drawExtraBirdOnly(c, item.extra, r * 0.96);
+    }
+    c.restore();
   }
 
   function buildBirdSprites(){
@@ -812,46 +1357,49 @@
     var bc = bgBuf.getContext("2d"); bc.scale(2, 2);
 
     var sky = bc.createLinearGradient(0, 0, 0, LH);
-    sky.addColorStop(0, "#d7efc2"); sky.addColorStop(0.55, "#e9f4d5"); sky.addColorStop(1, "#bbd69c");
+    sky.addColorStop(0, "#d7efc2"); sky.addColorStop(0.55, "#e9f4d5"); sky.addColorStop(1, "#b4d293");
     bc.fillStyle = sky; bc.fillRect(0, 0, LW, LH);
 
+    var beamEnd = Math.round(LH * 0.72);
     for (var sb = 0; sb < 3; sb++) {
-      var sg = bc.createLinearGradient(60 + sb * 80, 0, 150 + sb * 90, 270);
+      var sg = bc.createLinearGradient(60 + sb * 80, 0, 150 + sb * 90, beamEnd);
       sg.addColorStop(0, "rgba(255,250,210,0.34)"); sg.addColorStop(1, "rgba(255,250,210,0)");
       bc.fillStyle = sg;
       bc.beginPath(); bc.moveTo(45 + sb * 82, 0); bc.lineTo(95 + sb * 82, 0);
-      bc.lineTo(185 + sb * 88, 280); bc.lineTo(115 + sb * 88, 280); bc.closePath(); bc.fill();
+      bc.lineTo(190 + sb * 88, beamEnd); bc.lineTo(115 + sb * 88, beamEnd); bc.closePath(); bc.fill();
     }
 
-    var trees = [[55,180,26,"#9ec488"],[125,162,22,"#a8cc93"],[235,168,28,"#9ec488"],[300,185,24,"#96bd80"]];
+    var treeBaseY = NB - 215;
+    var trees = [[55, treeBaseY + 14, 28, "#9ec488"], [125, treeBaseY - 8, 24, "#a8cc93"], [235, treeBaseY - 2, 30, "#9ec488"], [302, treeBaseY + 18, 25, "#96bd80"]];
     for (var ti = 0; ti < trees.length; ti++) {
       var tr = trees[ti];
-      bc.fillStyle = "#8aa977"; bc.fillRect(tr[0] - 6, tr[1], 12, 160);
+      bc.fillStyle = "#8aa977"; bc.fillRect(tr[0] - 6, tr[1], 12, NB - tr[1] + 10);
       fillOval(bc, tr[0], tr[1] - 12, tr[2] * 1.4, tr[2] * 1.1, 0, tr[3]);
       fillOval(bc, tr[0] - 14, tr[1] + 4, tr[2], tr[2] * 0.85, 0, tr[3]);
       fillOval(bc, tr[0] + 15, tr[1] + 6, tr[2], tr[2] * 0.85, 0, tr[3]);
     }
 
-    bc.fillStyle = "rgba(128,94,61,0.36)";
-    bc.beginPath(); bc.moveTo(22, 186); bc.lineTo(66, 152); bc.lineTo(112, 186); bc.closePath(); bc.fill();
-    bc.fillRect(32, 186, 68, 56);
-    bc.fillStyle = "rgba(255,234,170,0.45)"; bc.fillRect(56, 198, 18, 18);
+    var cabY = NB - 200;
+    bc.fillStyle = "rgba(128,94,61,0.34)";
+    bc.beginPath(); bc.moveTo(22, cabY); bc.lineTo(66, cabY - 34); bc.lineTo(112, cabY); bc.closePath(); bc.fill();
+    bc.fillRect(32, cabY, 68, 58);
+    bc.fillStyle = "rgba(255,234,170,0.45)"; bc.fillRect(56, cabY + 13, 18, 18);
 
     var pL = bc.createLinearGradient(0, 0, 18, 0);
     pL.addColorStop(0, "#4b2c13"); pL.addColorStop(0.7, "#754822"); pL.addColorStop(1, "#3b200c");
-    bc.fillStyle = pL; bc.fillRect(0, 0, 14, LH);
-    var pR = bc.createLinearGradient(LW - 14, 0, LW, 0);
+    bc.fillStyle = pL; bc.fillRect(0, 0, 13, LH);
+    var pR = bc.createLinearGradient(LW - 13, 0, LW, 0);
     pR.addColorStop(0, "#3b200c"); pR.addColorStop(0.3, "#754822"); pR.addColorStop(1, "#4b2c13");
-    bc.fillStyle = pR; bc.fillRect(LW - 14, 0, 14, LH);
+    bc.fillStyle = pR; bc.fillRect(LW - 13, 0, 13, LH);
 
-    drawLeaf(bc, 14, 24, 0.35, 1.3, "#5d9232"); drawLeaf(bc, 14, 42, 0.7, 1.0, "#7ab349");
-    drawLeaf(bc, LW - 14, 26, 2.75, 1.3, "#5d9232"); drawLeaf(bc, LW - 14, 44, 2.4, 1.0, "#7ab349");
+    drawLeaf(bc, 13, 24, 0.35, 1.3, "#5d9232"); drawLeaf(bc, 13, 42, 0.7, 1.0, "#7ab349");
+    drawLeaf(bc, LW - 13, 26, 2.75, 1.3, "#5d9232"); drawLeaf(bc, LW - 13, 44, 2.4, 1.0, "#7ab349");
 
-    var brG = bc.createLinearGradient(0, 386, 0, 420);
+    var brG = bc.createLinearGradient(0, NB - 2, 0, LH);
     brG.addColorStop(0, "#6e4421"); brG.addColorStop(0.5, "#543216"); brG.addColorStop(1, "#381f0b");
     bc.fillStyle = brG;
-    bc.beginPath(); bc.moveTo(0, 398); bc.quadraticCurveTo(180, 380, 360, 394);
-    bc.lineTo(360, 420); bc.lineTo(0, 420); bc.closePath(); bc.fill();
+    bc.beginPath(); bc.moveTo(0, NB + 10); bc.quadraticCurveTo(180, NB - 8, LW, NB + 6);
+    bc.lineTo(LW, LH); bc.lineTo(0, LH); bc.closePath(); bc.fill();
 
     var signs = [{ x: 24, w: 102, lbl: "SCORE" }, { x: 134, w: 102, lbl: "BEST" }];
     for (var si = 0; si < signs.length; si++) {
@@ -893,13 +1441,13 @@
     bc.beginPath(); bc.arc(bx, 51, 16.5, 0, Math.PI * 2); bc.stroke();
     drawWoodText(bc, "NEXT", bx, 28, 10, "#ffe4a8", "#351c08", 2.6);
 
-    // Nest Back Cavity
+    // Deep Nest Back Cavity
     nestBackBuf = document.createElement("canvas"); nestBackBuf.width = LW * 2; nestBackBuf.height = LH * 2;
     var nb = nestBackBuf.getContext("2d"); nb.scale(2, 2);
     var cavG = nb.createLinearGradient(0, DANGER, 0, NB + 12);
     cavG.addColorStop(0, "rgba(74,45,20,0.06)");
-    cavG.addColorStop(0.5, "rgba(68,40,17,0.25)");
-    cavG.addColorStop(1, "rgba(48,27,10,0.62)");
+    cavG.addColorStop(0.55, "rgba(68,40,17,0.26)");
+    cavG.addColorStop(1, "rgba(48,27,10,0.65)");
     nb.fillStyle = cavG;
     nb.beginPath();
     nb.moveTo(NL - 8, DANGER + 4);
@@ -928,7 +1476,7 @@
         nf.stroke();
       }
     }
-    for (var layer = 0; layer < 52; layer++) {
+    for (var layer = 0; layer < 54; layer++) {
       var frac = (layer * 29) % 100 / 100;
       var cx1 = (NL - 14) + frac * (NR - NL + 28 - 65), cx2 = cx1 + 52 + (layer % 4) * 14;
       var cy = NB - 1 + (layer % 6) * 3.4 - Math.sin(((cx1 + cx2) * 0.5 - NL) / (NR - NL) * Math.PI) * 3;
@@ -939,30 +1487,57 @@
       nf.quadraticCurveTo((cx1 + cx2) * 0.5, cy + 5, cx2, cy + ((layer % 2) ? 3 : -4));
       nf.stroke();
     }
-    var mossPts = [[NL - 4, DANGER + 18, 0.85], [NL + 2, NB - 38, 0.9], [NL + 36, NB + 6, 1.1], [156, NB + 10, 1.05], [248, NB + 8, 1.1], [NR - 2, NB - 46, 0.85], [NR + 4, DANGER + 26, 0.85]];
+    var mossPts = [
+      [NL - 4, DANGER + 22, 0.85], [NL - 3, DANGER + 195, 0.82], [NL + 2, NB - 40, 0.9],
+      [NL + 36, NB + 6, 1.1], [156, NB + 10, 1.05], [248, NB + 8, 1.1],
+      [NR - 2, NB - 46, 0.85], [NR + 3, DANGER + 175, 0.82], [NR + 4, DANGER + 28, 0.85]
+    ];
     for (var mi = 0; mi < mossPts.length; mi++) drawMossTuft(nf, mossPts[mi][0], mossPts[mi][1], mossPts[mi][2]);
     drawLeaf(nf, NL + 14, NB + 5, -0.25, 0.95, "#6aa63b");
     drawLeaf(nf, NR - 16, NB + 4, 3.35, 0.95, "#6aa63b");
     drawLeaf(nf, 195, NB + 12, 0.18, 0.9, "#7bb84a");
   }
 
-  // Game State + Waiting Bird Hover Blink & Feather Dust State
+  // =========================================================================
+  // Game State + 30-Species Stamp Collection State
+  // =========================================================================
   var birds = [], parts = [], hoverDust = [], popups = [], motes = [];
   var score = 0, best = sGet("bn_best_cabin", 0), seen = sGet("bn_seen_cabin", { "0": true });
+  var stampBook = sGet("bn_stamp_book_v1", { "0": 1 });
   var curT = 0, nxtT = 1, aimX = LW / 2, prevAimX = LW / 2, cd = 0, windN = 3, swapN = 3;
+  var maxTierThisRun = 0, isNewBestThisRun = false;
+  var lastOverDexId = 0, lastOverIsNew = false;
+  var activeDexTab = "stamp"; // "stamp" | "merge"
+
   var waitBlinkNext = 1.8 + Math.random() * 2.0, waitBlinkProg = 0, waitDouble = false;
   var hoverDustTimer = 0.45, hoverSide = 1;
   var over = false, revUsed = false, overT = 0, chainCount = 0;
   var keyL = false, keyR = false, lastTouch = 0, tToast = null, uid = 1, gTime = 0;
 
-  for (var m0 = 0; m0 < 14; m0++) {
-    motes.push({ x: 24 + Math.random() * 312, y: 30 + Math.random() * 330, r: 1.2 + Math.random() * 1.8, ph: Math.random() * 6.28, sp: 6 + Math.random() * 10 });
+  for (var m0 = 0; m0 < 18; m0++) {
+    motes.push({ x: 24 + Math.random() * 312, y: 30 + Math.random() * (NB - 55), r: 1.2 + Math.random() * 1.8, ph: Math.random() * 6.28, sp: 6 + Math.random() * 10 });
   }
 
-  function toast(msg){
+  function countCollectedStamps(){
+    var cnt = 0;
+    for (var i = 0; i < BIRD_DEX.length; i++) {
+      if (stampBook[i] && stampBook[i] > 0) cnt++;
+    }
+    return cnt;
+  }
+
+  function getCollectorRank(cnt){
+    if (cnt >= 30) return "전설의 조류박사";
+    if (cnt >= 22) return "숲속 조류학자";
+    if (cnt >= 14) return "어린이 새 박사";
+    if (cnt >= 7)  return "열혈 새 관찰자";
+    return "새싹 탐험가";
+  }
+
+  function toast(msg, ms){
     var el = document.getElementById("toast"); el.textContent = msg; el.style.display = "block";
     if (tToast) clearTimeout(tToast);
-    tToast = setTimeout(function(){ el.style.display = "none"; }, 1800);
+    tToast = setTimeout(function(){ el.style.display = "none"; }, ms || 2200);
   }
   function isModal(){ return document.getElementById("m-dex").classList.contains("open") || document.getElementById("m-over").classList.contains("open"); }
   function clampAim(x){ var r = BIRDS[curT].r; return Math.max(NL + r + 2, Math.min(NR - r - 2, x)); }
@@ -970,6 +1545,7 @@
   function updUI(){
     document.getElementById("c-wind").textContent = "x" + windN;
     document.getElementById("c-swap").textContent = "x" + swapN;
+    document.getElementById("c-dex").textContent = countCollectedStamps() + "/" + BIRD_DEX.length;
   }
 
   function addPopup(x, y, txt, col, sz){
@@ -1012,6 +1588,7 @@
     ensureAudio();
     if (over || cd > 0 || isModal()) return;
     var droppedT = curT;
+    if (droppedT > maxTierThisRun) maxTierThisRun = droppedT;
     var r = BIRDS[curT].r; aimX = clampAim(aimX);
     var sx = Math.max(NL + r + 1, Math.min(NR - r - 1, aimX + (Math.random() - 0.5) * 1.8));
     var svx = (Math.random() - 0.5) * 0.26;
@@ -1033,7 +1610,7 @@
     if (windN <= 0) { toast("솔바람 아이템을 모두 사용했어요!"); return; }
     windN--; sfxWind();
     for (var i = 0; i < birds.length; i++) {
-      var b = birds[i]; b.vy -= 3.7 + Math.random() * 1.8; b.vx += (Math.random() - 0.5) * 5.8; b.wOpen = 1;
+      var b = birds[i]; b.vy -= 3.9 + Math.random() * 2.0; b.vx += (Math.random() - 0.5) * 6.0; b.wOpen = 1;
     }
     toast("숲속 솔바람이 불어 새들이 파닥거려요!"); updUI();
   }
@@ -1047,28 +1624,386 @@
     sfxSwap(); updUI();
   }
 
-  function openDex(){
-    ensureAudio();
-    var list = document.getElementById("dlist"); list.innerHTML = "";
-    for (var i = 0; i < 10; i++) {
-      var row = document.createElement("div"); row.className = "ditem";
-      var ic = document.createElement("canvas"); ic.width = 76; ic.height = 76; ic.className = "dicon";
-      var icx = ic.getContext("2d");
-      icx.save(); icx.translate(38, 40); drawBird(icx, i, 26, null); icx.restore();
-      var badge = seen[i] ? "<span class='seen-tag'>등장함</span>" : "";
-      var txt = document.createElement("div"); txt.style.flex = "1";
-      txt.innerHTML = "<div style='font-size:14px;color:#3a200b;'>" + (i + 1) + "단계. " + BIRDS[i].n +
-        " <span style='font-size:11px;color:#7a5633;'>(" + BIRDS[i].w + ")</span>" + badge + "</div>" +
-        "<div style='font-size:11.5px;color:#5c3f24;margin-top:3px;line-height:1.35;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:600;'>" + BIRDS[i].f + "</div>";
-      row.appendChild(ic); row.appendChild(txt); list.appendChild(row);
+  // =========================================================================
+  // 30-Species Stamp Bird Encyclopedia UI & Game Over Random Discovery
+  // =========================================================================
+  function awardRandomBirdStamp(){
+    var uncollected = [];
+    for (var i = 0; i < BIRD_DEX.length; i++) {
+      if (!stampBook[i]) uncollected.push(i);
     }
+    var chosen = 0;
+    if (uncollected.length > 0 && Math.random() < 0.72) {
+      chosen = uncollected[Math.floor(Math.random() * uncollected.length)];
+    } else {
+      chosen = Math.floor(Math.random() * BIRD_DEX.length);
+    }
+    var wasNew = !stampBook[chosen];
+    stampBook[chosen] = (stampBook[chosen] || 0) + 1;
+    sSet("bn_stamp_book_v1", stampBook);
+    lastOverDexId = chosen;
+    lastOverIsNew = wasNew;
+    updUI();
+    renderGameOverBirdCard();
+    sfxStamp(wasNew);
+  }
+
+  function renderGameOverBirdCard(){
+    var item = BIRD_DEX[lastOverDexId];
+    var total = countCollectedStamps();
+    document.getElementById("ov-disc-hdr").textContent =
+      lastOverIsNew ? "새 조류도감 스티커를 발견했어요!" : "반가운 새 친구가 또 놀러 왔어요!";
+    document.getElementById("b-ov-dex").textContent = "도감 보기 (" + total + "/" + BIRD_DEX.length + ")";
+    document.getElementById("ov-bird-name").textContent = "No." + (item.id + 1) + " " + item.n;
+    document.getElementById("ov-bird-meta").textContent = item.hab + " · 몸무게 " + item.w;
+    document.getElementById("ov-bird-fact").textContent = item.f;
+
+    var bdg = document.getElementById("ov-stamp-bdg");
+    bdg.classList.toggle("is-new", lastOverIsNew);
+    bdg.textContent = lastOverIsNew ? "NEW 스탬프!" : ("관찰 x" + stampBook[lastOverDexId]);
+    // Re-trigger stamp pop animation
+    bdg.style.animation = "none";
+    void bdg.offsetWidth;
+    bdg.style.animation = "";
+
+    var bcv = document.getElementById("ov-bird-cv");
+    var bctx = bcv.getContext("2d");
+    bctx.clearRect(0, 0, bcv.width, bcv.height);
+    bctx.save();
+    bctx.translate(62, 63);
+    drawDexSticker(bctx, lastOverDexId, 44, false);
+    bctx.restore();
+  }
+
+  function renderDexList(){
+    var list = document.getElementById("dlist");
+    list.innerHTML = "";
+    var progWrap = document.getElementById("dex-prog-wrap");
+    document.getElementById("tab-stamp").classList.toggle("active", activeDexTab === "stamp");
+    document.getElementById("tab-merge").classList.toggle("active", activeDexTab === "merge");
+
+    var cnt = countCollectedStamps();
+    document.getElementById("dex-rank").textContent = getCollectorRank(cnt);
+    document.getElementById("dex-cnt-txt").textContent = cnt + " / " + BIRD_DEX.length + "종";
+    document.getElementById("dex-bar-fill").style.width = Math.round((cnt / BIRD_DEX.length) * 100) + "%";
+
+    if (activeDexTab === "stamp") {
+      progWrap.style.display = "flex";
+      list.classList.add("grid-mode");
+      for (var i = 0; i < BIRD_DEX.length; i++) {
+        var d = BIRD_DEX[i];
+        var visits = stampBook[i] || 0;
+        var unlocked = visits > 0;
+        var row = document.createElement("div");
+        row.className = unlocked ? "ditem" : "ditem locked";
+
+        var ic = document.createElement("canvas");
+        ic.width = 96; ic.height = 96; ic.className = "dicon";
+        var icx = ic.getContext("2d");
+        icx.save(); icx.translate(48, 49); drawDexSticker(icx, i, 33, !unlocked); icx.restore();
+
+        var txt = document.createElement("div");
+        txt.style.flex = "1"; txt.style.minWidth = "0";
+        if (unlocked) {
+          var seal = "<span class='stamp-seal'>참잘했어요 x" + visits + "</span>";
+          txt.innerHTML =
+            "<div style='font-size:13.5px;color:#3a200b;line-height:1.25;'>No." + (i + 1) + " " + d.n + seal + "</div>" +
+            "<div style='margin-top:2px;'><span style='font-size:10.5px;color:#7a5633;'>" + d.w + "</span><span class='hab-tag'>" + d.hab + "</span></div>" +
+            "<div style='font-size:11.2px;color:#52371e;margin-top:4px;line-height:1.34;font-family:-apple-system,BlinkMacSystemFont,\"Malgun Gothic\",sans-serif;font-weight:600;'>" + d.f + "</div>";
+        } else {
+          txt.innerHTML =
+            "<div style='font-size:13.5px;color:#6e5539;'>No." + (i + 1) + " ??? <span class='hab-tag'>" + d.hab + "</span></div>" +
+            "<div style='font-size:11px;color:#826749;margin-top:4px;line-height:1.32;font-family:-apple-system,BlinkMacSystemFont,\"Malgun Gothic\",sans-serif;font-weight:600;'>게임이 끝날 때 랜덤으로 놀러 오는 새 친구예요! 어떤 새일까요?</div>";
+        }
+        row.appendChild(ic); row.appendChild(txt); list.appendChild(row);
+      }
+    } else {
+      progWrap.style.display = "none";
+      list.classList.remove("grid-mode");
+      for (var m = 0; m < 10; m++) {
+        var row2 = document.createElement("div"); row2.className = "ditem";
+        var ic2 = document.createElement("canvas"); ic2.width = 92; ic2.height = 92; ic2.className = "dicon";
+        var icx2 = ic2.getContext("2d");
+        icx2.save(); icx2.translate(46, 48); drawBird(icx2, m, 31, null); icx2.restore();
+        var badge = seen[m] ? "<span class='seen-tag'>둥지 등장</span>" : "";
+        var txt2 = document.createElement("div"); txt2.style.flex = "1";
+        txt2.innerHTML =
+          "<div style='font-size:14px;color:#3a200b;'>" + (m + 1) + "단계. " + BIRDS[m].n +
+          " <span style='font-size:11px;color:#7a5633;'>(" + BIRDS[m].w + ")</span>" + badge + "</div>" +
+          "<div style='font-size:11.3px;color:#5c3f24;margin-top:3px;line-height:1.35;font-family:-apple-system,BlinkMacSystemFont,\"Malgun Gothic\",sans-serif;font-weight:600;'>" + BIRDS[m].f + "</div>";
+        row2.appendChild(ic2); row2.appendChild(txt2); list.appendChild(row2);
+      }
+    }
+    list.scrollTop = 0;
+  }
+
+  function openDex(tab){
+    ensureAudio();
+    if (tab) activeDexTab = tab;
+    renderDexList();
     document.getElementById("m-dex").classList.add("open");
   }
 
+  // =========================================================================
+  // High-Res Score Snapshot Card Generator + Gallery Save & KakaoTalk Bragging
+  // =========================================================================
+  function wrapKoreanText(c, text, maxWidth){
+    var words = text.split(" "), lines = [], cur = "";
+    for (var i = 0; i < words.length; i++) {
+      var test = cur ? (cur + " " + words[i]) : words[i];
+      if (c.measureText(test).width > maxWidth && cur) {
+        lines.push(cur);
+        cur = words[i];
+      } else {
+        cur = test;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function buildSnapshotCanvas(){
+    // Ensure main game canvas shows latest resting frame
+    render();
+
+    var W = 720, H = 1120;
+    var sc = document.createElement("canvas");
+    sc.width = W; sc.height = H;
+    var g = sc.getContext("2d");
+
+    // Deep forest cabin background
+    var bg = g.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#2f5733"); bg.addColorStop(0.55, "#1e3921"); bg.addColorStop(1, "#132615");
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+
+    // Outer wooden cabin border frame
+    rBoxPath(g, 18, 18, W - 36, H - 36, 26);
+    g.fillStyle = "rgba(38, 22, 10, 0.42)"; g.fill();
+    g.lineWidth = 6; g.strokeStyle = "#9d6837"; g.stroke();
+
+    // Header Title Plaque
+    var hdrG = g.createLinearGradient(0, 36, 0, 118);
+    hdrG.addColorStop(0, "#9e6937"); hdrG.addColorStop(1, "#673e1c");
+    rBoxPath(g, 42, 38, W - 84, 78, 20);
+    g.fillStyle = hdrG; g.fill();
+    g.lineWidth = 4; g.strokeStyle = "#381e0a"; g.stroke();
+
+    drawWoodText(g, "포동포동 새둥지", W * 0.5, 68, 34, "#fff5db", "#361d0a", 6);
+    var now = new Date();
+    var dateStr = now.getFullYear() + "." + String(now.getMonth() + 1).padStart(2, "0") + "." + String(now.getDate()).padStart(2, "0");
+    drawWoodText(g, "무광고 힐링 새 합치기 퍼즐 · " + dateStr, W * 0.5, 99, 15, "#ffe4ad", "#361d0a", 3);
+
+    // Live Final Nest Snapshot Polaroid (400 x 600 -> exact 2:3 ratio of 720x1080)
+    var nx = 44, ny = 134, nw = 380, nh = 570;
+    rBoxPath(g, nx - 6, ny - 6, nw + 12, nh + 12, 22);
+    g.fillStyle = "#5d3818"; g.fill();
+    g.lineWidth = 4; g.strokeStyle = "#331b09"; g.stroke();
+
+    g.save();
+    rBoxPath(g, nx, ny, nw, nh, 16); g.clip();
+    g.drawImage(cv, 0, 0, cv.width, cv.height, nx, ny, nw, nh);
+    g.restore();
+
+    // Right-Side Score & Highest Evolution Plaques (x = 442..678)
+    var rx = 442, rw = 236;
+
+    // Score Box
+    rBoxPath(g, rx, 134, rw, 178, 18);
+    g.fillStyle = "#f4e6cc"; g.fill();
+    g.lineWidth = 4; g.strokeStyle = "#6e4420"; g.stroke();
+    drawWoodText(g, isNewBestThisRun ? "이번 점수 (NEW BEST!)" : "이번 점수", rx + rw * 0.5, 168, 18, "#7c4d23", "#fff9ed", 2);
+    drawWoodText(g, score.toLocaleString() + "점", rx + rw * 0.5, 214, 38, "#fff5d8", "#3b200b", 7);
+    drawWoodText(g, "최고 기록: " + best.toLocaleString() + "점", rx + rw * 0.5, 276, 18, "#3e6921", "#f6efe0", 2);
+
+    // Highest Evolved Bird in This Run
+    rBoxPath(g, rx, 328, rw, 210, 18);
+    g.fillStyle = "#eef5e2"; g.fill();
+    g.lineWidth = 4; g.strokeStyle = "#5c8037"; g.stroke();
+    drawWoodText(g, "이번 판 최고 진화", rx + rw * 0.5, 358, 17, "#3c5e1d", "#ffffff", 2);
+    g.save();
+    g.translate(rx + rw * 0.5, 434);
+    drawDexSticker(g, maxTierThisRun, 46, false);
+    g.restore();
+    drawWoodText(g, (maxTierThisRun + 1) + "단계 " + BIRDS[maxTierThisRun].n, rx + rw * 0.5, 508, 20, "#fff8e8", "#361e0a", 5);
+
+    // Stamp Collection Progress Box
+    var stampCnt = countCollectedStamps();
+    rBoxPath(g, rx, 554, rw, 150, 18);
+    g.fillStyle = "#835328"; g.fill();
+    g.lineWidth = 4; g.strokeStyle = "#361d0a"; g.stroke();
+    drawWoodText(g, "스탬프 조류도감", rx + rw * 0.5, 586, 18, "#ffe3a4", "#351c09", 4);
+    drawWoodText(g, stampCnt + " / " + BIRD_DEX.length + "종 수집", rx + rw * 0.5, 632, 30, "#fff9eb", "#351c09", 6);
+    drawWoodText(g, "칭호: " + getCollectorRank(stampCnt), rx + rw * 0.5, 676, 17, "#d9f5b1", "#23380e", 4);
+
+    // Bottom Educational Bird Discovery Card
+    var item = BIRD_DEX[lastOverDexId];
+    rBoxPath(g, 42, 728, W - 84, 276, 20);
+    g.fillStyle = "#fbf3e2"; g.fill();
+    g.lineWidth = 4; g.strokeStyle = "#8a5c30"; g.stroke();
+
+    drawWoodText(g, "오늘 둥지에 찾아온 조류도감 친구", 230, 762, 19, "#fff5df", "#5a3514", 5);
+
+    // Red Stamp Seal
+    g.save();
+    g.translate(600, 764); g.rotate(-0.1);
+    rBoxPath(g, -64, -18, 128, 36, 10);
+    g.fillStyle = "#d4371e"; g.fill();
+    drawWoodText(g, lastOverIsNew ? "NEW 스탬프 획득!" : "관찰 스탬프 완료", 0, 1, 15, "#fff8ec", "#6b1507", 3);
+    g.restore();
+
+    g.save();
+    g.translate(128, 882);
+    drawDexSticker(g, lastOverDexId, 60, false);
+    g.restore();
+
+    g.save();
+    g.textAlign = "left"; g.textBaseline = "top";
+    g.font = "bold 26px 'Jua', sans-serif";
+    g.fillStyle = "#3a200b";
+    g.fillText("No." + (item.id + 1) + " " + item.n + " (" + item.w + ")", 214, 804);
+
+    g.font = "bold 17px 'Jua', sans-serif";
+    g.fillStyle = "#5c8234";
+    g.fillText("서식지: " + item.hab, 214, 840);
+
+    g.font = "600 18px -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif";
+    g.fillStyle = "#4d331a";
+    var factLines = wrapKoreanText(g, item.f, 430);
+    for (var fl = 0; fl < Math.min(3, factLines.length); fl++) {
+      g.fillText(factLines[fl], 214, 874 + fl * 27);
+    }
+    g.restore();
+
+    // Promo Footer Banner
+    rBoxPath(g, 42, 1022, W - 84, 58, 14);
+    g.fillStyle = "#4d7827"; g.fill();
+    g.lineWidth = 3; g.strokeStyle = "#22380e"; g.stroke();
+    drawWoodText(g, "나도 해보기 ▶  somsonpops.github.io/podong-birdnest", W * 0.5, 1051, 20, "#fffdf2", "#1f340c", 4.5);
+
+    return sc;
+  }
+
+  function makeStampFileName(){
+    var d = new Date();
+    var ts = d.getFullYear() +
+      String(d.getMonth() + 1).padStart(2, "0") +
+      String(d.getDate()).padStart(2, "0") + "_" +
+      String(d.getHours()).padStart(2, "0") +
+      String(d.getMinutes()).padStart(2, "0") +
+      String(d.getSeconds()).padStart(2, "0");
+    return "podong_birdnest_" + score + "pts_" + ts + ".png";
+  }
+
+  function buildPromoMessage(){
+    var item = BIRD_DEX[lastOverDexId];
+    var cnt = countCollectedStamps();
+    return "[포동포동 새둥지] 내 기록 " + score.toLocaleString() + "점 달성! (최고 진화: " + BIRDS[maxTierThisRun].n + ")\n" +
+      "오늘 만난 조류도감 새 친구: " + item.n + " (스탬프 " + cnt + "/" + BIRD_DEX.length + "종 수집)\n\n" +
+      "오목눈이부터 황제펭귄까지 아기 새들을 합쳐 키우는 무광고 힐링 퍼즐!\n" +
+      "무료 앱 설치 & 웹에서 바로 플레이:\n" + PROMO_URL;
+  }
+
+  function dataUrlToBlob(dataUrl){
+    var arr = dataUrl.split(","), mime = arr[0].match(/:(.*?);/)[1];
+    var bstr = atob(arr[1]), n = bstr.length, u8 = new Uint8Array(n);
+    while (n--) u8[n] = bstr.charCodeAt(n);
+    return new Blob([u8], { type: mime });
+  }
+
+  function copyTextQuiet(txt){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).catch(function(){});
+      return;
+    }
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  function downloadDataUrlWeb(dataUrl, fname){
+    var a = document.createElement("a");
+    a.href = dataUrl;
+    a.setAttribute("download", fname);
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  function saveSnapshotOnly(){
+    ensureAudio();
+    sfxShutter();
+    try {
+      var sc = buildSnapshotCanvas();
+      var dataUrl = sc.toDataURL("image/png");
+      var fname = makeStampFileName();
+
+      if (window.BirdnestNative && typeof window.BirdnestNative.saveSnapshotToGallery === "function") {
+        var res = window.BirdnestNative.saveSnapshotToGallery(dataUrl, fname);
+        if (res === "ok") {
+          toast("사진첩(갤러리)에 점수 스냅샷이 저장되었어요!", 2600);
+        } else {
+          toast("저장 실패: " + res, 2800);
+        }
+      } else {
+        downloadDataUrlWeb(dataUrl, fname);
+        toast("점수 스냅샷 이미지를 저장했어요!", 2500);
+      }
+    } catch(e) {
+      toast("스냅샷 생성 중 오류가 발생했어요", 2400);
+    }
+  }
+
+  function captureAndBragKakao(){
+    ensureAudio();
+    sfxShutter();
+    try {
+      var sc = buildSnapshotCanvas();
+      var dataUrl = sc.toDataURL("image/png");
+      var fname = makeStampFileName();
+      var promo = buildPromoMessage();
+
+      // 1) Android Native APK Bridge: saves to Gallery + copies promo link + opens Android Share Sheet (KakaoTalk!)
+      if (window.BirdnestNative && typeof window.BirdnestNative.shareSnapshotAndPromo === "function") {
+        var res = window.BirdnestNative.shareSnapshotAndPromo(dataUrl, fname, promo);
+        if (res === "ok") {
+          toast("사진첩 저장 & 홍보 문구 복사 완료! 카톡에서 사진 전송 후 붙여넣기로 링크도 함께 보내보세요!", 3600);
+        } else {
+          toast("공유 창을 열지 못했어요: " + res, 2800);
+        }
+        return;
+      }
+
+      // 2) Web Browser (Mobile Safari / Android Chrome Web Share API Level 2 with Image File)
+      copyTextQuiet(promo);
+      var blob = dataUrlToBlob(dataUrl);
+      var file = new File([blob], fname, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        downloadDataUrlWeb(dataUrl, fname);
+        navigator.share({
+          files: [file],
+          title: "포동포동 새둥지 점수 자랑!",
+          text: promo
+        }).catch(function(){});
+        toast("스냅샷 저장 & 홍보 문구 복사 완료! 카톡으로 자랑해 보세요!", 3200);
+      } else {
+        downloadDataUrlWeb(dataUrl, fname);
+        toast("스냅샷 저장 & 카톡 홍보 메시지 복사 완료! 카톡 채팅방에 붙여넣어 보세요!", 3400);
+      }
+    } catch(e) {
+      toast("공유 준비 중 오류가 발생했어요", 2400);
+    }
+  }
+
+  // =========================================================================
+  // Core Game Lifecycle & 2D Physics Engine
+  // =========================================================================
   function resetGame(){
     ensureAudio();
     birds = []; parts = []; hoverDust = []; popups = []; score = 0; curT = 0; nxtT = Math.floor(Math.random() * 3);
     windN = 3; swapN = 3; over = false; revUsed = false; overT = 0; chainCount = 0; aimX = LW / 2;
+    maxTierThisRun = 0; isNewBestThisRun = false;
     document.getElementById("b-rev").style.display = "flex";
     document.getElementById("m-over").classList.remove("open"); updUI();
   }
@@ -1109,13 +2044,22 @@
     toast(muted ? "새소리 효과음을 껐어요" : "새소리 효과음을 켰어요");
   }
 
+  function triggerGameOver(){
+    over = true;
+    document.getElementById("ov-sc").textContent = score.toLocaleString();
+    document.getElementById("ov-bs").textContent = best.toLocaleString();
+    document.getElementById("ov-newbest").classList.toggle("show", isNewBestThisRun && score > 0);
+    sfxGameOver();
+    awardRandomBirdStamp();
+    document.getElementById("m-over").classList.add("open");
+  }
+
   function update(dt){
     gTime += dt;
     if (keyL) aimX = clampAim(aimX - 225 * dt);
     if (keyR) aimX = clampAim(aimX + 225 * dt);
     if (cd > 0) cd = Math.max(0, cd - dt);
 
-    // Waiting Bird Hover Animations: Random Eye Blinking + Gentle Feather Dust Wisps
     if (!over && cd <= 0) {
       if (waitBlinkProg > 0) {
         waitBlinkProg += dt * (Math.PI / 0.17);
@@ -1220,6 +2164,7 @@
         chainCount++;
         var bonusMult = chainCount >= 2 ? chainCount : 1;
         if (nt < 10) {
+          if (nt > maxTierThisRun) maxTierThisRun = nt;
           var nr = BIRDS[nt].r;
           birds.push({
             id: uid++, t: nt, x: Math.max(NL + nr, Math.min(NR - nr, mx)), y: Math.min(NB - nr, my),
@@ -1228,18 +2173,24 @@
           var pts = BIRDS[nt].sc * bonusMult;
           score += pts;
           if (!seen[nt]) { seen[nt] = true; sSet("bn_seen_cabin", seen); }
+          // Discovering a playable bird in the nest also unlocks its stamp if first time!
+          if (!stampBook[nt]) {
+            stampBook[nt] = 1;
+            sSet("bn_stamp_book_v1", stampBook);
+          }
           addPopup(mx, my - nr * 0.4, "+" + pts, "#fff7df", 15);
           if (chainCount >= 2) addPopup(mx, my - nr * 0.4 - 18, "+COMBO x" + chainCount + "!", "#ffd447", 17);
           spawnFeathers(mx, my, nt, 12);
           sfxMerge(nt, chainCount);
         } else {
+          maxTierThisRun = 9;
           score += 1000 * bonusMult;
           addPopup(mx, my - 24, "+1000 대왕 합체!", "#ffd84d", 19);
           spawnFeathers(mx, my, 9, 24);
           sfxGrandPenguin();
           toast("황제펭귄 두 마리가 남극으로 행복하게 떠났어요!");
         }
-        if (score > best) { best = score; sSet("bn_best_cabin", best); }
+        if (score > best) { best = score; isNewBestThisRun = true; sSet("bn_best_cabin", best); }
         updUI();
       }
     }
@@ -1269,11 +2220,7 @@
       if (dangerHit) {
         overT += dt;
         if (overT > 1.8) {
-          over = true;
-          document.getElementById("ov-sc").textContent = score;
-          document.getElementById("ov-bs").textContent = best;
-          document.getElementById("m-over").classList.add("open");
-          sfxGameOver();
+          triggerGameOver();
         }
       } else overT = Math.max(0, overT - dt * 2);
     }
@@ -1292,7 +2239,7 @@
     for (i = 0; i < motes.length; i++) {
       var mt = motes[i];
       mt.y -= mt.sp * dt; mt.x += Math.sin(gTime * 1.6 + mt.ph) * 0.18;
-      if (mt.y < 18) { mt.y = 350; mt.x = 24 + Math.random() * 312; }
+      if (mt.y < 18) { mt.y = NB - 28; mt.x = 24 + Math.random() * 312; }
     }
   }
 
@@ -1305,7 +2252,7 @@
     if (score >= 1500) {
       var isNight = score >= 3500;
       ctx.fillStyle = isNight ? "rgba(22,32,68,0.34)" : "rgba(235,135,45,0.20)";
-      ctx.fillRect(14, 0, LW - 28, LH - 30);
+      ctx.fillRect(13, 0, LW - 26, LH - 30);
     }
 
     var firefly = score >= 3500;
@@ -1325,14 +2272,12 @@
 
     if (nestBackBuf) ctx.drawImage(nestBackBuf, 0, 0, LW, LH);
 
-    // Clean subtle dashed top danger line across nest entrance
     ctx.save();
     ctx.strokeStyle = overT > 0.15 ? "rgba(225,58,42,0.85)" : "rgba(120,78,38,0.28)";
     ctx.lineWidth = overT > 0.15 ? 2.2 : 1.3; ctx.setLineDash([5, 6]);
     ctx.beginPath(); ctx.moveTo(NL + 6, DANGER); ctx.lineTo(NR - 6, DANGER); ctx.stroke();
     ctx.restore();
 
-    // Waiting Bird Hovering in Mid-Air + Hover Feather Dust + Random Blink
     if (!over && cd <= 0) {
       var ar = BIRDS[curT].r, ax = clampAim(aimX);
       var hoverOffsetY = Math.sin(gTime * 14 - 0.5) * 2.2;
@@ -1349,11 +2294,8 @@
         ctx.save();
         ctx.globalAlpha = Math.max(0, Math.min(0.85, hd.life * 0.9));
         ctx.translate(hd.x, hd.y); ctx.rotate(hd.rot);
-        if (hd.fleck) {
-          fillOval(ctx, 0, 0, hd.sz * 1.15, hd.sz * 0.46, 0.2, hd.col);
-        } else {
-          fillOval(ctx, 0, 0, hd.sz, hd.sz, 0, hd.col);
-        }
+        if (hd.fleck) fillOval(ctx, 0, 0, hd.sz * 1.15, hd.sz * 0.46, 0.2, hd.col);
+        else fillOval(ctx, 0, 0, hd.sz, hd.sz, 0, hd.col);
         ctx.restore();
       }
 
@@ -1385,7 +2327,7 @@
       } else {
         fillOval(ctx, 0, 0, p.sz * 1.35, p.sz * 0.52, 0, p.col);
         ctx.strokeStyle = "rgba(255,255,255,0.65)"; ctx.lineWidth = 0.8;
-        ctx.beginPath(); ctx.moveTo(-p.sz, 0); ctx.lineTo(p.sz, 0); ctx.stroke();
+        cLine(ctx, -p.sz, 0, p.sz, 0);
       }
       ctx.restore();
     }
@@ -1398,6 +2340,10 @@
     }
 
     ctx.restore();
+  }
+
+  function cLine(c, x1, y1, x2, y2){
+    c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
   }
 
   function posFromClientX(cx){
@@ -1433,12 +2379,18 @@
     mDown = false; if (Date.now() - lastTouch >= 500) dropBird();
   });
 
+  document.getElementById("b-rot").addEventListener("click", function(){
+    this.blur();
+    cycleOrientationMode();
+  });
+
   document.getElementById("b-pad").addEventListener("click", function(){
     ensureAudio();
     var bar = document.getElementById("pad-bar");
     var on = bar.classList.toggle("show");
     this.classList.toggle("active-pad", on);
     this.blur();
+    fitBoardLayout();
   });
 
   function bindHold(id, isLeft){
@@ -1459,11 +2411,16 @@
   document.getElementById("b-drop").addEventListener("click", function(){ this.blur(); dropBird(); });
   document.getElementById("b-wind").addEventListener("click", function(){ this.blur(); useWind(); });
   document.getElementById("b-swap").addEventListener("click", function(){ this.blur(); useSwap(); });
-  document.getElementById("b-dex").addEventListener("click", function(){ this.blur(); openDex(); });
+  document.getElementById("b-dex").addEventListener("click", function(){ this.blur(); openDex("stamp"); });
+  document.getElementById("b-ov-dex").addEventListener("click", function(){ this.blur(); openDex("stamp"); });
+  document.getElementById("tab-stamp").addEventListener("click", function(){ this.blur(); activeDexTab = "stamp"; renderDexList(); });
+  document.getElementById("tab-merge").addEventListener("click", function(){ this.blur(); activeDexTab = "merge"; renderDexList(); });
   document.getElementById("b-dclose").addEventListener("click", function(){ this.blur(); document.getElementById("m-dex").classList.remove("open"); });
   document.getElementById("b-rst").addEventListener("click", function(){ this.blur(); resetGame(); });
   document.getElementById("b-rty").addEventListener("click", function(){ this.blur(); resetGame(); });
   document.getElementById("b-rev").addEventListener("click", function(){ this.blur(); reviveGame(); });
+  document.getElementById("b-snap-save").addEventListener("click", function(){ this.blur(); saveSnapshotOnly(); });
+  document.getElementById("b-snap-brag").addEventListener("click", function(){ this.blur(); captureAndBragKakao(); });
   document.getElementById("b-bgm").addEventListener("click", function(){ this.blur(); toggleBgm(); });
   document.getElementById("b-mute").addEventListener("click", function(){ this.blur(); toggleSfx(); });
 
@@ -1472,16 +2429,34 @@
     var k = e.key;
     var dexModal = document.getElementById("m-dex");
     var dexOpen = dexModal.classList.contains("open");
-    if (k === "ArrowLeft" || k === "4") { keyL = true; e.preventDefault(); }
-    else if (k === "ArrowRight" || k === "6") { keyR = true; e.preventDefault(); }
-    else if (k === "ArrowUp") {
-      if (dexOpen) document.getElementById("dlist").scrollTop -= 56;
+    var overOpen = document.getElementById("m-over").classList.contains("open");
+
+    if (k === "ArrowLeft" || k === "4") {
+      if (dexOpen) { activeDexTab = "stamp"; renderDexList(); }
+      else keyL = true;
       e.preventDefault();
     }
-    else if (k === "ArrowDown" || k === "Enter" || k === " " || k === "5") {
+    else if (k === "ArrowRight" || k === "6") {
+      if (dexOpen) { activeDexTab = "merge"; renderDexList(); }
+      else keyR = true;
+      e.preventDefault();
+    }
+    else if (k === "ArrowUp") {
+      if (dexOpen) document.getElementById("dlist").scrollTop -= 64;
+      e.preventDefault();
+    }
+    else if (k === "ArrowDown") {
+      if (dexOpen) { document.getElementById("dlist").scrollTop += 64; e.preventDefault(); return; }
+      if (!e.repeat) {
+        if (overOpen) resetGame();
+        else dropBird();
+      }
+      e.preventDefault();
+    }
+    else if (k === "Enter" || k === " " || k === "5") {
       if (e.repeat) { e.preventDefault(); return; }
       if (dexOpen) dexModal.classList.remove("open");
-      else if (over) resetGame();
+      else if (overOpen) resetGame();
       else dropBird();
       e.preventDefault();
     }
@@ -1490,10 +2465,13 @@
     else if (k === "3") {
       if (!e.repeat) {
         if (dexOpen) dexModal.classList.remove("open");
-        else openDex();
+        else openDex("stamp");
       }
       e.preventDefault();
     }
+    else if (k === "7") { if (!e.repeat && overOpen) saveSnapshotOnly(); e.preventDefault(); }
+    else if (k === "8") { if (!e.repeat) cycleOrientationMode(); e.preventDefault(); }
+    else if (k === "9") { if (!e.repeat && overOpen) captureAndBragKakao(); e.preventDefault(); }
     else if (k === "0") { if (!e.repeat) toggleBgm(); e.preventDefault(); }
   });
   window.addEventListener("keyup", function(e){
@@ -1503,21 +2481,24 @@
 
   function runIntegrityCheck(){
     if (!ctx) throw new Error("2D Canvas unavailable");
+    applyOrientationMode(orientMode, false);
     buildBirdSprites();
     buildSceneBuffers();
     if (birdSprites.length !== 10 || !bgBuf || !nestBackBuf || !nestFrontBuf) {
       throw new Error("Sprite or Forest Scene buffer initialization failed");
     }
     syncAudioButtons();
-    updUI(); render();
+    updUI();
+    fitBoardLayout();
+    render();
   }
 
   runIntegrityCheck();
 
-  // Re-render wooden plaque canvas buffer once offline Jua font finishes decoding
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function(){
       buildSceneBuffers();
+      fitBoardLayout();
       render();
     }).catch(function(){});
   }
@@ -1532,7 +2513,6 @@
     rafId = requestAnimationFrame(loop);
   }
 
-  // Flip-phone lid close / background switch pause & audio suspend/resume
   function pauseForBackground(){
     isHidden = true;
     keyL = false; keyR = false; mDown = false;
@@ -1547,6 +2527,7 @@
     if (document.hidden) return;
     isHidden = false;
     lastT = performance.now();
+    fitBoardLayout();
     if (actx && actx.state === "suspended" && (!muted || !bgmMuted)) {
       actx.resume().then(function(){
         if (!bgmMuted && !isHidden) startBgmScheduler();
